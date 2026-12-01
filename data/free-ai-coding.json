@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-27",
+  "generated": "2026-12-01",
   "source": "https://github.com/mvalentsev/awesome-free-ai-coding",
-  "sourceGenerated": "2026-11-27",
+  "sourceGenerated": "2026-12-01",
   "entries": [
     {
       "id": "openrouter-free",
@@ -17,15 +17,15 @@
         "nemotron-3-ultra",
         "nemotron-3.5-lightning",
         "gemma-4-31b",
+        "gemma-4-26b-a4b",
         "north-mini-code",
         "dots-3-note",
         "ernie-5.5-flash-preview",
         "flint-v1.0",
-        "gemma-4-26b-a4b",
         "nemotron-3-nano-omni",
         "particle-1"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -49,7 +49,7 @@
         "gemini-4-hydrogen",
         "gemma-4"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -66,7 +66,7 @@
         "gpt-oss-120b",
         "gpt-oss-20b"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -79,7 +79,7 @@
       "trains": "opt-out",
       "offering": "Free monthly usage for Vibe for Code in your terminal and for trying models in Mistral Studio.",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -92,7 +92,7 @@
       "trains": "no",
       "offering": "Serverless model inference on Cloudflare, with an OpenAI-compatible API and a daily free allowance",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -105,7 +105,7 @@
       "trains": "no",
       "offering": "Cloud-hosted open models with a monthly starter allowance advertised in the launch announcement; current pricing instead describes pay-as-you-go usage",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -124,9 +124,10 @@
         "Beam Free",
         "Big Pickle",
         "DeepSeek V4.1 Flash Free",
-        "Flint 40B Free"
+        "Flint 40B Free",
+        "Hy4 flash Free"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -150,7 +151,7 @@
         "nemotron-3-nano-omni",
         "particle-1"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -163,7 +164,7 @@
       "trains": "opt-out",
       "offering": "Free plan of TRAE's AI IDE, TraeCode: Auto mode only, a one-time Basic usage allowance and limited autocompletion",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -179,7 +180,7 @@
         "swe-1.6",
         "swe-2-flash-medium"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -192,7 +193,7 @@
       "trains": "opt-out",
       "offering": "Free Copilot plan for individual developers in VS Code, JetBrains, Visual Studio and CLI; completions, limited chat and agent usage",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -207,7 +208,7 @@
       "models": [
         "gemini-2.5"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -228,7 +229,7 @@
         "minimax-m2.5",
         "qwen3-coder-next"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -246,7 +247,7 @@
         "grok-4.6",
         "grok-4.7"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -261,7 +262,7 @@
       "models": [
         "gpt-6-luna"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -275,7 +276,6 @@
       "offering": "Free endpoints for the models build.nvidia.com marks \"Free Endpoint\", open-weight models from several labs among them, called with a free NVIDIA Developer Program key at integrate.api.nvidia.com/v1 (OpenAI-compatible)",
       "models": [
         "minimax-m3.1-flash",
-        "step-5-preview-600b-a27b",
         "glm-5.3-flash",
         "nemotron-3.5-super-vl-120b-a12b",
         "nemotron-3-ultra",
@@ -289,9 +289,10 @@
         "llama-3.2-11b-vision",
         "llama-3.2-90b-vision",
         "nemotron-3-nano-omni",
-        "nemotron-3.5-bolt-e4b"
+        "nemotron-3.5-bolt-e4b",
+        "step-5-preview-600b-a27b"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -308,7 +309,7 @@
         "glm-4.6v-flash",
         "glm-4.7-flash"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -325,7 +326,7 @@
         "gpt-oss-120b",
         "qwen3.6"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -382,7 +383,7 @@
         "qwen-max",
         "qwen-plus"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -397,7 +398,7 @@
       "models": [
         "solar-pro-4"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -419,7 +420,7 @@
         "command-r7b",
         "command-r-plus"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -432,7 +433,7 @@
       "trains": null,
       "offering": "A coding agent with a Free plan for basic models and an introductory Pro trial",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -447,9 +448,10 @@
       "models": [
         "nemotron-3.5-lightning",
         "beam-1.0",
+        "flint-v1.0",
         "laguna-s-2.1"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -471,7 +473,7 @@
         "nemotron-3-nano-30b",
         "nemotron-3-nano-omni"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -483,13 +485,8 @@
       "noAccount": false,
       "trains": "opt-out",
       "offering": "Google's agent-first IDE and CLI, with a $0 Individual plan serving Gemini and third-party agent models",
-      "models": [
-        "GPT-OSS-120b*",
-        "Claude Opus 4.6 (thinking)*",
-        "Claude Sonnet 4.6 (thinking)*",
-        "Gemini 3.8 Flash*"
-      ],
-      "lastVerified": "2026-11-26",
+      "models": [],
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -502,7 +499,7 @@
       "trains": null,
       "offering": "AI Singapore's OpenAI-compatible API for its Southeast Asian language models",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -515,7 +512,7 @@
       "trains": null,
       "offering": "VS Code / JetBrains coding agent whose $0 plan includes model usage rather than only BYOK — a small daily allowance on its own Economy models, plus BYOK across 15+ providers and local models (Ollama, LM Studio) beside it",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -528,7 +525,7 @@
       "trains": "opt-out",
       "offering": "A one-time signup token balance on Mercury diffusion models, including the current Mercury 3 chat model and earlier chat and code-edit models",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -541,7 +538,7 @@
       "trains": null,
       "offering": "An OpenAI-compatible gateway to open models served by the Gonka decentralized GPU network — GLM-5.3-Flash, DeepSeek V4 Flash and MiniMax M2.7 — whose sign-up asks for a username and nothing else and puts 100 million tokens in the account",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -556,7 +553,7 @@
       "models": [
         "sensenova-6.8-flash-lite"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -572,7 +569,7 @@
         "qwen3.8-27b",
         "qwen3.6"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -595,7 +592,7 @@
         "qwen3.5-9b",
         "qwen3.5-122b-a10b"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -610,10 +607,12 @@
       "models": [
         "deepseek-v4.1-flash-1017",
         "mimo-v2.6-flash",
+        "beam-1.0",
+        "nemotron-3.5-lightning",
         "solar-mini-4",
         "solar-pro-4"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -626,7 +625,7 @@
       "trains": null,
       "offering": "Agentic PR code review plus Git and IDE integrations on a 14-day Pro Team trial with unlimited reviews and credits and no card",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -639,7 +638,7 @@
       "trains": null,
       "offering": "Tencent's VS Code / JetBrains / CLI coding agent whose Free plan carries 100 credits a month, a daily activity bonus of 30 and 250 welcome credits, with every model open while the promotion runs — its site and the agent's own endpoint unreachable from the US, India and Russia",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -670,7 +669,7 @@
       "trains": "yes",
       "offering": "Thai-tuned open models from SCB 10X, the venture arm of Siam Commercial Bank, behind an OpenAI-compatible API whose FAQ calls it a research showcase and free to use",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -683,7 +682,7 @@
       "trains": "no",
       "offering": "IBM's watsonx.ai Runtime on its Lite plan — 300,000 tokens a month of foundation-model inference (Granite, Llama, Mistral and other hosted models) on IBM Cloud, a plan IBM's own docs call free and never bill",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -696,7 +695,7 @@
       "trains": "no",
       "offering": "Open-weight models for long-running agents — Kimi K3, GLM-5.3, DeepSeek V4 Pro — behind OpenAI- and Anthropic-compatible APIs, with $5 of free credit every month once a payment method is on the account",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -709,7 +708,7 @@
       "trains": "opt-out",
       "offering": "India's Sarvam AI grants verified users ₹100 in credits that never expire, spendable across its APIs, including Sarvam-105B chat through an OpenAI-compatible endpoint",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -722,7 +721,7 @@
       "trains": "no",
       "offering": "A one-time $0.25 of smart-routed compute on a flat-rate agent gateway, no card — a real key on both wires, OpenAI-compatible Chat Completions and an Anthropic Messages base Claude Code takes as it is",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -751,7 +750,7 @@
         "nemotron-3.5-super-vl-120b-a12b",
         "nemotron-3.5-lightning"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -767,7 +766,7 @@
         "agnes-2.5-flash",
         "agnes-3.0-flash"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -795,7 +794,7 @@
       "trains": "no",
       "offering": "A cardless Pro trial for the Zed coding agent. Existing Student plans continue, and new student applications are paused.",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -808,7 +807,7 @@
       "trains": "no",
       "offering": "Serverless inference on open-weight models with a $1 trial credit documented in the billing FAQ; current pricing no longer advertises a signup grant",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -825,7 +824,7 @@
         "diffusiongemma",
         "qwen3.5-0.8b"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -838,7 +837,7 @@
       "trains": "no",
       "offering": "Tencent Cloud's model platform, with a one-time grant of a million tokens on each of its language models, valid a year and no card, on an account that has passed Tencent Cloud real-name verification",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -851,20 +850,7 @@
       "trains": null,
       "offering": "Serverless API over open models, whose Free plan grants $1 of credit every four weeks for open models of up to 7B parameters, one request at a time, with no billing",
       "models": [],
-      "lastVerified": "2026-11-26",
-      "provisional": false
-    },
-    {
-      "id": "arli-ai",
-      "name": "Arli AI",
-      "url": "https://www.arliai.com",
-      "category": "api-free-tier",
-      "cardRequired": false,
-      "noAccount": false,
-      "trains": "no",
-      "offering": "OpenAI-compatible inference for testing open models. Availability of the former Free allowance is unconfirmed.",
-      "models": [],
-      "lastVerified": "2026-11-19",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -879,7 +865,7 @@
       "models": [
         "qwen3.5-4b"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -892,7 +878,7 @@
       "trains": "no",
       "offering": "OpenAI- and Anthropic-compatible API for uncensored reasoning models, with possible promotional credit for eligible new accounts",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -905,7 +891,7 @@
       "trains": null,
       "offering": "Prepaid gateway at provider list prices, Claude, GPT, Gemini, DeepSeek and GLM among its models, whose keyless sign-up funds an account with $0.05 and adds $1 once a person claims it by email — no card",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -918,7 +904,7 @@
       "trains": null,
       "offering": "OpenAI- and Anthropic-compatible inference market with Free-account limits; signup-credit issuance is unconfirmed",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -931,7 +917,7 @@
       "trains": "no",
       "offering": "OpenAI-compatible inference with $2 of signup credit, or $4 in total with the vendor invite code, before any deposit",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -968,7 +954,7 @@
         "xing4.0-29b-a4b",
         "xing4.0-29b"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -981,7 +967,7 @@
       "trains": null,
       "offering": "Alibaba model community with a free daily API inference allowance measured in credits, after Alibaba Cloud real-name verification",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -999,7 +985,7 @@
         "gemini-3-flash",
         "gemini-3.1-pro"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1016,7 +1002,7 @@
         "glm-5.3-flash",
         "glm-5-turbo"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1031,7 +1017,7 @@
       "models": [
         "fantail"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1044,7 +1030,7 @@
       "trains": null,
       "offering": "Alibaba Cloud's coding apps for China, formerly Tongyi Lingma, with limited free usage and an introductory Pro trial",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1057,7 +1043,7 @@
       "trains": null,
       "offering": "Baidu's coding assistant for VS Code, JetBrains, Visual Studio and Xcode, with its own IDE and CLI; the free Personal Standard plan includes code completion and a one-time 5,000-point grant valid for seven days",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1074,7 +1060,7 @@
         "glm-5.2",
         "qwen3-vl-8b-instruct"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1087,7 +1073,7 @@
       "trains": null,
       "offering": "MiniMax's coding agent — a desktop app for macOS and Windows, with an open-source CLI beside it — whose daily check-in in the app earns free points to spend on its tasks, coding among them",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1100,7 +1086,7 @@
       "trains": null,
       "offering": "OpenAI-compatible Kimi API from an Australian open-weight inference gateway, with $0.50 of signup credit and no card or initial payment",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1113,7 +1099,7 @@
       "trains": "no",
       "offering": "OpenAI-compatible text-model API with a daily credit allowance on its $0 Free tier",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1129,7 +1115,7 @@
         "gemma-4-e4b",
         "llama-3.1-8b"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1142,7 +1128,7 @@
       "trains": "no",
       "offering": "An OpenAI-compatible Auto router with a retained monthly token allowance for eligible existing accounts.",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1155,7 +1141,7 @@
       "trains": "yes",
       "offering": "Code reviews for local Git changes through an installed CLI or VS Code extension, with an ongoing Free plan alongside a separate introductory trial",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1168,7 +1154,7 @@
       "trains": "opt-out",
       "offering": "AI pull-request reviews on existing repositories with recurring Starter credits; installed CLI reviews use a separate no-card trial or a paid plan",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1181,7 +1167,7 @@
       "trains": "yes",
       "offering": "AI reviews for existing repositories, with an ongoing Free PR allowance and an included model for interactive local CLI reviews during alpha",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1209,7 +1195,7 @@
       "models": [
         "deepseek-v4.1-flash"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1222,7 +1208,7 @@
       "trains": "opt-out",
       "offering": "OpenAI-compatible model gateway with a shared recurring Free request allowance, unlocked by a retained prepaid balance",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1235,7 +1221,7 @@
       "trains": null,
       "offering": "Operator-hosted OpenAI-compatible API with a first-key trial budget for its single NoTrack Uncensored model",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1248,7 +1234,7 @@
       "trains": "no",
       "offering": "AI pull-request reviews and repository chat with an ongoing Hobby plan for personal GitHub repositories, alongside a separate no-card Team trial",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1261,7 +1247,7 @@
       "trains": "no",
       "offering": "AI pull-request reviews, security checks and suggested fixes for public repositories, with a separate no-card trial for private repositories",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1274,7 +1260,7 @@
       "trains": "no",
       "offering": "AI code review and suggested fixes on existing repositories, with a no-card introductory trial and bundled AI Review credits",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1287,7 +1273,7 @@
       "trains": null,
       "offering": "Inference exchange where providers compete to serve API requests, with a no-card starting credit for new workspaces",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1300,7 +1286,7 @@
       "trains": null,
       "offering": "Hosted OpenAI-compatible API with a no-card Free plan and an automatic model router",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1313,7 +1299,7 @@
       "trains": null,
       "offering": "Desktop game editor with a one-time, no-card credit for AI edits to scripts and scenes",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1326,7 +1312,7 @@
       "trains": "no",
       "offering": "AI pull-request reviews for public open-source GitHub repositories, with a separate no-card trial for private repositories",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1339,7 +1325,7 @@
       "trains": "unknown",
       "offering": "OpenAI-compatible API for the Toast 1 knowledge and search model, with one-time Starter credit and no card required",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1360,7 +1346,7 @@
         "pluto-1.2-flash",
         "pluto-1.2-pro"
       ],
-      "lastVerified": "2026-11-23",
+      "lastVerified": "2026-11-30",
       "provisional": false
     },
     {
@@ -1373,21 +1359,8 @@
       "trains": "yes",
       "offering": "Preferred Networks model API with a Free plan for eligible users in Japan",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": false
-    },
-    {
-      "id": "teapotrouter",
-      "name": "Teapot Router",
-      "url": "https://teapotrouter.com",
-      "category": "trial",
-      "cardRequired": false,
-      "noAccount": false,
-      "trains": null,
-      "offering": "Independent prepaid API gateway with discretionary signup credit",
-      "models": [],
-      "lastVerified": "2026-11-19",
-      "provisional": true
     },
     {
       "id": "amd-token-factory",
@@ -1399,7 +1372,7 @@
       "trains": "no",
       "offering": "Free shared model API on AMD Radeon GPUs, with a recurring account-specific daily usage allowance",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": true
     },
     {
@@ -1412,7 +1385,7 @@
       "trains": null,
       "offering": "Free Spark Lite HTTP API",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": true
     },
     {
@@ -1425,7 +1398,7 @@
       "trains": null,
       "offering": "No-card online inference trial for new accounts",
       "models": [],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
       "provisional": true
     },
     {
@@ -1440,7 +1413,113 @@
       "models": [
         "Ternary Bonsai 27B"
       ],
-      "lastVerified": "2026-11-26",
+      "lastVerified": "2026-11-30",
+      "provisional": true
+    },
+    {
+      "id": "destiny",
+      "name": "Destiny",
+      "url": "https://nandai.org/ai",
+      "category": "agent-cli",
+      "cardRequired": false,
+      "noAccount": false,
+      "trains": null,
+      "offering": "Native Apple Silicon coding workspace with bundled local models for chat and refactoring existing repositories.",
+      "models": [],
+      "lastVerified": "2026-11-30",
+      "provisional": true
+    },
+    {
+      "id": "ccode",
+      "name": "CCode",
+      "url": "https://ccode.si/",
+      "category": "agent-cli",
+      "cardRequired": false,
+      "noAccount": false,
+      "trains": null,
+      "offering": "Terminal coding agent with hosted model credits that renew on the Free plan.",
+      "models": [],
+      "lastVerified": "2026-11-30",
+      "provisional": true
+    },
+    {
+      "id": "krafton-raon",
+      "name": "KRAFTON Raon",
+      "url": "https://raon.krafton.ai/en/",
+      "category": "api-free-tier",
+      "cardRequired": false,
+      "noAccount": false,
+      "trains": "yes",
+      "offering": "KRAFTON's free text generation API preview",
+      "models": [],
+      "lastVerified": "2026-11-30",
+      "provisional": true
+    },
+    {
+      "id": "lg-exaone",
+      "name": "LG AI Research EXAONE",
+      "url": "https://docs.exaone.ai/en/docs/overview",
+      "category": "api-free-tier",
+      "cardRequired": false,
+      "noAccount": false,
+      "trains": null,
+      "offering": "Free non-commercial API from LG AI Research",
+      "models": [
+        "k-exaone-2.5"
+      ],
+      "lastVerified": "2026-11-30",
+      "provisional": true
+    },
+    {
+      "id": "evot",
+      "name": "Evot",
+      "url": "https://evot.ai/",
+      "category": "agent-cli",
+      "cardRequired": false,
+      "noAccount": false,
+      "trains": "unknown",
+      "offering": "Terminal coding agent with hosted inference",
+      "models": [],
+      "lastVerified": "2026-11-30",
+      "provisional": true
+    },
+    {
+      "id": "gonka-broker",
+      "name": "Gonka Broker",
+      "url": "https://gonkabroker.com/free-llm-api/",
+      "category": "api-free-tier",
+      "cardRequired": false,
+      "noAccount": false,
+      "trains": "unknown",
+      "offering": "Monthly inference credit on the Gonka network",
+      "models": [],
+      "lastVerified": "2026-11-30",
+      "provisional": true
+    },
+    {
+      "id": "vectoree",
+      "name": "Vectoree",
+      "url": "https://vectoree.ai/",
+      "category": "trial",
+      "cardRequired": false,
+      "noAccount": false,
+      "trains": null,
+      "offering": "Welcome credit for an OpenAI-compatible gateway",
+      "models": [],
+      "lastVerified": "2026-11-30",
+      "provisional": true
+    },
+    {
+      "id": "qiniu-conatus",
+      "name": "Qiniu Cloud Conatus",
+      "url": "https://www.qiniu.com/ai/free-models/conatus-2026",
+      "category": "api-free-tier",
+      "cardRequired": false,
+      "noAccount": false,
+      "trains": null,
+      "offering": "Free chat API for verified mainland China accounts",
+      "models": [],
+      "lastVerified": "2026-11-30",
       "provisional": true
     }
   ]
