@@ -1,7 +1,1784 @@
 # 出海实操教程 · Going Global Tutorials — 全文版
 > 手把手实操笔记：域名、支付、税号、eSIM 与 AI 工具 —— 全部当天实测，照着做就能上线。
 > 
-> 本文件包含本站全部 189 篇教程的完整正文，按发布倒序排列；单篇摘要见 llms.txt：https://jianyunyi.gv.uy/llms.txt
+> 本文件包含本站全部 203 篇教程的完整正文，按发布倒序排列；单篇摘要见 llms.txt：https://jianyunyi.gv.uy/llms.txt
+
+## 零注册、不绑卡，Photopea 免费在线修图 2026 年 12 月实测：真·本地处理，抠图一键免费
+
+# 零注册、不绑卡，Photopea 免费在线修图 2026 年 12 月实测：真·本地处理，抠图一键免费
+
+**一句话导读：**不用装 Photoshop、不用注册账号，浏览器里打开 Photopea 就能裁剪、调色、抠图、导出 PSD——我拿一张 1069×1306 的人像实测了一遍，一键抠图真的免费，连广告都没弹。
+
+**最后核实：2026-12-02**
+
+## 前置条件
+
+- 一个浏览器（Chrome、Edge、Firefox 都行），不用装任何软件
+- 一张要修的图片（JPG、PNG、PSD、RAW 都行）
+- 不用注册、不用登录、不用绑卡、不用手机号，全程 0 美元
+- 注意：Photopea 不自动保存，改完记得先导出或存成 PSD，关标签页就没了（多家评测都提到这一点）
+
+## 第 1 步：打开官网，进编辑器
+
+打开 [https://www.photopea.com/](https://www.photopea.com/)，首页大标题就是 "Free Online Photo Editor"，下面写着 "Fully Local — There are no uploads. All files open instantly and never leave your device."（全本地处理，不上传）和 "No Hidden Costs — You can use Photopea for free forever."（永久免费，没有隐藏收费）。
+
+点中间的 "Start using Photopea" 就进编辑器，不用注册，也没有"先登录才能用"的拦截页。
+
+![Photopea 首页](https://jianyunyi.gv.uy/img/2026-12-02-免费在线修图-Photopea/step1-homepage.webp)
+
+## 第 2 步：打开一张图片（两种方法）
+
+编辑器长得和 Photoshop 很像：顶部菜单 File、Edit、Image、Layer、Select、Filter、View、Window、More、Account；左侧是竖直工具栏（移动、选框、套索、魔棒、裁剪、取色、画笔、仿制图章、橡皮擦……）；右侧是 History 和 Layers 面板。页面里有 3 个广告位，这是免费版的代价，但广告不挡画布。
+
+打开图片有两个办法：
+
+- **本地文件：**点 "Open From Computer" 或 File > Open，选本机图片。注意：云端浏览器的文件选择框这次没弹出来（页面还提示了 "Can't open a file? Try File - Open More - From And Folder, or try MS Edge."），在你自己的电脑浏览器上一般是正常的。
+- **用链接直载（本次实测走通的办法）：**Photopea 支持在网址后面加参数直接加载图片，格式是 `https://www.photopea.com/#{"files":["图片直链"]}`（图片方要允许跨域，Wikimedia 的图可以）。我用的测试图是 Wikimedia Commons 上作者已放弃版权的户晨风肖像，1069×1306，约 10 秒加载完成，作为 "Background" 图层出现在画布中央，History 里多了一条 "Open"。
+
+![编辑器里打开的人像](https://jianyunyi.gv.uy/img/2026-12-02-免费在线修图-Photopea/step2-editor.webp)
+
+## 第 3 步：裁剪，真的能用
+
+点左侧工具栏的裁剪工具（Crop Tool，快捷键 C），顶部出现 Free、宽高输入框、Straighten Layer、Delete Cropped Pixels、Content Aware，以及取消（✕）/确认（✓）。
+
+我把裁剪框顶部的手柄往下拉到人物头顶附近收紧，点确认，顶部那块蓝色区域就被裁掉了，History 里多了一条 "Crop Tool"。按 Ctrl+Z 撤销，立刻恢复原图，那条历史记录变灰。裁剪是真干活，不是摆设。
+
+![裁剪前后对照（本地复现）](https://jianyunyi.gv.uy/img/2026-12-02-免费在线修图-Photopea/step3-crop.webp)
+
+## 第 4 步：亮度/对比度，预览是实时的
+
+路径是 Image > Adjustments > Brightness/Contrast。对话框里 Brightness 0、Contrast 0、Preview 已勾选，下面有 OK 和 Reset。
+
+我把 Brightness 拉到 80，预览里画面立刻变亮、变淡，点 OK 应用，History 里多了一条 "Brightness/Contrast"。再按 Ctrl+Z 撤销，回到原来饱和的蓝色。整个过程没有卡顿，调整是实时预览的。
+
+![亮度 +80 前后对照（本地复现）](https://jianyunyi.gv.uy/img/2026-12-02-免费在线修图-Photopea/step4-brightness.webp)
+
+## 第 5 步：Magic Cut 手动抠图（免费，但要自己动手）
+
+Select 菜单里有 "Magic Cut..."，旁边还有 Remove BG、Color Range、Subject、Refine Edge 这些。点开 Magic Cut，对话框左右分栏：左侧原图、右侧预览；顶部有 Foreground（绿笔刷）、Erase、Background（红笔刷）、Border 3、Clear、Help、Tutorial；右上角背景可选透明/白/黑；输出方式默认 "New Layer"，下面有 OK 按钮。
+
+打开时毛衣上已经有一块绿色前景标记，右侧预览里人物已经被抠出来了，背景变成透明棋盘格，边缘基本干净，只有右肩和颈部附近留了一小块蓝色残留——这种纯色背景的图，Magic Cut 一打开就差不多能用；复杂边缘就得自己再拿红绿笔刷补几笔。
+
+这次实测里我没能点下 OK 落到图层：浏览器工具的拖动定位两次报错，笔刷没拖动成功。这是实测工具的限制，不是 Photopea 的问题——对话框本身、预览效果都已经看到了。
+
+![Magic Cut 预览（本地模拟示意）](https://jianyunyi.gv.uy/img/2026-12-02-免费在线修图-Photopea/step5-magiccut.webp)
+
+## 第 6 步：Remove BG 一键抠图——免费，无广告，无登录
+
+这是本次实测最意外的点。点 Select > Remove BG，**立刻就执行了**：没有弹广告、没有要求买 Premium、没有要求登录。蓝色背景直接被移除，画布变成透明棋盘格，头发、眼镜、条纹毛衣都完整保留，边缘干净；History 里多了一条 "Add Raster Mask"，"Background" 图层上出现黑白蒙版缩略图。页面还提示一句 "For a better result, press the button again."（想效果更好就再按一次）。
+
+背景补充：独立抠图站 remove.bg 已于 2026 年 12 月 1 日下线独立站——我 2026-12-02 打开 remove.bg，页面已经跳转到 Canva 的提示页。以前靠 remove.bg 免费抠图的人，现在 Photopea 的 Remove BG 是个零注册的替代品。
+
+## 第 7 步：导出 PNG，预估大小写得明明白白
+
+File > Export As > PNG，打开 "Save for web" 对话框：Name 是原文件名，Format PNG，Width 1069、Height 1306 px，Quality 100%，"Don't use palettes" 没勾，"Attach metadata" 没勾，"Convert to sRGB" 已勾选。对话框直接给出预估大小：**704.1 KB / 721,040 B**。点 Save，对话框关闭，下载被触发。
+
+实测工具这边看不到下载文件的实际字节数，所以只能以对话框的预估 721,040 B 为准。JPG 导出这次没来得及进对话框，质量选项和预估大小**未验证**，下次补。
+
+![导出大小对照](https://jianyunyi.gv.uy/img/2026-12-02-免费在线修图-Photopea/step6-export.webp)
+
+## 费用、坑点与结论
+
+**费用：0 美元。**全程没注册、没登录、没绑卡、没看广告（Remove BG 那一下连广告都没弹）。免费版的代价是界面里有 3 个广告位，以及大文件、复杂操作时速度看你自己的电脑——官网原话是 "The better hardware you have, the better it runs." Premium 是去广告的一次性购买（不是订阅），具体价格这次没点开 Account 核实，第三方评测记录为 €8/30 天起，**未经本次实测核实**，仅供参考。
+
+**坑点：**
+
+- **没有自动保存。**改完不导出、不存 PSD，关掉标签页就全没了。修完一张就导一张，别攒着。
+- **云端/虚拟机浏览器里 "Open From Computer" 可能弹不出文件框**（本次实测就撞上了）。在自己电脑的 Chrome/Edge 上一般正常；撞上时可以用网址参数直载图片（第 2 步的方法），或者换 Edge 试试——这是 Photopea 自己的提示原话。
+- **AI 功能要联网。**裁剪、调色这些是本地算的；Remove BG、Magic Replace 这类 AI 功能走第三方服务（官方 API 文档写的是 Dezgo），断网就用不了。
+- **Magic Cut 不是一键的。**想抠得干净得自己拿笔刷补，纯色背景很省事，头发丝、半透明物体会费劲。
+- **JPG 导出和 Premium 报价本次未验证**，别当成定论。
+
+**结论：**如果你只是偶尔改改图——裁一张证件照、调亮一张发朋友圈的照片、抠个商品图换底色——Photopea 完全够用，而且是真的免费：没有账号墙、没有水印、没有导出次数限制，文件也不上传。它的定位是"手头没有 Photoshop 时的急救箱"，不是"替代 Photoshop 干重活"：图层、蒙版、PSD 互通这些都有，但大文件、多图层重活还是桌面软件稳。适合：学生、自由职业者、跨境小卖家（商品图、社媒配图急救）；不适合：天天批量修图、做印刷级大文件的人。
+
+**关于截图的说明：**实测用的浏览器工具无法把编辑器截图存成文件。第 1、2 步是官网和编辑器的实拍；第 3–5 步的图是按实测操作在本地复现的对照图，效果与实测一致；第 6 步是按对话框数据做的对照图。
+
+## 来源
+
+- Photopea 官网：https://www.photopea.com/（首页文案与编辑器，核实于 2026-12-02）
+- Photopea API 文档（网址参数加载图片、AI 功能走第三方 Dezgo）：https://www.photopea.com/api/（核实于 2026-12-02）
+- 测试人像：Wikimedia Commons "Portrait photograph of content creator Hu Chenfeng"，作者已放弃版权，任意用途可用：https://commons.wikimedia.org/wiki/File:Portrait_photograph_of_content_creator_Hu_Chenfeng_(%E6%88%B7%E6%99%A8%E9%A3%8E).jpg（核实于 2026-12-02）
+- remove.bg 下线：2026-12-02 打开 https://www.remove.bg/ 已跳转至 Canva 提示页；第三方评测称独立站于 2026 年 12 月 1 日下线：https://nsmgraphic.com/best-free-background-removers/（核实于 2026-12-02）
+- Premium 价格（第三方评测，未经本次实测核实）：https://realtest.org/reviews/background-remover/photopea.com/（2026-10-30 记录 €8/30 天、€15/90 天、€50/365 天）
+- 另见第三方评测：https://aisotools.com/photopea-review、https://keenverdict.com/review/photopea（仅作交叉参考，价格与功能以本次实测为准）
+
+**最后核实：2026-12-02**
+
+## 零注册、不绑卡，免费短链接三家横评 2026 年 11 月实测：网页端三家全撞人机验证，API 只救回两家
+
+# 零注册、不绑卡，免费短链接三家横评 2026 年 11 月实测：网页端三家全撞人机验证，API 只救回两家
+
+**一句话导读：** 同一个博客链接，三家轮流缩一遍：is.gd 与 t.ly 的首页在云端直接被 Cloudflare 人机验证拦住，TinyURL 表单能填完、提交也被反滥用系统打回；最后是两条公开 API 救了场——is.gd 出了自定义别名、TinyURL 出了随机短链，t.ly 没 API 可走，本次没建成链。
+
+**最后核实：2026-11-30**
+
+## 前置条件（需要什么）
+
+- 一个浏览器（Chrome / Edge / Safari / Firefox 都行），加一台能上网的电脑。
+- 一个测试目标链接。本文三家用的都是同一个：https://jianyunyi.blogspot.com（作者自己的海外博客，无个人信息）。
+- **全程 0 美元，没注册任何账号，没输入任何邮箱、没绑卡。** 实测分两轮：第一轮真实浏览器 2026 年 11 月 30 日 08:00–08:19 在三家网页端逐一尝试，全部撞上 Cloudflare Turnstile 人机验证；第二轮同一天 08:14–08:25 改走两家公开 API 建链，并用 curl 逐条验证跳转与统计页。
+
+## 实测总览：三家开箱都只要几分钟，花费 0 美元
+
+| # | 操作 | 结果 | 耗时 |
+|---|---|---|---|
+| 1 | is.gd 网页端 | 首页没进去，Turnstile 6 次点击全失败（原环境 3 次 + 换环境 3 次） | 约 8 分钟 |
+| 2 | TinyURL 网页端 | 表单填完，点 Shorten 后 Turnstile 两次失败，按钮变灰，刷新清空 | 约 5 分钟 |
+| 3 | t.ly 网页端 | 首页没进去，Turnstile 3 轮 + 刷新 1 次全失败 | 约 5 分钟 |
+| 4 | is.gd API 建链 | 一行命令出链：is.gd/jyblog1130，自定义别名成功 | 不到 1 分钟 |
+| 5 | TinyURL API 建链 | 一行命令出链：tinyurl.com/29nalbrm，随机别名 | 不到 1 分钟 |
+| 6 | 跳转验证 | is.gd 对 blogspot 强制预览页；对照组 example.com 301 直跳；TinyURL 301 直跳终点 200 | 约 5 分钟 |
+| 7 | 统计页验证 | is.gd 统计页正常：建链时间、3 次访问、来源 Direct | 约 2 分钟 |
+
+总花费：**0 美元**。三家都没到付费页，也都没绑卡。
+
+## 先搞懂：三家说的"免费"不是同一个东西
+
+- **is.gd 免费档：** 免注册、自定义别名（5–30 字符）、链接永久有效、可开免费统计；代价是链接建好就改不了、删不掉，也没有账号面板。官方 API 每小时每 IP 200 次（第三方 2026-11-19 核查）。
+- **TinyURL 免费档：** 首页免注册可缩、自定义别名、每条链附二维码、链接永久；免费账号每月 30 条，但免费档没有点击统计、不能改目标、不能删除；访客建的链只存在你自己的浏览器记录里，换台电脑就找不回（第三方 2026-11-18 核查）。
+- **T.LY 免费档：** 首页写着 "Free to use. No account needed."，但访客建的链用的是 shorturl.ly 域名，不是 t.ly；想用 t.ly 域名、看统计、改目标、接 API 都得付费，最低 Hobby 55 美元/年，账号下的链还要一直续费才保持有效（第三方 2026-11-11 至 11-18 核查）。
+- **关键区别不在"免费多少"，在"建链那一下要不要过验证、过完链归谁管"：** 三家网页端这次全被 Turnstile 拦住；is.gd 与 TinyURL 有公开 API 能绕开网页端，T.LY 没有。
+
+## 步骤一：is.gd——首页被 Turnstile 拦住，API 一行命令建链
+
+打开 https://is.gd/ ，先撞上的不是缩链表单，是 Cloudflare 的 "Performing security verification"。点 "Verify you are human"，转 "Verifying…"，然后复选框重置回未勾选——原环境试了 3 次，换到新浏览器环境又试 3 次，全是同一个结果，Ray ID a6259bd029ddb728。首页始终没进去，表单、统计复选框、二维码选项一个都没看到。
+
+![is.gd 首页人机验证页](https://jianyunyi.gv.uy/img/2026-11-30-免费短链接三家横评/step1.webp)
+
+独立会话（Microlink）复核同一首页，同样是验证页，Ray ID a6259c28fff32139——说明不是某一次网络抖动，是机房 IP 被拦。
+
+救场的是 is.gd 的官方 API，一条 GET 就行，不用 Key、不用账号：
+
+`https://is.gd/create.php?format=json&url=https%3A%2F%2Fjianyunyi.blogspot.com&shorturl=jyblog1130&logstats=1`
+
+返回 `{"shorturl": "https://is.gd/jyblog1130"}`——自定义别名 jyblog1130 一次成功，统计也同时打开了（logstats=1）。
+
+但点开这条短链，看到的不是直接跳转，而是一张预览页："The link you followed has been shortened with is.gd... Click the link if you'd like to proceed"，下面直接亮出完整目标链接，旁边还有 "I want to see statistics for this URL" 与 "Give me this URL as a QR code"。页底写明原因：对"经常在垃圾邮件或钓鱼里被滥用的站点与链接模式"，is.gd 强制先预览。
+
+![is.gd 短链强制预览页](https://jianyunyi.gv.uy/img/2026-11-30-免费短链接三家横评/step2.webp)
+
+是所有 is.gd 链都这样吗？不是。对照组：同一 API、同一别名格式，给 https://example.com 建了 is.gd/jytest1130，curl 一测就是 301 直跳、终点 200。所以强制预览是目标域名触发的——blogspot 这类常被滥用的域名会被拦下来先预览，普通域名照常直跳。拿 is.gd 发 blogspot、社媒短链之前，先自己点一次看看访客要过几道手。
+
+统计页也验了：https://is.gd/stats.php?url=jyblog1130 显示建链于 2026 年 11 月 30 日 00:14 UTC（北京时间 08:14），"Visits since creation: 3"——3 次全是本次验证产生的点击；下面还有按国家、浏览器、平台、星期、小时的分布和来源排行（Direct 3）。注意统计地址的格式是 `stats.php?url=jyblog1130`（只写别名），写成 `?url=is.gd/jyblog1130` 会报 "doesn't appear to be valid"。
+
+**结论：is.gd 的链是真的永久免费、还能看统计，但 blogspot 这类目标会被强制预览；别名先到先得，建错了改不了、删不掉，提交前核对两遍。**
+
+## 步骤二：TinyURL——表单能填完，提交被反滥用打回；API 兜底出链
+
+打开 https://tinyurl.com/ ，这次首页正常加载："Shorten a Link" 与 "Generate QR Code" 两个标签；Long URL 栏、Domain 下拉（tinyurl.com）、Alias（optional，提示 "Must be at least 5 characters"），加一句 "I agree to the Terms of Service, Privacy Policy and Use of Cookies."，全程没要注册、没要邮箱。
+
+![TinyURL 首页缩链表单](https://jianyunyi.gv.uy/img/2026-11-30-免费短链接三家横评/step3.webp)
+
+填进 https://jianyunyi.blogspot.com，别名 jyblog1130，勾条款，点 Shorten Link——表单里弹出 Turnstile，第一次 "Verifying…" 后失败："An error has occurred during validation. Please try again, or log into your TinyURL account."；再点一次："An error has occurred with our anti-abuse validation system. Please refresh the page and try again, or log into your TinyURL account."，Shorten 按钮随即变灰。刷新后表单被清空，"Your Recent Links: No links yet in your history"。页面只是建议登录或刷新，没出现强制注册墙，按规则没登录。
+
+同样走 API 兜底：`https://tinyurl.com/api-create.php?url=https%3A%2F%2Fjianyunyi.blogspot.com`，直接返回 https://tinyurl.com/29nalbrm。这个老接口不接受自定义别名，给的是随机码 29nalbrm。curl 验证：`301 Moved Permanently`，`location: https://jianyunyi.blogspot.com`，跟到底是 200——跳转链是干净的。预览页也验了：https://tinyurl.com/preview/29nalbrm 正常显示 "Redirects to: https://jianyunyi.blogspot.com"（注：preview.tinyurl.com 这个域名在机房 IP 下直接 403，用 tinyurl.com/preview/ 这种写法才行）。
+
+![TinyURL 短链跳转终点](https://jianyunyi.gv.uy/img/2026-11-30-免费短链接三家横评/step4.webp)
+
+上图是独立会话打开 tinyurl.com/29nalbrm 的终点：已经到了博客，只是本博客挂着 Blogger 既有的敏感内容提示，需点一次 "I UNDERSTAND AND I WISH TO CONTINUE" 才进正文——这是博客自身的提示，不是短链的问题。
+
+**结论：TinyURL 的 301 是三家里最干净的，名字也最有辨识度；但免费档没有点击统计、改不了目标、删不掉，访客建的链只存在你自己浏览器里。**
+
+## 步骤三：t.ly——访客链不是 t.ly 域名，本次建链没验证
+
+打开 https://t.ly/ ，与 is.gd 同款遭遇：首页没进去，整页就是 "Performing security verification"。验证专员 3 轮 "Verifying…" 加 1 次刷新，全都重置回未勾选，Ray ID a625ac59aef0816b。独立会话（Microlink）复核同样是验证页，Ray ID a6259ca38ee7429e。
+
+![t.ly 首页人机验证页](https://jianyunyi.gv.uy/img/2026-11-30-免费短链接三家横评/step5.webp)
+
+t.ly 没有 is.gd / TinyURL 那样的公开免 Key 建链接口——它的 API 要付费账号的 Token，访客只能走网页端。所以本次 t.ly 的建链、域名、别名、二维码四项全是未验证。能写进来的只有第三方在 2026 年 10–11 月核查过的公开信息：首页写 "Free to use. No account needed."；访客建的链走 shorturl.ly 域名，登录后才给 t.ly 域名；没有免费账号套餐，付费从 Hobby 55 美元/年起（含 500 条/月、1 个自定义域名、统计与 API）；账号下的链需要一直续费才保持有效；免费的浏览器插件与静态二维码是它免费档里真正能用的东西。
+
+**结论：t.ly 的"免费"只是访客快链，域名还不是 t.ly；想把它当正经短链服务用，最低 55 美元/年起步，本次没法替它背书。**
+
+## 对照表与结论
+
+![三家免费短链实测对照](https://jianyunyi.gv.uy/img/2026-11-30-免费短链接三家横评/step6.webp)
+
+**怎么选：**
+
+- 只要一条永久短链、还想免费看点击数：选 is.gd，自定义别名 + logstats 一步到位；但目标是 blogspot、社媒类域名时，先自己点一次，确认访客要不要多过一道预览页；别名一旦建好改不了、删不掉。
+- 只要最稳的 301、名字人人认识：选 TinyURL，访客建链不用注册；但别指望免费统计与改链，重要链接先注册免费账号（每月 30 条）再建，别用访客模式建了就忘。
+- 只要"不用注册、随手一条"：t.ly 访客链能用，但域名是 shorturl.ly、不是 t.ly；要 t.ly 域名、统计与改链，准备 55 美元/年。
+- 统一提醒：三家网页端在 2026 年 11 月 30 日的云端机房 IP 下全被 Turnstile 拦住——家用宽带一般能直接过验证，这是环境问题、不是账号问题；真被拦住时，is.gd 与 TinyURL 的公开 API 不用过验证也能建链（t.ly 没有这条路）。另外提醒一句：短链服务商可以随时改规则、关停免费档（前车之鉴：Giffgaff 2026 年批量断开境外预付用户），印在传单、海报上的短链，优先选能自定义别名、永久有效的那家，并留好原始长链备份。
+
+**不适用人群：** 需要改目标、删链接、看详细点击来源、挂自己域名的，别在免费档里找，三家免费档全都不给；商业邮件里慎用 is.gd（条款禁商邮），重要营销链直接上付费档。
+
+## 坑点汇总
+
+- is.gd 首页、t.ly 首页在机房 IP 下直接弹 Turnstile，6 次 / 3 轮点击全失败——不是密码错、不是账号问题，是 IP 被拦；换家用网络或走 API。
+- TinyURL 提交时的 Turnstile 藏在表单里，失败两次后按钮变灰、刷新清空表单——填好的别名要重填，别在刷新后以为链建好了。
+- is.gd 对 blogspot 强制预览页：访客要点两次才能到站，印在二维码、传单上之前先实测点击路径。
+- is.gd 统计地址只认别名：`is.gd/stats.php?url=jyblog1130` 是对的，写成 `?url=is.gd/jyblog1130` 会报无效。
+- TinyURL 预览页用 `tinyurl.com/preview/别名`，`preview.tinyurl.com` 在机房 IP 下 403。
+- is.gd、TinyURL 免费建的链都改不了、删不掉；TinyURL 访客链只存在你自己的浏览器记录里。
+
+## 来源
+
+（官方链接 + 核实日期 2026-11-30；第三方核查注明核查日期）
+
+- is.gd 首页：https://is.gd/ —— 2026-11-30 实测：Turnstile 验证页（Ray ID a6259bd029ddb728；Microlink 独立会话 Ray ID a6259c28fff32139）
+- is.gd 官方 API：https://is.gd/create.php —— 2026-11-30 实测：jyblog1130 建链成功；API 限额 200 次/小时/IP，引自第三方 2026-11-19 核查
+- 本次短链：https://is.gd/jyblog1130 —— 2026-11-30 实测：强制预览页；对照链 https://is.gd/jytest1130（example.com）301 直跳
+- is.gd 统计页：https://is.gd/stats.php?url=jyblog1130 —— 2026-11-30 实测：建链 2026-11-30 00:14 UTC，访问 3 次
+- TinyURL 首页：https://tinyurl.com/ —— 2026-11-30 实测：表单可填，提交被反滥用拦截
+- TinyURL API：https://tinyurl.com/api-create.php —— 2026-11-30 实测：29nalbrm 建链成功
+- 本次短链：https://tinyurl.com/29nalbrm —— 2026-11-30 实测：301 跳转，终点 200
+- TinyURL 预览页：https://tinyurl.com/preview/29nalbrm —— 2026-11-30 实测：正常显示目标
+- t.ly 首页：https://t.ly/ —— 2026-11-30 实测：Turnstile 验证页（Ray ID a625ac59aef0816b；Microlink 独立会话 Ray ID a6259ca38ee7429e）
+- is.gd FAQ 与条款（第三方核查 2026-11-19）：https://fattyurl.com/blog/is-gd-alternative/ ；API 与别名规则：https://rottenwifi.com/is-gd-shortens-urls-your-way-features-limits-privacy-and-api-guide/
+- TinyURL 免费档（第三方核查 2026-11-18）：https://trimlink.co/blog/tinyurl-free-plan-limits
+- T.LY 免费与付费（第三方核查 2026-11-11、2026-11-18）：https://clik.so/blog/tly-alternatives 、https://trimlink.co/blog/t-ly-alternative
+
+## 免费大文件传输三家横评 2026 年 11 月实测：两家"免注册"都要邮箱，只有 Wormhole 真不用
+
+# 免费大文件传输三家横评 2026 年 11 月实测：两家"免注册"都要邮箱，只有 Wormhole 真不用
+
+**一句话导读：** 同一个 10MB 测试文件，三家轮流发一遍：WeTransfer 与 SwissTransfer 首页都写着"无需账号"，点到最后一步却都卡在"发件人邮箱必填"；只有 Wormhole 从头到尾没要过邮箱和账号，1 分钟内链接就出来了——但它的链接只活 24 小时。
+
+**最后核实：2026-11-27**
+
+## 前置条件（需要什么）
+
+- 一个浏览器（Chrome / Edge / Safari / Firefox 都行）。
+- 一个测试文件。本文三家用的都是同一个本地生成的 `transfer-test-10MB.bin`（10,485,752 字节，约 10MB，SHA-256 以 `89ed08e0` 开头、`14ff96e` 结尾），内容是随机数据，不含任何个人信息。
+- **全程 0 美元，没注册任何账号，没输入任何邮箱。** 实测分两轮：第一轮浏览器在 WeTransfer 上传步骤失控中断；恢复后 2026 年 11 月 27 日 12:44–12:52 用真实浏览器完成三家实测。
+
+## 实测总览：三家开箱都只要几分钟，花费 0 美元
+
+| # | 操作 | 结果 | 耗时 |
+|---|---|---|---|
+| 1 | WeTransfer 加文件点发送 | 文件加上了，点 Transfer 先要收件邮箱，改"Create a link"仍要"Your email"，没邮箱不生成链接、不开始上传 | 约 1 分钟（到拦截为止） |
+| 2 | SwissTransfer 加文件点发送 | 文件加上了（10 MB / 50 GB），选 30 天、设下载次数都行，点 Transfer 报"The email field is required."，没邮箱不生成链接 | 约 2 分钟（到拦截为止） |
+| 3 | Wormhole 上传 | 链接 1 分钟内出现，约 2 分钟内显示"Uploaded"，无账号、无邮箱 | 约 2 分钟 |
+| 4 | Wormhole 接收页验证 | 新标签页打开链接，"You've got a file!"，文件名与 10.5 MB 显示无误；独立会话（Microlink）复核同一链接，同样正常显示 | — |
+| 5 | Wormhole 下载按钮 | 点"Download file"后页面无进度提示，本次测试浏览器两次未能捕获到下载文件——下载完成与校验和未验证（见坑点） | — |
+
+总花费：**0 美元**。三家都没到付费页，也都没绑卡。
+
+## 先搞懂：三家说的"免费"不是同一个东西
+
+- **WeTransfer 免费档：** 每次最多 3GB，每月最多 10 次（首页写每月总量 30GB，定价页写 3GB/月，两处措辞不一致），链接免费只活 1 天或 3 天，仅限非商业用途。
+- **SwissTransfer 免费档：** 每次最多 50GB，不限次数，链接 1–30 天，下载最多 250 次，可设密码。
+- **Wormhole：** 每次最多 10GB，页面未标每月上限，链接最长 24 小时，下载次数 1–100 次可选，端到端加密。
+- **关键区别不在"免费多少"，在"要不要留邮箱"：** WeTransfer 与 SwissTransfer 都要发件人邮箱；Wormhole 不要任何信息。
+
+## 步骤一：WeTransfer——首页写"无需账号"，发送先要邮箱
+
+打开 https://wetransfer.com/ ，首次会先弹条款确认（"You're almost there — To continue, please agree to our Terms of Service…"），点"I agree"进发送面板。
+
+![WeTransfer 首页条款确认](https://jianyunyi.gv.uy/img/2026-11-27-免费大文件传输三家横评/step1.webp)
+
+面板上写着免费方案："No account needed, and no strings attached."、"Send up to 3GB per transfer"、"Up to 10 transfers per month"、"Total monthly limit of 30GB"、"Links expire in 3 days"，以及传输 TLS、静态 AES-256 加密。加上测试文件后显示"transfer-test-10MB.bin 10 MB · bin"、"1 item"、"3.0 GB remaining"，标题自动填成文件名。
+
+点 Transfer，不填任何东西时提示："Whoops! We need the email address you want to send these files to"，下面给"OR Create a link"。以为链接能绕过邮箱？点"Create a link"后面板切到链接模式，按钮变成"Get a link"，收件人邮箱栏没了，但"Your email"栏还在，旁边写着"We ask for your email to keep the community safe."。不填邮箱点"Get a link"，"Your email"变红、同一提示再出现一次，不生成链接、不开始上传。
+
+![WeTransfer 官方免费说明：免费账号才能开始发文件](https://jianyunyi.gv.uy/img/2026-11-27-免费大文件传输三家横评/step2.webp)
+
+这不是页面 bug，是官方规则：WeTransfer 帮助中心写明，自 2024 年 11 月起发送必须有账号；首次上传时用邮箱加验证码自动建一个免费账号。官方免费说明页也直说："A free WeTransfer account is all you need to start moving files." 收件人不用注册，能直接下载。
+
+有效期下拉（默认 3 天）：Keep forever、1 year、60 days、30 days、7 days、3 days Free（已选）、1 day Free——免费只有 1 天或 3 天，其余是付费项。
+
+**结论：没留邮箱，WeTransfer 发不出去。** 首页那句"No account needed"指的是收件人不用账号，发送端从 2024 年 11 月起就要账号了。
+
+## 步骤二：SwissTransfer——50GB 是真的，邮箱也是真要
+
+打开 https://swisstransfer.com/ ，先是一张介绍卡："Send up to 50 GB"、"Free and no registration required"、"Files stored in Switzerland"、"Share by link or e-mail"、"Transfer validity up to 30 days"、"Up to 250 downloads per transfer"，点"I agree"进上传页。
+
+![SwissTransfer 首页介绍卡](https://jianyunyi.gv.uy/img/2026-11-27-免费大文件传输三家横评/step3.webp)
+
+加上测试文件显示"1 file added"、"10 MB / 50 GB"。有效期下拉：1 day、3 days、7 days、15 days、30 days、60 days UPGRADE；选 30 天后提示："Your link remains active for the first 15 days. An email will be sent inviting you to extend it for an additional 15 days."——也就是说选 30 天，文件先活 15 天，第 12 天官方发邮件请你延期，点了才能再活 15 天；不留邮箱拿不到延期，30 天是拿不满的。首页卡片还写着"60 days maximum availability*"，脚注才是"* The 60-day validity option is available only with the SwissTransfer Enterprise plan."——60 天那档只给企业付费版，免费别惦记。
+
+"Other options"里能设下载次数（1 / 20 / 100 / 250，默认 250，Unlimited 是付费项）、可选密码、语言默认 English。
+
+到这一步都还顺利，然后点 Transfer："The email field is mandatory." 补选有效期再点一次，还是"The email field is required."，邮箱框标红。哪怕选的是 Link 模式、不发邮件给任何人，发件人邮箱照样必填；不填就不上传、不生成链接。在此停下，没输邮箱。
+
+![Infomaniak 官方文档：SwissTransfer 数据上限说明](https://jianyunyi.gv.uy/img/2026-11-27-免费大文件传输三家横评/step4.webp)
+
+官方文档（Infomaniak 帮助中心《Understanding SwissTransfer Data Limits》，2026-11-26 更新）写明：单次最多 50GB；有效期 1 / 3 / 7 / 15 / 30 天，60 天要 Enterprise；选 30 天的，15 天后自动删，第 12 天发邮件邀你延期；下载次数 1 / 20 / 100 / 250；过期后永久删除，连客服也恢复不了。加密是传输 TLS、静态 AES-256，官方明确说这不是端到端加密。
+
+还有一条对国内读者最要紧的：多家第三方核查指出，SwissTransfer 在约 55–60 个国家/地区不让创建传输，其中包括中国（接收不限地区）。本次实测走的是美国出口 IP，可以正常打开上传；没有在中国 IP 下验证过这条限制，写在这里是提醒：人在国内的话，先别把 SwissTransfer 当主力，打开能用再说。
+
+## 步骤三：Wormhole——唯一真免邮箱，1 分钟出链接
+
+打开 https://wormhole.app/ ，没有条款弹窗、没有 Cookie 墙、没有验证码，直接就是上传框："Simple, private file sharing"、"Select files to send"、"Or drag stuff here"、"Send up to 10 GB"，旁边写着端到端加密、链接自动过期。
+
+![Wormhole 首页](https://jianyunyi.gv.uy/img/2026-11-27-免费大文件传输三家横评/step5.webp)
+
+选了测试文件，几乎立刻显示"Your file is ready to share!"和链接，页面提示"Encrypting…"、"No need to wait! Your recipient can start downloading before this finishes."；等了约 20 秒，变成"Encrypted — End-to-end encrypted"、"Uploaded — You can close this page now"。按分钟时间戳：12:46 选文件、12:47 链接已出现、12:48 确认上传完成——链接 1 分钟内就有了，上传完成在 2 分钟内（时间戳只精确到分钟，这里不编秒数）。
+
+本次生成的测试链接：`https://wormhole.app/a75zR3#3cWr_ul_poXTIbH0icfSmA`（24 小时后失效，仅作实测凭证）。发送方页面写着"Expires 11/28/2026, 12:47:51 PM or after 100 downloads"（24 小时或 100 次下载后失效）。有效期可选 60 分钟 / 2 / 6 / 12 / 24 小时（默认 24 小时），下载次数可选 1 / 5 / 10 / 20 / 50 / 100 次（默认 100 次）。页面上没看到密码选项。
+
+新标签页打开链接（收件人视角）："You've got a file!"、"1 File"、"transfer-test-10MB.bin 10.5 MB"、"Expires in 24 hours or after 100 downloads"，有"Download file"、"Copy link"、"Send by email"、"Show QR code"四个按钮，全程不用账号、不用邮箱。随后用独立会话（Microlink）重新打开同一链接，同样正常显示文件页——链接是真的活着，不是发送页自己的幻觉。
+
+![Wormhole 收件人页面：独立会话打开同一链接](https://jianyunyi.gv.uy/img/2026-11-27-免费大文件传输三家横评/step6.webp)
+
+诚实说明一点没做完的：点"Download file"后页面没有任何进度或完成提示，本次测试浏览器两次都没捕获到下载文件，所以下载耗时、下载下来的文件大小与校验和都没验证——不要把这次写成"已下载 10.5MB、校验一致"。接收页文件名与大小无误是验证过的；下载本身，第三方 ToolFindly 在 2026 年 11 月 7 日的复测里做过：21.2MB 文件 8 秒内下载完成，两份 SHA-256 一致。这里只转述它的结果，不冒充自己的。
+
+## 对照表：免费档一次看清
+
+| | WeTransfer（免费） | SwissTransfer（免费） | Wormhole（免费） |
+|---|---|---|---|
+| 单次上限 | 3GB | 50GB | 10GB（超 5GB 走 P2P，发送页要一直开着） |
+| 链接有效期 | 免费 1 天或 3 天 | 1–30 天（选 30 天先活 15 天，邮件延期再 +15 天） | 最长 24 小时（可缩到 60 分钟） |
+| 每月次数 | 10 次或 3GB/30 天 | 不限次数 | 页面未标每月上限 |
+| 发送要账号吗 | 首页写"无需账号"，实际发送要免费账号（邮箱+验证码自动建号） | 宣传"无需注册"，实际链接模式也强制填发件人邮箱 | 不要账号、不要邮箱 |
+| 密码保护 | 免费也有（官网称） | 有（可选密码框） | 无密码选项 |
+| 下载次数上限 | 未标 | 1 / 20 / 100 / 250 可选 | 1–100 可选 |
+| 加密 | 传输 TLS、静态 AES-256（非端到端） | 传输 TLS、静态 AES-256（官方明说不是端到端） | 端到端 AES-128-GCM，密钥在链接 # 后面，服务器看不到 |
+| 文件存哪 | 未说明 | 瑞士 | Backblaze（美国）；≤5GB 服务器存 24 小时，>5GB 走 P2P |
+| 中国 IP 发件 | 未见限制说明 | 约 55–60 国受限，含中国（第三方核查，未在中国 IP 下实测） | 未见限制说明 |
+| 信任前科 | 2025 年 7 月条款加过 AI 训练条款，舆论反弹后删除 | 无 | 无 |
+
+## 结论：按场景选，别按名气选
+
+- **不想留邮箱、马上要发、文件 ≤10GB、对方 24 小时内能下：Wormhole。** 是唯一全程零邮箱、零账号的。代价是链接只活 24 小时、超 5GB 要挂着发送页、没有密码保护。
+- **文件 10–50GB、能留邮箱、链接要活半个月以上：SwissTransfer。** 50GB、不限制次数、能设密码和下载次数。但人在中国 IP 下据称建不了传输，选 30 天要靠邮件延期。
+- **客户只认 WeTransfer、文件 ≤3GB、愿意注册免费账号：WeTransfer。** 对方不用注册就能下，体验最熟。但免费每月 10 次或 3GB、链接 3 天、仅限非商业用途；商用交付别拿免费档顶。
+- **不适用人群：** 想拿链接当长期网盘的，三家都不适合（最长也就 30 天）；发商业交付又不想留痕的，WeTransfer 免费档条款明确只限非商业用途；人在国内又不想留邮箱的，三家全都不合适，相对最能用的还是 Wormhole，但 24 小时要算好时间。
+
+## 费用、坑点与注意事项
+
+- **花费：0 美元。** 三家都没到付费页，也都没绑卡。
+- **"免注册"三个字要拆开看：** WeTransfer 的"无需账号"说的是收件人；SwissTransfer 的"无需注册"是真的不用注册账号，但发件人邮箱必填——"不要账号"不等于"不要邮箱"，这篇就是在这个字眼上栽的跟头，两家都一样。
+- **SwissTransfer 选 30 天不等于稳活 30 天：** 第 15 天自动删，第 12 天的延期邮件不点就没了；要发给客户的东西，选 15 天以下更稳。
+- **Wormhole 链接里的 # 后面那段就是解密钥匙：** 谁拿到完整链接谁就能下，发链接的渠道要和发密码一样谨慎；链接 24 小时就过期，过期别找客服，没人能恢复。
+- **超 5GB 用 Wormhole：** 官方 FAQ 说走点对点，发送页必须一直开着，对方下完才能关；关了就断。
+- **WeTransfer 免费档的月度上限，官网自己两处措辞不一致：** 首页写"Total monthly limit of 30GB"，定价页写"Share and receive up to 3 GB / month"；按"每月 10 次、每次最多 3GB"算是 30GB 总量，写进计划时按 10 次 / 3GB 这组更稳的数算。
+- **信任前科：** WeTransfer 2024 年 7 月被 Bending Spoons 收购，同年 9 月裁员约 75%；2025 年 7 月新条款加了机器学习训练条款，舆论反弹后两周内删除，公司称从未用用户文件训练。条款删了，记忆还在，发敏感文件前自己掂量。
+- **本次未验证的：** WeTransfer 与 SwissTransfer 输入邮箱之后的流程（验证码、建号、上传耗时、下载校验）——按任务规则不填表，到邮箱这步就停了；Wormhole 的下载完成与校验和——测试浏览器两次没捕获到下载文件；SwissTransfer 的中国 IP 限制——只在美国出口 IP 下测过。
+
+## 来源
+
+- WeTransfer 首页与免费说明页（官网，2026-11-27 核实）：https://wetransfer.com/ ；https://wetransfer.com/resources/free-file-transfer/start-sending-files-for-free
+- WeTransfer 定价页（官网，2026-11-27 核实）：https://creativecontentoffice.wetransfer.com/pricing?trk=NAV_pricing
+- WeTransfer 帮助中心"Why do I need to create an account to send a transfer?"（官网，2026-11-27 核实）：https://dashcamownersaus.wetransfer.com/help-center/accounts/why-account-needed-to-send ——自 2024 年 11 月起发送须有账号，首次上传用邮箱加验证码自动建免费账号。
+- SwissTransfer 首页（官网，2026-11-27 核实）：https://www.swisstransfer.com/
+- Infomaniak 帮助中心《Understanding SwissTransfer Data Limits》（官网，2026-11-26 更新，2026-11-27 核实）：https://www.infomaniak.com/en/support/faq/2929/understanding-swisstransfer-data-limits
+- Infomaniak 帮助中心 SwissTransfer FAQ（官网，2026-11-27 核实）：https://www.infomaniak.com/en/support/faq/admin2/swiss-transfer?i=1
+- Wormhole 首页、FAQ 与安全页（官网，2026-11-27 核实）：https://wormhole.app/
+- ToolFindly《How to Send Large Files Free Without Sign Up: 4 Transfer Tools I Tested (2026)》（2026-11-07 复测，2026-11-27 核实）：https://toolfindly.com/send-large-files-free-without-sign-up/ ——Wormhole 下载 SHA-256 一致的第三方复测。
+- Nivlo《WeTransfer alternatives 2026: limits and expiry》（数据截至 2026-10-28，2026-11-27 核实）：https://www.nivlo.com/en/guides/wetransfer-alternatives/
+- Sto.care《Send Large Files Free: 22 Services Tested & Ranked (2026)》（2026-11-27 核实）：https://sto.care/blog/how-to-send-large-files-free/
+- SaaSFerry《WeTransfer Alternatives: 15 Free and Paid Picks, Compared》（2026-11-19 核查，2026-11-27 核实）：https://saasferry.com/file-sharing/wetransfer-alternatives/
+- Hack'celeration《Best Large File Transfer Services 2026》（2026-11-27 核实）：https://www.hackceleration.com/labs/best/large-file-transfer ——SwissTransfer 约 60 国发件受限（含中国）的来源。
+- Comfyfile《9 Best WeTransfer Alternatives in 2026》（2026-11-27 核实）：https://www.comfyfile.com/blog/best-wetransfer-alternatives ——Bending Spoons 收购、裁员、2025 年 7 月 AI 训练条款风波的来源。
+- ReviewGalore《WeTransfer Review 2026》（2026-11-27 核实）：https://reviewgalore.com/reviews/wetransfer ——Reddit 用户讨论（条款与团队版改价）的汇总来源。
+
+## 零注册、不绑卡，免费二维码三家横评 2026 年 11 月实测：两家真免费，一家默认给你动态码
+
+# 零注册、不绑卡，免费二维码三家横评 2026 年 11 月实测：两家真免费，一家默认给你动态码
+
+**一句话导读：** 同一个网址，三家二维码生成器各做一枚，下载下来的文件逐个解码验货：QRCode Monkey 和 goQR.me 全程零注册，码里装的就是你的原网址；QR Code Generator（Bitly 旗下）页面标题写着 Static URL，默认却开着“Scan tracking”，预览顶上直接挂着粉色“Dynamic QR Code”标签——这枚默认码不注册连 JPG 都下不下来。
+
+**最后核实：2026-11-25**
+
+## 前置条件（需要什么）
+
+- 一个浏览器（Chrome / Edge / Safari / Firefox 都行）。
+- 一个要印的网址。本文三家用的都是同一个：`https://jianyunyi.blogspot.com`。
+- **三家都不需要账号、不需要手机号、不需要信用卡，全程 0 美元。** 本次实测在 2026 年 11 月 25 日 08:00–08:09 用真实浏览器完成，下载下来的 4 个文件随后在本地逐个解码验证。
+
+## 实测总览：三家开箱都只要几分钟，花费 0 美元
+
+| # | 操作 | 结果 | 耗时 |
+|---|---|---|---|
+| 1 | QRCode Monkey 生成并下载 | PNG 成功下载两次（黑白版、蓝色版），每次下载后弹一次注册推广窗，关掉就能继续 | 约 3 分钟 |
+| 2 | goQR.me 生成并下载 | PNG 成功下载，全程没有任何注册、登录、付费提示；关下载框后弹一次自愿捐赠窗 | 约 2 分钟 |
+| 3 | QR Code Generator 关掉追踪后下载 | 关掉默认开启的 Scan tracking，JPG 成功下载；PNG 下不下来，弹注册窗 | 约 3 分钟 |
+| 4 | QR Code Generator 默认状态下载 | 保持默认（追踪开启）点 DOWNLOAD JPG，两次都只弹出注册窗，没有文件下载 | 约 2 分钟 |
+| 5 | 解码验货 | 4 个下载文件 + goQR 免费 API 出图，逐个解码，全部指向原网址 | 约 5 分钟 |
+
+总花费：**0 美元**。三家都没有出现付费墙，也没有要求输入邮箱。
+
+## 先搞懂：静态码和动态码，印之前必须分清
+
+这是整篇最重要的一节，决定你印出去的东西会不会突然变砖。
+
+- **静态码：** 网址直接写进图案里，中间没有人。印出去就改不了地址，但谁也关不掉它——只要你自己的网址还活着，码就能扫。
+- **动态码：** 图案里装的是生成器公司的短链（比如 qrco.de），扫码先到它的服务器，再跳转到你的页面。好处是能改地址、能数扫码量；代价是试用一到期、订阅一停，服务器就不再转发，**所有印出去的码同时失效**——菜单、名片、包装、招牌一起死。
+- **印之前自查，一秒钟：** 手机相机对准码，先看地址再点。显示你自己的网址，就是静态；显示生成器公司的短链，就是动态。
+
+## 步骤一：QRCode Monkey——定制最全，下载后弹注册窗但能关
+
+打开 https://www.qrcode-monkey.com/ ，页面就是生成器，不用注册、不用登录。顶部有 14 种内容类型：URL、Text、Email、Phone、SMS、vCard、meCard、Location、Facebook、Twitter、YouTube、WiFi、Event、Bitcoin。
+
+![QRCode Monkey 生成器页面](https://jianyunyi.gv.uy/img/2026-11-25-免费二维码三家横评/step1.webp)
+
+在 URL 框粘贴测试链接，点“Create QR Code”，预览马上生成。清晰度滑块默认 1000 x 1000 Px，拖到最右是最大值 2000 x 2000 Px，重新生成后点“Download PNG”。我下了两次：一次默认黑白，一次把前景色改成 #0066CC 蓝色（展开“SET COLORS”改的，预览立刻变蓝），两次都成功下载。
+
+下到的文件实测数据：
+
+- 黑白版：PNG，**2277 x 2277 像素，21,722 字节**（滑块标的是 2000 上限，实际文件是 2277，含留白边距）。
+- 蓝色版：PNG，**2277 x 2277 像素，21,792 字节**。
+- 每次下载后都会弹出同一个 QRCG by Bitly 注册推广窗，标题是“QR Code Generator PRO”，按钮“FREE SIGN UP”——关掉就能继续，没有强制注册。
+- 导出按钮并列提供 Download PNG、.SVG、.PDF*、.EPS*（* 号注明“no support for color gradients”，即 PDF 和 EPS 不支持渐变色）。**本次只实际下载验证了 PNG，SVG、PDF、EPS 没有逐个下载验证。**
+
+“Statistics and Editability”（统计与可编辑）开关默认是 OFF。点它不会开启，而是弹出同一个 PRO 注册窗，文案是让你注册看扫码统计。页面正文也写明了：“The created static QR code is 100% free but if you need scan statistics, flexible editability and more features then have a look at our QR Code Generator for professionals.”——免费码是静态码，统计和可编辑属于付费功能。
+
+官网 FAQ 原话：生成的码“do not expire and will work forever”，“There is no limit and the created QR code will work forever”，且明确可用于商业用途。Logo 可以自己上传（png、jpg、gif、svg，最大 2 MB）或从图库选，纠错率最高 30%，也就是说码面最多 30% 被 logo 盖住还能扫。
+
+## 步骤二：goQR.me——最干净，全程连注册提示都没有
+
+打开 https://goqr.me/ ，点网址类型图标，输入测试链接，预览自动生成，不用点生成按钮。点预览下方的“Download”打开下载对话框。
+
+![goQR.me 生成器页面](https://jianyunyi.gv.uy/img/2026-11-25-免费二维码三家横评/step2.webp)
+
+下载对话框里实际提供的按钮只有四种：**SVG、EPS、PNG、JPEG**，没有见到 GIF 按钮——但页面正文另称支持“PNG, GIF, JPEG (incl. high resolution), PDF, SVG, EPS”，两者不完全一致，写稿时以对话框实际按钮为准。尺寸滑块默认 400，拖到最右是最大值 1000（即 1000 像素），本次就是按 1000 下载的。
+
+下到的文件：PNG，**1000 x 1000 像素，987 字节**。全程没有任何注册、登录、付费提示。关闭下载框后出现一次自愿捐赠弹窗“Was goQR.me helpful?”，按钮是“Buy me a coffee”，直接关掉就行，不是注册墙。
+
+页面上的免费说明原文：“You can use the QR code completely free of charge (commercial and print usage allowed).”矢量格式说明：“We offer QR codes in print quality – the vector graphic formats EPS and SVG can be downloaded for free and without registration.”这个站没有统计、动态码的概念，生成的是直接含测试链接的静态码。
+
+顺带验了它的免费 API：一条 GET 请求 `https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&margin=10&data=https://jianyunyi.blogspot.com`，直接返回一张 1000 x 1000 的 PNG（984 字节），本地解码同样指向原网址。自己批量生成码、或者在程序里调用，用这个接口就行，不用走网页。
+
+## 步骤三：QR Code Generator——默认动态码，免费 JPG 藏在开关后面
+
+打开 https://www.qr-code-generator.com/ ，首页点免费静态码列表里的“Website”，进入静态网址码页面（标题是“Generate QR Code for URL for Free”）。输入测试链接，预览自动生成——但先别急着下载，看两处地方：
+
+![QR Code Generator 静态码页面：Scan tracking 默认开启](https://jianyunyi.gv.uy/img/2026-11-25-免费二维码三家横评/step3.webp)
+
+第一，**“Scan tracking”开关默认就是开着的（蓝色、已勾选）。** 只要它开着，预览上方就会出现粉色标签“Dynamic QR Code”，下方还挂着 Total scans、Unique scans、Top location 三项统计占位（灰色占位条，没有数字）。也就是说，虽然页面标题写着 Static URL，但默认给你的其实是动态码。把开关关掉，粉色标签和统计占位立刻消失，只剩二维码预览，这时才是静态码。
+
+该站自己的定义也写得很清楚：静态码生成后不能编辑、扫码无法追踪；动态码则可以随时改内容、改链接、修错字，还能统计扫码量和地点。动态码的代价就是它要经过该站服务器中转——而这正是后面会出事的地方。
+
+第二，**下载格式。** 主按钮是“DOWNLOAD JPG”。关掉追踪之后点它，JPG 成功下载：**300 x 300 像素，22,222 字节**，本地解码指向原网址（静态码，验证通过）；下载的同时会弹出注册推广窗，关掉即可。但点下拉菜单里的“Download PNG”，直接弹出注册窗“Sign up to download your QR Code”，没有下载任何文件。官网 FAQ 原文与此一致：免注册只能下高清 JPG；要 PNG、SVG、EPS 必须注册账号，而且 EPS 只有黑白、没有设计样式。
+
+而保持默认状态（追踪开启）点 DOWNLOAD JPG 时，两次尝试都只弹出注册窗“Sign up to download your QR Code”，**没有任何文件下载**。也就是说：默认动态码在不注册的情况下根本拿不到文件；免费 JPG 只属于关掉追踪之后的静态码。
+
+![QR Code Generator 定价页：14 天免费试用](https://jianyunyi.gv.uy/img/2026-11-25-免费二维码三家横评/step4.webp)
+
+定价页页首写着“Find the perfect plan. Start with 14 days for free.”最便宜的 STARTER：**按年付 $9.99/月，年总额 $119.88**（标注年付省 50%），含 2 个动态码、10,000 次扫码、1 个用户；按月付是 $19.99/月。ADVANCED $18.99/月（年付，年总额 $227.88），50 个动态码、扫码不限；PROFESSIONAL $49.99/月（年付，年总额 $599.88），250 个动态码。另注增值税不含。试用问答原文：“Your first 14 days are on us. Simply create your free account to get started.”
+
+## 步骤四：解码验货——三份下载文件里到底装了什么
+
+只看预览不够，下载下来的文件要逐个解码，看图案里到底装了什么地址。我用本地工具把 4 个下载文件（Monkey 黑白、Monkey 蓝色、goQR、QRCG 追踪关闭后的 JPG）逐个解码，结果如下：
+
+![三份下载文件的解码对照](https://jianyunyi.gv.uy/img/2026-11-25-免费二维码三家横评/step5.webp)
+
+| 文件 | 尺寸 | 大小 | 解码结果 |
+|---|---|---|---|
+| QRCode Monkey 黑白 PNG | 2277 x 2277 | 21,722 字节 | https://jianyunyi.blogspot.com |
+| QRCode Monkey 蓝色 PNG | 2277 x 2277 | 21,792 字节 | https://jianyunyi.blogspot.com |
+| goQR.me PNG | 1000 x 1000 | 987 字节 | https://jianyunyi.blogspot.com |
+| QR Code Generator JPG（追踪已关） | 300 x 300 | 22,222 字节 | https://jianyunyi.blogspot.com |
+
+四份文件解出来的全是原网址，没有任何中间短链、没有水印、没有多余参数。另外 goQR 免费 API 出的那张图也解出同一网址。
+
+有一项**没有验证**，如实写明：默认动态码（追踪开启时）的图案里装的到底是什么短链——因为不注册就下不到它的文件，没法解码。能确认的是页面自己的“Dynamic QR Code”标签、统计占位和该站对动态码的定义；按该站帮助中心的说法，试用结束动态码会被停用、扫码跳转到服务页而非原地址。
+
+## 对照表
+
+|  | QRCode Monkey | goQR.me | QR Code Generator |
+|---|---|---|---|
+| 注册 | 不用 | 不用 | 静态 JPG 不用；PNG/SVG/EPS 要注册；默认动态码要注册才下得到 |
+| 免费码类型 | 静态 | 静态 | 默认动态；关追踪后静态 |
+| 免注册下载格式 | PNG（已验）；SVG/PDF/EPS 按钮在，未逐个验 | PNG（已验）；SVG/EPS/JPEG 按钮在 | 仅 JPG |
+| 实测下载尺寸 | PNG 2277 x 2277 | PNG 1000 x 1000 | JPG 300 x 300 |
+| 矢量导出 | SVG/PDF/EPS（PDF/EPS 不带渐变与设计） | SVG/EPS | 注册后才有 |
+| Logo/改色 | 有，logo 最大 2 MB，纠错 30% | 付费功能（站内广告位提示） | 注册后才有 |
+| 统计/改地址 | 无（属 PRO 付费功能） | 无 | 付费功能 |
+| 免费码过期 | 官网称永不过期、无扫码上限 | 静态码无过期概念 | 静态码官网称永不过期；动态码试用 14 天，结束后停用 |
+| 商业用途 | 明确免费 | 明确免费（含广告用途） | 静态码免费 |
+| 下载后弹窗 | 注册推广窗，可关 | 自愿捐赠窗，可关 | 注册推广窗，可关；默认动态时是注册墙，下不到文件 |
+| 最便宜付费档 | 无（本工具免费，动态功能在 PRO） | 无（捐赠制） | Starter $9.99/月（年付，$119.88/年） |
+
+## 结论：分别适合谁
+
+- **印名片、菜单、包装、招牌，要矢量文件交给印刷厂：选 QRCode Monkey。** 免费档就有 SVG/PDF/EPS，logo 和改色全开，码永不过期。忍受一下每次下载后弹一次注册窗（关掉就行），或者直接当它不存在。
+- **随手要一个码、要嵌进自己程序批量生成：选 goQR.me。** 全程最干净，没有任何注册提示，还有免费 API 一条请求出图。代价是 PNG 最大只有 1000 像素，定制只有改尺寸，logo、改色、统计一概没有。
+- **QR Code Generator：只适合已经打算付费、确实需要改地址和扫码统计的人。** 免费档的正确用法是：先把 Scan tracking 关掉，再下 JPG；默认状态不要直接印。它的 14 天试用期一过，试用期内做的动态码会被停用，扫码跳到服务页——印之前先想好，14 天后你还愿不愿意每年付 $119.88。
+- **不适用人群：** 需要动态码但不想付费的人，三家免费档都给不了（Monkey 和 goQR 根本没有动态码，QRCG 的动态码要付费）。真需要改地址又不想付年费，有个土办法：静态码指向你自己网站上的一个固定页面，以后改地址只改自己站内的跳转，码不用重印。
+
+## 注意事项、费用、坑点
+
+- **费用：0 美元。** 三家实测全程没有付费墙，没有要求输入邮箱或信用卡。
+- **最大的坑：默认动态码。** QR Code Generator 的 Scan tracking 默认开启，页面标题写 Static URL，实际给的是动态码。第三方整理的用户投诉里，试用结束动态码失效是头号问题：该站 Trustpilot 评分 1.5/5（9,200 多条评价，截至 2026 年 3 月）；帮助中心原话是试用结束动态码“are deactivated and point to a service page rather than the original destination”。付费后取消也一样：动态码在已付费期加 30 天之后同样停用。印了几千张名片才发现码死了，返工成本比年费贵得多。
+- **印之前先扫码看地址。** 手机相机对准码，**先看地址再点**：显示你自己的网址就是静态，显示 qrco.de、l.ead.me 这类生成器短链就是动态。已经印出去的码也可以这样自查。
+- **Monkey 的 PDF 和 EPS 不带设计。** 官网写明 logo 和设计选项目前只在 PNG 和 SVG 里保留，PDF 和 EPS 只有经典黑白码；渐变色在 PDF/EPS 里也不支持。要带 logo 的印刷稿，导出选 SVG。
+- **goQR 对话框与页面文字不一致。** 页面正文列了 GIF 和 PDF，实际下载对话框只有 SVG、EPS、PNG、JPEG 四个按钮；要 GIF 或 PDF 得换别的工具。
+- **颜色对比度决定能不能扫。** 前景一定要比背景深得多，浅色字、黄色底、金色字印出来经常扫不出来；Monkey 自己也会在对比度不够时弹警告。logo 别盖超过码面的 30%，否则纠错也救不回来。
+- **静态码印出去改不了地址。** 网址先定死再印；菜单、价格页这种可能换地址的，宁可先在自己站内做个固定短链页面，码指向它，以后只改站内跳转。
+- **其他家的免费动态码也有代价（第三方横评说法，本次未实测）：** 比如 ME-QR 的免费动态码扫码时会先给扫码的人看广告；QRStuff 免费账号的动态码 30 天过期、每月 50 次扫码上限。动态码没有白吃的午餐，免费档总有一处在收费——要么是钱，要么是扫码人的注意力，要么是有效期。
+- **顺带一提（第三方横评说法，本次未实测）：** Chrome 和 Edge 浏览器自带生成二维码的功能，打开页面点分享就能出码，不用注册，适合临时给对面的人扫一下；但它只有 PNG、不能改色加 logo，不适合印刷。
+
+## 来源
+
+- 官方页面（2026-11-25 核实）：QRCode Monkey 生成器与 FAQ https://www.qrcode-monkey.com/ ；goQR.me https://goqr.me/ ；goQR 免费 API https://api.qrserver.com/v1/create-qr-code/ ；QR Code Generator 静态网址码页 https://www.qr-code-generator.com/solutions/static-url-qr-code/ ；QR Code Generator 定价页 https://www.qr-code-generator.com/pricing/
+- 第三方横评与核查（2026-11-25 查阅）：QRBench《Best free QR code generators in 2026》https://www.qrbench.com/best/free/ ；QRBench QR Code Monkey 评测 https://www.qrbench.com/reviews/qr-code-monkey/ ；qrhue《Best Free QR Code Generators (November 2026)》https://qrhue.com/guides/best-free-qr-code-generators/ ；Tidy QR《Do QR Code Generator PRO Codes Expire?》https://tidyqr.com/compare/qr-code-generator-pro/ ；TechUpsider《Do QR Codes Expire?》https://www.techupsider.com/articles/do-qr-codes-expire ；Consumer Rights Wiki《Bitly QRCodeGenerator.com QR code lockout》https://consumerrights.wiki/w/Bitly_QRCodeGenerator.com_QR_code_lockout ；Toolsque《QR Code Expired》https://toolsque.com/qr-code-expired/ ；Snapkit《Why Did My QR Code Stop Working?》https://snapkit.store/resources/qr-code-stopped-working
+- 实测记录：真实浏览器 2026-11-25 08:00–08:09（同一测试链接 https://jianyunyi.blogspot.com ，零注册、零绑卡、0 美元），下载文件本地解码验证；QRCG 默认动态码因注册墙无法下载，未做解码验证，文中已注明。
+
+## 零注册、不绑卡，免费临时邮箱三家横评 2026 年 11 月实测：Guerrilla 当天停发，10 分钟邮箱的延长按钮没加上时间
+
+# 零注册、不绑卡，免费临时邮箱三家横评 2026 年 11 月实测：Guerrilla 当天停发，10 分钟邮箱的延长按钮没加上时间
+
+**一句话导读：** 注册个账号就要留邮箱，又不想把真实邮箱交出去？Guerrilla Mail、Temp-Mail、10 Minute Mail 这三家免费临时邮箱，我在 2026 年 11 月 23 日上午用真实浏览器逐个打开实测：三家全程零注册、零绑卡、0 美元，但 Guerrilla 唯一能发信的卖点当天被暂停了，10 分钟邮箱点了一次延长也没加上时间，Temp-Mail 在测试浏览器里两次都没加载出来——这篇把每个翻车现场都如实记下来，再告诉你三家分别适合谁。
+
+**最后核实：2026-11-23**
+
+## 前置条件（需要什么）
+
+- 一个浏览器（Chrome / Edge / Safari / Firefox 都行）。
+- **三家都不需要账号、不需要手机号、不需要信用卡。** 打开页面就有地址，全程没有出现人机验证之外的注册墙，也没有出现用量上限提示——10 Minute Mail 首开时撞上一次 Cloudflare 人机检查，见步骤四。
+- 关于截图的一句说明：文中 4 张截图是 2026 年 11 月 23 日的实拍（Guerrilla 两张、Temp-Mail 一张、10 Minute Mail 一张）；正文里的地址、倒计时、按钮状态以真实浏览器里的记录为准，截图里的地址是截图会话自己的随机地址，仅作界面示意。
+
+## 实测总览：三家开箱都只要几秒，花费 0 美元
+
+| # | 操作 | 结果 | 耗时 |
+|---|---|---|---|
+| 1 | Guerrilla Mail 开箱 | 地址 qgdexydg@sharklasers.com 即时生成；11 个域名可选；欢迎邮件已在收件箱 | 约 1 分钟 |
+| 2 | Guerrilla Mail 发信 | COMPOSE 页只有一行字 "Sending email has been suspended for today"，当天全站停发，无法发信 | 约 1 分钟 |
+| 3 | Temp-Mail 开箱 | 测试浏览器两次加载失败（空白页，无错误提示）；站点本身在线，条款页已核实；未拿到地址、未做收信实测 | 约 10 分钟（含两次重试） |
+| 4 | 10 Minute Mail 开箱 | 地址 xumpqfwurccvadqkwl@jbsze.net 即时生成，域名是随机的 jbsze.net；倒计时 9:59 起；点一次 "10 more minutes!" 没加上 10 分钟 | 约 5 分钟 |
+| 5 | 外部发件人收信测试 | 两封带唯一标记的测试邮件未能在实测窗口内确认发出，Guerrilla 与 10 Minute Mail 的外部来信收件均未验证 | — |
+
+总花费：**0 美元**。三家都没有注册、绑卡、付费墙。本次实测在 2026 年 11 月 23 日 08:00–11:16 完成。
+
+## 步骤一：Guerrilla Mail 开箱——地址秒出，11 个域名，欢迎邮件已到
+
+打开 https://www.guerrillamail.com/ ，页面就是收件箱，不用注册、不用登录。地址当场生成：我这次拿到的是 `qgdexydg@sharklasers.com`，用户名框里是 `qgdexydg`，域名下拉框当前选中 `sharklasers.com`。
+
+![Guerrilla Mail 收件箱](https://jianyunyi.gv.uy/img/2026-11-23-免费临时邮箱三家横评/step1.webp)
+
+域名下拉框里一共有 11 个选项：sharklasers.com、guerrillamail.info、grr.la、guerrillamail.biz、guerrillamail.com、guerrillamail.de、guerrillamail.net、guerrillamail.org、guerrillamailblock.com、pokemail.net、spam4.me。想换就点下拉框换一个，不用重新开页面。
+
+两个细节值得记：
+
+- **Scramble Address 默认是勾上的。** 勾上时页面高亮显示的是一串加扰地址（我这次先后看到 `108g5dh+252bq5lr0ix1c@sharklasers.com` 和 `108k5xy+e5wvpqjyg00jo@sharklasers.com`，会随时间变化），而不是上面那个基础地址。发测试邮件、填注册表单都用基础地址，别抄加扰的那个。
+- **欢迎邮件已经在收件箱里了。** 发件人 no-reply@guerrillamail.com，主题 "Welcome to Guerrilla Mail"，正文开头是 "Dear Random User, Thank you for using Guerrilla Mail - your temporary email"。这说明它站内的收信通道本身是通的——新会话一建好就有一封系统邮件等着。
+
+页面上还显示收件箱自动更新倒计时 "Next update in: 9 sec."，以及累计处理邮件数（截图时约 217.3 亿封）。首页可见区域没有写明"邮件保留 X 分钟"之类的文字；多家横评称消息约 1 小时后删除，官网首页未明示，这一点按下不表、只作第三方说法。
+
+一个干扰：页面会不定时弹出全屏 Google 广告问卷（我这次先后遇到 "Are you a parent to a child in your household?" 和 "What's your marital status?"），右上角有关闭按钮，关掉就能继续用，底部还有一条购物锚点条。
+
+## 步骤二：Guerrilla Mail 发信——当天被暂停了，这是它最大的卖点
+
+Guerrilla Mail 在同类服务里最特别的一点就是能发信（不只是收信）。我点 COMPOSE 想发一封测试邮件，结果页面只有标题 "Compose Email" 和一行正文：
+
+![Guerrilla Mail 发信页显示暂停](https://jianyunyi.gv.uy/img/2026-11-23-免费临时邮箱三家横评/step2.webp)
+
+"Sending email has been suspended for today"——当天停发。页面上没有收件人、主题、正文输入框，没有附件按钮，也没有发送按钮，根本没法发。
+
+为了确认这不是个别会话的问题，我又用另一个独立的截图会话打开同一个 COMPOSE 页，看到的是同一行暂停提示。也就是说，2026 年 11 月 23 日当天，Guerrilla Mail 的发信功能是全站暂停的，不是我的浏览器问题。提示措辞是 "for today"，按字面理解是当天的临时暂停，不是永久下线，但哪天恢复、会不会经常暂停，官网没说。
+
+**这一条直接改写结论：** 如果你选 Guerrilla 是冲着"能回信"去的，用之前先点一下 COMPOSE 看一眼——当天能不能发，全看它心情。收信本身不受影响（欢迎邮件正常到了）。
+
+多家横评还称 Guerrilla 支持最高 150MB 的附件、提供 API，本次因发信暂停、外部测试信未确认发出，这两项都未能实测，只作第三方说法记录。
+
+## 步骤三：Temp-Mail——测试浏览器两次没加载出来，收信实测未完成
+
+打开 https://temp-mail.org/ ，在测试浏览器里两次都没加载出来：第一次是实测开始时，第二次是 11:13 换新标签页重试并等了约 15 秒。两次的现象一模一样——标签页显示空白的新标签页内容，中央一个卡通形象，没有任何错误文字，也没有出现 Cloudflare 或机器人验证页。
+
+但站点本身是在线的：同一时间用文本抓取能读到首页内容，用截图服务也能正常渲染首页（下图）。首页结构是：顶部 "Your Temporary Email Address"，下面是 Copy、Refresh、Change、Delete 四个按钮和一个空收件箱表（SENDER / SUBJECT / VIEW 三列），还有 App Store、Google Play 的应用下载入口和 Premium 按钮。截图时地址栏显示 "Loading.."，是地址正在生成的瞬间。
+
+![Temp-Mail 首页](https://jianyunyi.gv.uy/img/2026-11-23-免费临时邮箱三家横评/step3.webp)
+
+因为没有拿到地址，本次没法做 Temp-Mail 的收信实测，以下关于它的内容全部引自官网条款原文（2026-11-23 已核实），不当作实测结论：
+
+- **免费版只能收、不能发。** 条款原话："You agree that you cannot send email using TEMP-MAIL, only receive."
+- **免费邮件只存 1–2 小时。** 条款原话："emails can be stored up to 1-2 hours and the domains may be the subject for change."
+- **免费收件箱任何人可见。** 条款原话："Any email sent through TEMP-MAIL … is immediately viewable by ANY user of the system." 以及 "emails you induce other sites/persons to send will become public domain once in the TEMP-MAIL system"。别用它收任何带隐私的东西，条款也明确写了不要用它注册重要账号、收敏感数据。
+- **免费功能包括：** 即时生成地址、复制或二维码、改地址名、自动收信和附件、浏览器新邮件提醒、下载 .EML（含附件）、删除/重新生成地址。
+- **Premium：$10/月，$60/年**（Paddle 支付），包括同时开最多 10 个邮箱、专属优质域名、邮件存 1 个月、完全私密地址、无广告。免费版与 Premium 不互通，移动端不继承网页版 Premium。
+- 运营方：Privatix LTD（特拉维夫）。
+
+一句话总结 Temp-Mail 这次的实测地位：**站本身没问题，条款也够透明，但本次在测试环境里没跑通收信全流程。** 如果你只是要个能用的地址，它是最常见的选择之一；但别拿本文当它的收信实测背书——那部分是空的。
+
+## 步骤四：10 Minute Mail——10 分钟是真的，延长按钮点了没加上时间
+
+打开 https://10minutemail.com/ ，首开先撞上 Cloudflare 人机检查 "Just a moment..." / "Performing security verification"，勾选 "Verify you are human" 两次，每次都显示 "Verifying..." 然后重置回未勾选状态；换了一个浏览器环境才正常打开首页。这是本次实测里唯一遇到机器人验证的临时邮箱。
+
+![10 Minute Mail 首页](https://jianyunyi.gv.uy/img/2026-11-23-免费临时邮箱三家横评/step4.webp)
+
+首页一打开地址就有了：我这次拿到的是 `xumpqfwurccvadqkwl@jbsze.net`。注意域名不是 10minutemail.com，而是随机域名 `jbsze.net`。这是它有意为之的设计：地址域名在几十个随机域名里轮换（第三方横评在 2026 年 9 月的测试里记录到 63 个），目的是躲黑名单；代价是这些域名本身也会陆续被检出——同一家横评指出 `jbsze.net` 在 2026 年 4 月就已被标记为一次性域名。
+
+倒计时第一次看到是 9:59，页面语言 English，收件箱 0 封，显示 "Your inbox is ready" / "Emails typically arrive within seconds"。页脚写着 "100% In-Memory Storage"、"6+ Million Users"、"45 Languages"。
+
+**延长按钮实测：** 倒计时走到 9:16 时，我按要求点了一次 "10 more minutes!"。按钮短暂变成 "Adding time..." 并禁用，随后恢复原样；但倒计时没有变成约 19 分钟——点击后先后看到 9:09、9:07，等待 5 秒后跳到 9:49，再看又是 9:30，并继续正常倒数。也就是说，这次点击没有在页面上呈现出增加 10 分钟的效果，只观察到一次约 40 多秒的跳变。第三方横评称它可以每次延长 10 分钟、最多到 100 分钟，我这次的实测结果与之不符，以实测为准：**别指望延长按钮一定管用，验证码没到之前别关页面，也别掐着 10 分钟去填一个慢网站的注册。**
+
+**会话丢失的教训：** 复查时浏览器环境又切换了一次，回来后页面显示的是一个全新地址 `naplnkymdiyrsgmwxr@vtmpj.com`（域名 vtmpj.com），倒计时 9:25，收件箱 0 封。原地址 `xumpqfwurccvadqkwl@jbsze.net` 再也查不到了——10 Minute Mail 的地址只活在当前会话里，环境一换、标签页一丢，地址和里面的邮件就全没了。截图会话又拿到第三个随机域名 `kjkpc.net`，进一步印证了域名轮换。
+
+## 三家对照表：怎么选，一句话
+
+|  | Guerrilla Mail | Temp-Mail | 10 Minute Mail |
+|---|---|---|---|
+| 注册 | 不用 | 不用 | 不用 |
+| 费用（本次实测） | 0 美元；自营域名 $9.99/年（第三方说法） | 0 美元；Premium $10/月、$60/年（官网条款） | 0 美元；无付费档 |
+| 地址生成 | 即时；可自定义前缀；11 个域名可选 | 即时；可改地址名（免费版）；多域名 | 即时；随机域名（本次看到 jbsze.net / vtmpj.com / kjkpc.net 三个） |
+| 收件箱寿命 | 约 1 小时（多家横评说法，官网首页未明示） | 免费 1–2 小时（官网条款）；Premium 1 个月 | 10 分钟；延长按钮本次实测未加上时间 |
+| 能发信吗 | 能（卖点），但**本次当天全站暂停** | 不能（条款明说仅收） | 不能 |
+| 附件 | 多家横评称最高 150MB，本次未验证 | 条款称免费版可收附件并下载 .EML，本次未验证 | 未验证 |
+| 收件箱私密性 | 地址可猜，知道地址就能看 | 条款明说任何人可见 | 会话绑定，换环境即丢 |
+| 本次实测卡点 | COMPOSE 当天停发；全屏广告问卷两次 | 测试浏览器两次加载失败；收信未验证 | Cloudflare 验证两次重置才进；延长按钮未生效；会话丢失 |
+| 费用（本次实测） | 0 美元 | 0 美元 | 0 美元 |
+
+**结论：**
+
+- **只要一个能收验证码的地址、越快越好：选 10 Minute Mail。** 打开就有，复制就走；但验证码超过 10 分钟才来就别用它，延长按钮本次没加上时间，别依赖它；验证码没到之前别关页面、别换浏览器环境。
+- **想自定义地址名、域名多、可能要回信：选 Guerrilla Mail。** 11 个域名轮着换是三家里最灵活的；但发信功能当天被暂停，用之前先点 COMPOSE 看一眼是否恢复；收信本身正常。
+- **想在手机上长期用、偶尔收附件：选 Temp-Mail。** 条款明确支持附件和应用端，免费版 1–2 小时也比 10 分钟宽裕；但免费收件箱任何人可见、只存 1–2 小时，且本次收信未验证，别拿它当已验证的结论用。
+- **三家都不适合的人：** 任何重要账号、密码重置、银行卡、含隐私内容的邮件——临时邮箱都别碰；验证码要等几小时才来的，别用这三家里的任何一家。
+
+## 注意事项、费用、坑点
+
+- **费用：三家本次实测全部 0 美元。** 全程没有注册、没有绑卡、没有付费墙。Temp-Mail 的 Premium（$10/月、$60/年）和 Guerrilla 的自营域名（$9.99/年）本次都没买，只核对了标价。
+- **三家的收件箱都不是私密的。** Temp-Mail 条款明说免费邮件任何人可见；Guerrilla 的地址是公开可猜的（知道地址就能进收件箱），加扰地址也只是让地址难猜一点；10 Minute Mail 的地址虽然藏在随机域名后，但会话一丢就全没。验证码、重置链接这种一次性的东西可以走临时邮箱，任何要保密的内容都不行。
+- **域名可能被目标网站拉黑。** 临时邮箱域名越出名、被拦的概率越高：Guerrilla 的老域名在多家横评里都被点名常被拦，10 Minute Mail 的随机域名也会陆续被检出（jbsze.net 在 2026 年 4 月已被标记）。注册时如果提示"不支持该邮箱"，先在同一家服务里换个域名再试，三个域名都不行就说明对方根本不想要临时邮箱，换实名邮箱或别名服务。
+- **Guerrilla 的发信暂停是当天的。** 提示原文是 "Sending email has been suspended for today"，按字面理解第二天可能恢复，但官网没给恢复时间、也没说暂停原因。把它当回信工具之前，先点 COMPOSE 确认当天能发。
+- **10 Minute Mail 的延长按钮本次没生效。** 第三方说法是每次加 10 分钟、最多 100 分钟，我这次点了一次，倒计时没加上去。别把重要验证码的希望押在延长按钮上。
+- **10 Minute Mail 的地址换环境就丢。** 实测里一次环境切换就让原地址彻底无法再查，里面的邮件也随之消失。填完地址就盯着收件箱，别切浏览器、别清 Cookie。
+- **免费档说没就没，前车之鉴：** 同类服务里 Burner Mail 在 2026 年取消了免费档、改为纯付费（第三方横评，2026 年 11 月）。这三家目前都没有停运或悄悄收费的前科（Guerrilla 自 2006 年运营至今），但免费临时邮箱的定位就是用完即弃，别在上面留任何需要找回的东西。
+- **外部发件人收信未验证：** 本次准备了两封带唯一标记的测试邮件（从 Muse 自有邮箱发出，一封去 Guerrilla、一封去 10 Minute Mail，其中去 Guerrilla 的那封带一个小文本附件），但在实测窗口内未能确认发出，因此 Guerrilla 与 10 Minute Mail 的外部来信收件、以及 Guerrilla 的附件接收，本次均未验证；Guerrilla 的欢迎邮件只证明站内收信通道是通的。Temp-Mail 的收信同样未验证（见步骤三）。
+
+## 来源
+
+- Guerrilla Mail 首页：https://www.guerrillamail.com/ ——核实日期 2026-11-23（地址即时生成；11 个域名；欢迎邮件已到；发信页 "Sending email has been suspended for today"）
+- Guerrilla Mail 发信页：https://www.guerrillamail.com/compose ——核实日期 2026-11-23（暂停提示在两个独立会话中均出现）
+- Temp-Mail 首页：https://temp-mail.org/ ——核实日期 2026-11-23（站点在线，文本抓取与截图均可访问；测试浏览器两次加载失败）
+- Temp-Mail 服务条款：https://temp-mail.org/terms-of-service ——核实日期 2026-11-23（免费邮件 1–2 小时、任何人可见、仅收不能发；Premium $10/月、$60/年）
+- 10 Minute Mail 首页：https://10minutemail.com/ ——核实日期 2026-11-23（随机域名 jbsze.net / vtmpj.com / kjkpc.net；倒计时 9:59 起；延长按钮一次点击未加上 10 分钟；Cloudflare 验证两次重置）
+- 临时邮箱七家横评（2026 年 9 月实测，Guerrilla 60 分钟、10 Minute Mail 63 个轮换域名、jbsze.net 2026 年 4 月已被标记）：https://www.saasodds.com/blog/best-temp-mail-services ——核实日期 2026-11-23
+- 临时邮箱七家对比（2026 年 11 月 6 日核对价格，Temp Mail 免费 1–2 小时、Guerrilla 150MB 附件、10 Minute Mail 免费无付费档）：https://serpastra.com/blog/best-temporary-email-services ——核实日期 2026-11-23
+- Temp-Mail.org 评测（2026 年 10 月 19 日核对条款，免费邮件 1–2 小时、非私密）：https://tmailor.com/blog/en/article/19845-temp-mail-org-review-2025-how-it-really-compares-to-tmailor-for-everyday-use.html ——核实日期 2026-11-23
+- 临时邮箱七家对比（2026 年 5 月 29 日核实各家官方页面，Guerrilla 60 分钟、可延长至 2 小时，10 Minute Mail 每次延长 10 分钟、最多 100 分钟）：https://tempmailspot.com/blog/best-temp-mail-services-comparison ——核实日期 2026-11-23
+
+## 零注册、不绑卡，免费 PDF 工具三家横评 2026 年 11 月实测：同一份 2.77 MB 文件三家压完，Smallpdf 压到 336 KB 最小
+
+# 零注册、不绑卡，免费 PDF 工具三家横评 2026 年 11 月实测：同一份 2.77 MB 文件三家压完，Smallpdf 压到 336 KB 最小
+
+**一句话导读：** 手里有份 2.77 MB 的 PDF 要发微信、发邮件，又不想装软件、不想注册？PDF24 Tools、iLovePDF、Smallpdf 这三家免费 PDF 工具，我用同一份 4 页测试文件全跑了一遍压缩，又用两份小文件跑了一遍合并：三家全程不用注册、不用绑卡，六次上传一次成功、下载到的文件也没有水印，但压缩率从 -77% 到 -88% 差了一档，合并结果都在 5 KB 上下；其中一家下载按钮还会被菜单挡住一次，另一家压缩中的预估数字中途变了一次。
+
+**最后核实：2026-11-22**
+
+## 前置条件（需要什么）
+
+- 一个浏览器（Chrome / Edge / Safari / Firefox 都行）。
+- 一份测试 PDF：我自制了一份 test-photo.pdf（2,900,942 字节，约 2.77 MB，4 页，每页一张 1600×1200 照片加一段英文文字），下面三家压缩都用同一份跑，方便你复现对照；合并用另外两份纯文字小文件 test-a.pdf（3,368 字节，3 页）和 test-b.pdf（2,523 字节，2 页）。
+- **三家网页版都不需要账号、不需要手机号、不需要信用卡。** 全程没有出现人机验证，也没有出现用量上限提示。
+- 关于截图的一句说明：六次上传和下载都在真实浏览器里完成，输出文件的大小和页数是我把下载到的文件逐个核对过的；文中截图是六个工具页面的实拍，压缩/合并的结果数字以表格和正文为准。
+
+## 实测总览：同一份文件，六次上传一次成功，花费 0 美元
+
+| # | 操作 | 结果 | 耗时 |
+|---|---|---|---|
+| 1 | PDF24 Tools 压缩 test-photo.pdf，默认 DPI 144 / 质量 75% | 2.77 MB → 643.48 KB（658,924 字节），-77.29%，仍是 4 页 | 约 1 分钟 |
+| 2 | PDF24 Tools 合并 test-a.pdf + test-b.pdf，默认 | 3+2 页 → 一个 5 页文件，4.78 KB（4,897 字节） | 约 1 分钟 |
+| 3 | iLovePDF 压缩 test-photo.pdf，默认 Recommended | 2.77 MB → 438.76 KB（449,295 字节），约 -85%，仍是 4 页 | 约 1 分钟 |
+| 4 | iLovePDF 合并 test-a.pdf + test-b.pdf，默认 | 3+2 页 → 一个 5 页文件，约 5.4 KB（5,508 字节） | 约 1 分钟 |
+| 5 | Smallpdf 压缩 test-photo.pdf，免费 Basic 档 | 2.77 MB → 336.4 KB（344,492 字节），约 -88%，仍是 4 页 | 1–2 分钟 |
+| 6 | Smallpdf 合并 test-a.pdf + test-b.pdf，默认 | 3+2 页 → 一个 5 页文件，约 4.6 KB（4,682 字节），结果页显示 "5 kB - 5 pages" | 约 1 分钟 |
+
+总花费：**0 美元**。六次实测都在 2026 年 11 月 22 日 20:42–21:12 完成，全程没有注册、没有绑卡、没有出现人机验证，下载到的六个输出文件都没有水印。
+
+## 步骤一：PDF24 Tools 压缩——默认设置，2.77 MB → 643.48 KB
+
+打开 https://tools.pdf24.org/en/compress-pdf ，页面就是压缩工具，不用注册、不用登录。点 "Choose files" 上传 test-photo.pdf，默认设置是 DPI 144、质量 75%，不用改。
+
+![PDF24 Tools 压缩页](https://jianyunyi.gv.uy/img/2026-11-22-免费PDF三家横评/step1.webp)
+
+压完下载到的文件是 658,924 字节（643.48 KB），比原来小了 77.29%，页数还是 4 页，整个过程约 1 分钟。全程没有遇到任何界面卡点。
+
+## 步骤二：PDF24 Tools 合并——3+2 页拼成一个 5 页文件，4.78 KB
+
+打开 https://tools.pdf24.org/en/merge-pdf ，同样不用注册。把 test-a.pdf（3 页）和 test-b.pdf（2 页）一起传上去，默认设置直接合并。
+
+![PDF24 Tools 合并页](https://jianyunyi.gv.uy/img/2026-11-22-免费PDF三家横评/step2.webp)
+
+下载到的合并文件是 4,897 字节（4.78 KB），5 页，约 1 分钟。两份原文加起来是 5,891 字节，合并后的文件是 4,897 字节——合并本身不增加体积。
+
+## 步骤三：iLovePDF 压缩——默认 Recommended，2.77 MB → 438.76 KB
+
+打开 https://www.ilovepdf.com/compress_pdf ，不用注册。上传 test-photo.pdf，压缩级别默认就是 Recommended，不用改。
+
+![iLovePDF 压缩页](https://jianyunyi.gv.uy/img/2026-11-22-免费PDF三家横评/step3.webp)
+
+压完下载到的文件是 449,295 字节（438.76 KB），比原来小了约 85%，仍是 4 页，约 1 分钟。
+
+一个小卡点：点下载时第一次没点到——顶部的 "ALL PDF TOOLS" 菜单还展开着，挡住了下载按钮。把菜单关掉再点就正常下载了。这是界面遮挡，不是上传或处理的问题。
+
+## 步骤四：iLovePDF 合并——3+2 页拼成 5 页，约 5.4 KB
+
+打开 https://www.ilovepdf.com/merge_pdf ，上传 test-a.pdf 和 test-b.pdf，默认设置合并。
+
+![iLovePDF 合并页](https://jianyunyi.gv.uy/img/2026-11-22-免费PDF三家横评/step4.webp)
+
+下载到的文件是 5,508 字节（约 5.4 KB），5 页，约 1 分钟。
+
+## 步骤五：Smallpdf 压缩——免费 Basic 档，2.77 MB → 336.4 KB，全场最小
+
+打开 https://smallpdf.com/compress-pdf ，不用注册。上传 test-photo.pdf，免费档是 Basic；页面上 Moderate 和 Strong 标着 Pro，要付费才能用，本次没碰。
+
+![Smallpdf 压缩页](https://jianyunyi.gv.uy/img/2026-11-22-免费PDF三家横评/step5.webp)
+
+压完下载到的文件是 344,492 字节（336.4 KB），比原来小了约 88%，仍是 4 页，是三家里压得最小的。用时 1–2 分钟，比另外两家稍慢一点。
+
+一个值得记的现象：压缩过程中页面显示的预估数字中途变了一次——一开始显示约 736.6 kB（-74%），后来变成约 338.8 kB（-88%），最终下载到的文件是 336.4 KB，和第二次预估基本一致。也就是说压缩进行中的那个预估数字别当真，以最终下载到的文件大小为准。
+
+## 步骤六：Smallpdf 合并——3+2 页拼成 5 页，约 4.6 KB
+
+打开 https://smallpdf.com/merge-pdf ，上传 test-a.pdf 和 test-b.pdf，默认设置合并。
+
+![Smallpdf 合并页](https://jianyunyi.gv.uy/img/2026-11-22-免费PDF三家横评/step6.webp)
+
+下载到的文件是 4,682 字节（约 4.6 KB），5 页，约 1 分钟。结果页显示 "5 kB - 5 pages"，和下载到的文件一致。
+
+## 三家对照表：怎么选，一句话
+
+|  | PDF24 Tools | iLovePDF | Smallpdf |
+|---|---|---|---|
+| 注册 | 不用 | 不用 | 不用 |
+| 压缩（同一份 2.77 MB 文件，默认免费设置） | → 643.48 KB，-77.29% | → 438.76 KB，约 -85% | → 336.4 KB，约 -88% |
+| 合并（3+2 页） | 4.78 KB，5 页 | 约 5.4 KB，5 页 | 约 4.6 KB，5 页 |
+| 压缩默认设置 | DPI 144 / 质量 75% | Recommended | Basic（免费档；Moderate/Strong 是 Pro） |
+| 耗时（本次实测） | 约 1 分钟 | 约 1 分钟 | 压缩 1–2 分钟，合并约 1 分钟 |
+| 实测中遇到的卡点 | 无 | 下载按钮被顶部菜单挡住一次，关掉菜单即正常 | 压缩中预估数字变了一次（736.6 kB → 338.8 kB） |
+| 费用（本次实测） | 0 美元 | 0 美元 | 0 美元 |
+
+**结论：**
+
+- **只想把 PDF 压到最小：选 Smallpdf。** 同一份文件、默认免费设置，它压到 336.4 KB，比 iLovePDF 小约 100 KB、比 PDF24 小一半；代价是压缩多花几十秒，而且进行中的预估数字会变，别当真。
+- **要个均衡、不想等：选 iLovePDF。** 438.76 KB、约 1 分钟，压缩率居中；记住下载前先把顶部的 ALL PDF TOOLS 菜单关掉，不然第一次点下载会点空。
+- **只要能压、图个稳：选 PDF24 Tools。** 643.48 KB 是三家里最大的，但两项测试全程零卡点，默认设置不用动。
+- **只合并、不压缩：三家没差别。** 3+2 页拼完都在 5 KB 上下（4.78 / 5.38 / 4.57 KB），挑你顺手的就行。
+
+**不适合的人：** 这次只测了一份 4 页图文文件和两份纯文字小文件；扫描版大文件、几百页的报告、带复杂矢量图的 PDF，压缩率会完全不同——先拿你自己的文件试一次，别直接批量。
+
+## 注意事项、费用、坑点
+
+- **费用：三家本次实测全部 0 美元。** 全程没有注册、没有绑卡、没有付费墙，下载到的文件也没有水印。Smallpdf 的 Moderate/Strong 压缩是 Pro 功能，本次没测；各家免费档的每日次数、单文件大小上限本次没有测到（六次都没撞上限），用之前看一眼官网当前页面。
+- **只测了默认设置：** 三家都有可调的压缩级别/质量选项，调高了压得更小、调低了保画质，数字会变。本文的排名只在"默认免费设置、同一份文件"这个前提下成立。
+- **只测了一份样本文件：** 压缩率跟文件内容强相关——这份测试文件是 4 张照片加文字，照片多的文件压得多、纯文字的文件本来就很小。换一份文件重测，排名可能不变，但具体百分比一定会变。
+- **Smallpdf 的预估数字会变：** 压缩进行中页面显示的预估值从约 736.6 kB 变到约 338.8 kB，最终以 336.4 KB 落地。看结果只认下载到的文件大小，别认进行中的预估。
+- **iLovePDF 的菜单遮挡：** 下载按钮第一次被顶部 "ALL PDF TOOLS" 菜单挡住，关掉菜单再点就正常。这不是上传失败，别重复传。
+- **隐私提醒：** 免费在线工具都要把文件传到对方服务器。身份证、合同、带敏感信息的 PDF，别用任何一家免费在线工具——本地工具（比如 Ghostscript、qpdf）不用上传，是更稳的选择。
+
+## 来源
+
+- PDF24 Tools 压缩：https://tools.pdf24.org/en/compress-pdf ——核实日期 2026-11-22（默认 DPI 144 / 质量 75%；2.77 MB → 643.48 KB）
+- PDF24 Tools 合并：https://tools.pdf24.org/en/merge-pdf ——核实日期 2026-11-22（3+2 页 → 4.78 KB，5 页）
+- iLovePDF 压缩：https://www.ilovepdf.com/compress_pdf ——核实日期 2026-11-22（默认 Recommended；2.77 MB → 438.76 KB；下载按钮被菜单挡住一次）
+- iLovePDF 合并：https://www.ilovepdf.com/merge_pdf ——核实日期 2026-11-22（3+2 页 → 约 5.4 KB，5 页）
+- Smallpdf 压缩：https://smallpdf.com/compress-pdf ——核实日期 2026-11-22（免费 Basic 档，Moderate/Strong 为 Pro；2.77 MB → 336.4 KB；预估数字中途变化）
+- Smallpdf 合并：https://smallpdf.com/merge-pdf ——核实日期 2026-11-22（3+2 页 → 约 4.6 KB，5 页；结果页显示 "5 kB - 5 pages"）
+
+## 不注册、不绑卡，Netlify Drop 免费建站 2026 年 11 月实测：9 秒上线，但链接 1 小时后就过期
+
+# 不注册、不绑卡，Netlify Drop 免费建站 2026 年 11 月实测：9 秒上线，但链接 1 小时后就过期
+
+**一句话导读：** 手里有个做好的静态网页（作品集、落地页、活动单页），想立刻发个链接给别人看，又不想注册账号、不想碰 Git、不想绑卡？Netlify Drop 拖一下文件夹，9 秒就给一个能上网的链接，花费 0 美元——但别高兴太早：不注册拿到的链接先是一道密码墙，1 小时后还过期，本文把这条路从头到尾实测了一遍，告诉你它到底能干什么、不能干什么。
+
+**最后核实：2026-11-18**
+
+## 前置条件（需要什么）
+
+- 一个浏览器（Chrome / Edge / Safari / Firefox 都行）。
+- 一个现成的静态网站文件夹：里面至少有一个 `index.html`。我实测用的就是一个最小测试站，只有两个文件——`index.html`（一页中文“你好，世界！”）和 `style.css`（几行样式），打成 ZIP 只有 1 KB。
+- **全程不需要账号、不需要手机号、不需要信用卡。** 下面所有步骤都是在未登录状态下做的。
+- 关于截图的一句说明：拖放和上线是在真实浏览器里跑通的（无头浏览器里上传会直接报连接错误，见文末坑点）；成功页只在本次会话内可见，没有对外截图，文中用官方文档截图和访客视角截图佐证；密码墙截图和定价页截图是部署成功后直接拍的。
+
+## 实测总览：9 秒上线，花费 0 美元，但有两个“但是”
+
+| # | 操作 | 结果 | 耗时 |
+|---|---|---|---|
+| 1 | 打开 https://app.netlify.com/drop | 拖放区正常显示，主标题“Drag & drop to publish instantly” | 即时 |
+| 2 | 把 1 KB 的测试站 ZIP 拖进拖放区 | 立即出现成功页“Voilà, your project is live”，拿到 `https://guileless-tapioca-757b72.netlify.app`，倒计时 59:51 | 约 9 秒 |
+| 3 | 新标签页以访客身份打开这个链接 | 先撞上密码墙“Password protected site”，要输临时密码 `My-Drop-Site` 才能看 | 即时 |
+| 4 | 输入临时密码后提交 | 测试页正常打开，标题“你好，世界！”、正文完整显示 | 即时 |
+| 5 | 核对免费版额度（定价页） | Free 版 $0 forever，每月 300 credits；一次生产部署 15 credits，带宽 20 credits/GB | 即时 |
+
+总花费：**0 美元**。全部实测都在 2026 年 11 月 18 日完成，全程没有出现人机验证，也没有被要求注册或绑卡。
+
+**先说结论，再看步骤：** Netlify Drop 是真的“不用注册就能上线”，但不注册拿到的不是一条能直接发群里的公开链接——它先是一道密码墙，而且 1 小时后过期。想长期用、想公开分享，必须免费注册一个账号把站点“领走”（Claim），注册同样不绑卡。把它当“临时发个预览链接”的工具，非常好用；把它当“免费长期托管”，就走错路了。
+
+## 步骤一：打开 Drop 页，不用登录就能拖
+
+打开 https://app.netlify.com/drop，不用点任何登录按钮，页面正中就是拖放区，主标题写着“Drag & drop to publish instantly”，下面写着“Drop here or choose a file, folder, or start from an example”——文件夹、ZIP、单个 HTML 文件都能直接拖。
+
+![Netlify Drop 着陆页，拖放区在正中](https://jianyunyi.gv.uy/img/2026-11-18-免费建站-NetlifyDrop/step1.webp)
+
+页面下方还有一组常见问题，值得先看一眼，因为它和实测结果有一处对不上（见步骤三）：其中“Are my links publicly accessible?”的回答写的是“Yes, by default every project you drop gets a public link you can share with anyone.”——先记住这句话，实测会打它的脸。
+
+**能拖什么：** 官方文档（Drop Quickstart）写的是“project folder or zip file”，也可以是单个 HTML 文件。需要注意：如果你拖的是还需要构建步骤的项目（比如没编译过的 React / Next.js 源码），必须先登录——未登录时 Netlify 只会把文件原样发布，不会帮你跑构建。正确做法是先在本地跑完构建，拖编译好的输出文件夹（比如 `dist/`）。
+
+## 步骤二：拖放 ZIP，9 秒后拿到上线链接
+
+我把打好包的测试站 ZIP（`index.html` + `style.css`，1 KB）拖进拖放区，上传完立刻跳出成功页，大标题是“Voilà, your project is live”，旁边标着“Live”。页面同时给出三样东西：
+
+- 上线链接：`https://guileless-tapioca-757b72.netlify.app`（随机生成的子域名，`guileless-tapioca-757b72` 这种词组加数字的组合）；
+- 临时密码：`My-Drop-Site`，原文是“Your project is protected with this password until you claim it:”；
+- 倒计时：“Claim this site 59:51”和“This unclaimed site expires in 59:51”——从部署完成到成功页显示，只过去了约 9 秒，倒计时从 60 分钟开始走。
+
+页面下方还有一张卡片“Make this project yours”，原文是“Claim this site to keep it online and unlock the full Netlify platform. You can claim this site with a free plan, which you can keep as long as you like.”以及“No credit card required or overages on our free plan.”——意思是：免费注册领走，站点就长期在线，免费版不用绑卡、也不会超额扣费。
+
+**关于这个测试站链接：** 本次实测故意没有领取它，所以它在部署约 1 小时后（2026-11-18 约 13:49 CST）已经过期失效，你现在点开是打不开的——这正是本篇要验证的机制，不是链接贴错了。
+
+## 步骤三：访客视角——先撞上密码墙，而不是直接看到网站
+
+这一步最重要，也最容易让人误解。换一个新标签页，以访客身份直接打开 `https://guileless-tapioca-757b72.netlify.app`，看到的不是测试页，而是一道密码墙：
+
+![访客打开未领取的 Drop 链接，先看到密码墙](https://jianyunyi.gv.uy/img/2026-11-18-免费建站-NetlifyDrop/step2.webp)
+
+页面标题是“Password Protection”，正文是“Password protected site”“Please enter your password to get access.”，只有一个密码输入框和 Submit 按钮，页脚写着“This site is powered by Netlify. Build and deploy your own site for free.”
+
+这就和步骤一里 FAQ 那句“默认就是公开链接”对上了号：**FAQ 说的和实际做的不一样。** 未领取的 Drop 链接，访客第一眼看到的是密码墙，必须拿到临时密码才能进。官方文档（Drop Quickstart 的“Is your project public?”一节）说得才准确：“If you drop without signing in, your project URL is protected with a temporary password until you claim it.”——以文档为准，别信着陆页 FAQ 的那句。
+
+为什么会这样？Netlify 官方博客（2026 年 7 月《The 13-year story of Netlify Drop》）交代了来龙去脉：Drop 从 2013 年上线就是匿名拖放；2022 年 1 月把领取窗口从 24 小时砍到 1 小时、每个 IP 最多 3 个匿名站；2024 年一波诈骗网站潮里，大部分被举报的诈骗站都是 Drop 匿名站，于是 Netlify 给未领取的站加了临时密码墙；2025 年初又加了保留策略：未领取的站先暂停，一周后删除。所以密码墙不是 bug，是 2024 年之后有意加的安全措施。
+
+## 步骤四：输入临时密码，测试页正常打开
+
+在密码墙输入成功页给的临时密码 `My-Drop-Site`，点 Submit，测试页正常加载：
+
+![输入临时密码后，测试页正常显示](https://jianyunyi.gv.uy/img/2026-11-18-免费建站-NetlifyDrop/step5.webp)
+
+一级标题“你好，世界！”、两段中文正文和一行英文都完整显示，样式也正常——说明部署本身没有问题，文件原样上了 Netlify 的全球网络，只是被密码墙挡在了外面。**这张截图拍的是与部署文件完全相同的本地文件渲染效果**，因为线上那份在输密码后显示的内容与之一致（真实浏览器里已逐字核对过）。
+
+## 步骤五：免费版额度怎么算——300 credits 够干什么
+
+领走站点要注册免费账号，额度就按 Netlify 免费版算。定价页（2026-11-18 核实）写得很清楚：Free 版 $0 forever，每月 300 credits；Personal $9/月、1,000 credits；Pro $20/月、3,000 credits 起。
+
+![Netlify 定价页：Free 版 $0 forever，每月 300 credits](https://jianyunyi.gv.uy/img/2026-11-18-免费建站-NetlifyDrop/step3.webp)
+
+用量单价（定价页原文）：
+
+| 用量项 | 单价（credits） | 300 credits 能换什么 |
+|---|---|---|
+| 生产部署（Production deploy） | 15 credits / 次 | 约 20 次部署 / 月 |
+| 带宽（Bandwidth） | 20 credits / GB | 约 15 GB 流量 / 月 |
+| 计算（Compute，函数等） | 10 credits / GB-hour | 静态站基本用不上 |
+| 网络请求（Web requests） | 2 credits / 万次 | 小站每月几万次请求只花几个 credits |
+
+算一笔账：一个纯静态小站，页面加图片按每次访问 500 KB 算，15 GB 流量约等于 3 万次访问；部署一次 15 credits，一个月改 20 次版也才花完额度。**对作品集、落地页、活动单页这种量级，免费版绰绰有余。** 但要注意免费版的硬规矩：额度用完，账号下所有站点暂停，直到下个月重置，不会自动扣费（免费版不能买附加额度，也没有超额账单）。
+
+另外两个领走之后才有的东西：免费版可以绑自己的域名（带免费 SSL 证书），也可以在仪表盘里改项目名、看部署历史、重新拖放更新——更新的办法就是再拖一次新文件夹，自动发布成最新生产版。
+
+![Netlify Drop 官方文档：未登录拖放会被临时密码保护](https://jianyunyi.gv.uy/img/2026-11-18-免费建站-NetlifyDrop/step4.webp)
+
+## 注意事项、费用、坑点
+
+**费用：0 美元。** 本次实测从打开页面到上线，没有任何付费环节；注册免费账号领走站点同样不绑卡。唯一要花的是你自己的时间：准备文件约 2 分钟，拖放上线约 9 秒。
+
+**坑点一：不注册的链接不是公开链接。** 这是本文最大的实测发现：着陆页 FAQ 说默认公开，实际情况是密码墙 + 1 小时过期。想发链接给别人看，有两条路——要么把临时密码和链接一起发过去（对方输密码才能看，而且 1 小时后失效），要么免费注册领走站点再分享。别把未领取的链接直接贴进群里，别人点开会以为你的站坏了。
+
+**坑点二：1 小时领取窗口，别拖。** 成功页的倒计时从 60 分钟开始走；按官方博客的说法，2022 年以来窗口就是 1 小时，过期未领的站会被暂停、一周后删除。部署完就顺手注册领走，不要“晚点再说”。
+
+**坑点三：文件别太大。** 官方文档故障排查里写着：部署 50 MB 以下效果最好，单个文件超过 10 MB 可能卡住；更大的项目改用 Netlify CLI。实测的 1 KB 测试站是秒过的，别拿它去传几百 MB 的视频素材站。
+
+**坑点四：需要构建的项目必须先登录。** 未登录拖源码文件夹，Netlify 不会帮你构建，只会原样发布——页面可能直接显示源码目录或报错。先在本地 `npm run build`，拖 `dist/` / `build/` 输出文件夹。
+
+**坑点五：无头/自动化浏览器可能拖不上去。** 实测中一个教训：用无头 Chrome（CDP）走同一流程，Drop 页能打开，但一传文件就报“We're having some trouble connecting you to Netlify”，换真实浏览器一次成功。Drop 的上传接口对无头环境不友好，用你平时用的浏览器手动拖，别折腾自动化。
+
+**坑点六：免费版额度是全账号共享的。** 300 credits 是整个账号一个月，不是每个站 300。部署、流量、请求全从这一个池子里扣，额度用完所有站一起暂停。站多的话，部署次数要省着用（预览部署不花生产部署的钱，改小东西先看预览）。
+
+## 判断与结论：谁适合用，谁不适合
+
+**适合用 Netlify Drop 的人：**
+
+- 手里已经有做好的静态页面（AI 工具生成的落地页、作品集、活动单页、简历页），想立刻拿到一个能上网的链接发给客户或朋友看——拖一下、9 秒上线，比注册 GitHub、配 CI 快得多。
+- 临时分享：给客户看一版设计稿、给朋友看一个活动页，1 小时有效期反而是优点，过期自动消失，不留尾巴。
+- 不想碰 Git、不想学部署的新手：零命令行、零配置。
+
+**不适合的人：**
+
+- 想长期公开托管、不想注册账号的人——未领取的站 1 小时就过期，这条路走不通；要么注册免费领走，要么直接选 GitHub Pages / Cloudflare Pages（见下表）。
+- 需要后端、数据库、用户登录、表单收数据的站——Drop 只是静态托管，没有这些；表单、登录、数据库都要上 Netlify 的其他服务或另外搭。
+- 靠网站做生意的正式站点——免费版额度暂停机制（用完即停）和 Netlify 的服务条款，正式生意请走付费版或自有服务器。
+
+**同类免费托管对照表（官方文档口径，2026-11-18 核实；只有 Netlify Drop 一栏是本文亲手实测，其余为文档核实）：**
+
+| 方案 | 免账号上线 | 未领取/免账号的链接 | 免费版核心额度 | 适合 |
+|---|---|---|---|---|
+| **Netlify Drop（本文实测）** | 可以，拖放就行 | 密码墙 + 1 小时后过期 | 300 credits/月（≈20 次部署或 15 GB 流量） | 临时预览、快速分享 |
+| Vercel Drop | 可以（2026-10-19 起静态站免账号） | 1 小时后过期，需登录领取 | Hobby $0，100 GB 流量/月，仅限个人非商用 | 临时预览、框架项目 |
+| GitHub Pages | 不可以，要 GitHub 账号 + 公开仓库 | 无此概念，公开仓库即公开访问 | 站点 ≤1 GB，带宽软上限 100 GB/月 | 个人博客、项目文档、作品集长期托管 |
+| Cloudflare Pages | 不可以，要 Cloudflare 账号 | 无此概念 | 带宽不限，每月 500 次构建 | 长期托管、流量大的静态站 |
+
+一句话总结这张表：**只要临时链接，Netlify Drop 和 Vercel Drop 都行；要长期免费托管，GitHub Pages 或 Cloudflare Pages 更合适；要商用，GitHub Pages 明确禁商用，Netlify 免费版允许商用项目、Vercel Hobby 只限个人非商用。**
+
+## 来源
+
+- Netlify Drop 着陆页（拖放区与 FAQ 原文）：https://app.netlify.com/drop ——核实日期 2026-11-18
+- Netlify Drop 官方文档 Quickstart（未登录拖放会被临时密码保护、50 MB / 10 MB 限制、构建需登录）：https://docs.netlify.com/start/quickstarts/netlify-drop-quickstart/ ——核实日期 2026-11-18
+- Netlify 定价页（Free $0 forever、300 credits/月、15 credits/次部署、20 credits/GB 带宽）：https://www.netlify.com/pricing/ ——核实日期 2026-11-18
+- Netlify 官方博客《The 13-year story of Netlify Drop》（2026-07-27：1 小时领取窗口、每 IP 3 个匿名站、2024 年密码墙由来、未领取站暂停后一周删除）：https://www.netlify.com/blog/thirteen-years-of-netlify-drop/ ——核实日期 2026-11-18
+- Vercel Drop（2026-10-19 起静态站免账号、1 小时过期；Hobby 100 GB/月、仅限个人非商用）：https://ship.page/vercel-drop-without-account ——核实日期 2026-11-18
+- GitHub Pages 官方限制文档（站点 ≤1 GB、带宽软上限 100 GB/月、禁商用）：https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits ——核实日期 2026-11-18
+- Cloudflare Pages 免费版（带宽不限、每月 500 次构建）：https://www.sofast.host/blog/cloudflare-pages-vs-github-pages/ ——核实日期 2026-11-18
+- 本次实测部署的测试站（未领取，已于部署约 1 小时后过期）：https://guileless-tapioca-757b72.netlify.app ——部署时间 2026-11-18 约 12:49 CST，临时密码 `My-Drop-Site`（随站点过期已失效）
+
+## 葡萄牙税号 NIF 远程办理攻略：人在国内，€79 办下终身税号
+
+# 葡萄牙税号 NIF 远程办理攻略：人在国内，€79 办下终身税号
+
+**一句话导读：** 葡萄牙税号 NIF 非居民就能办、终身有效、拿号不产生税；人在葡萄牙可去税务局免费办，人在国内走在线代办 €79 一次性搞定，3–7 个工作日出号。本文把费用计划、材料细节（尤其地址证明的语言坑）和代表到期后的处理一次讲清。
+
+**最后核实：2026-11-17**
+
+![Novomove 葡萄牙 NIF 在线申请页截图](https://jianyunyi.gv.uy/img/2026-11-17-葡萄牙NIF/step1.webp)
+
+## NIF 是什么，为什么值得办一个
+
+NIF（Número de Identificação Fiscal）是葡萄牙的个人税号，一共 9 位数字，由葡萄牙税务局（Autoridade Tributária e Aduaneira，简称 Finanças）发放。它在葡萄牙的地位相当于身份证号加税号的合体：在葡萄牙开银行账户、买房租房、注册公司、签任何正式合同，都要先有 NIF。
+
+对不住在葡萄牙的人来说，它有三个特点特别友好：
+
+- **非居民可以办**：不需要葡萄牙居留，不需要去葡萄牙本人到场，远程就能申请。
+- **终身有效**：NIF 一旦发出就是你的终身号码，不存在到期、年审、回收。税务代表到期、服务不续费，都不影响号码本身。
+- **拿号不产生税**：NIF 只是个号码，不是税务居民身份。没有葡萄牙来源的收入，就没有要交的税，也没有年度申报义务。
+
+## 两条办理路线
+
+**路线一：本人去葡萄牙办，免费。** 到任意 Finanças 税务局柜台，出示护照和地址证明，当天发号，官方不收费。缺点很明显：要人飞过去。
+
+**路线二：在国内远程代办，€79 起。** 葡萄牙法律允许由当地的税务代表（fiscal representative，通常是合作律师）代为向税务局递交申请，全程在线，人不用出国。非欧盟居民在葡萄牙一旦产生税务关系（买房、有收入等），本来就必须指定一名税务代表，所以正规代办都会把首年税务代表含在价格里。
+
+本文以实际核查过的 Novomove 为例（其他同类服务如 Bordr、e-Residence 价格在 €99–$150 之间，结构类似）。
+
+## 费用：认准「一次性」计划
+
+Novomove 的 NIF 服务标价 **€79（约 ¥580）**，包含：
+
+- NIF 申请与递交（合作律师办理）
+- 12 个月税务代表
+- NIF 证书 PDF（邮件发送）
+- 可代申请 Portal das Finanças 门户密码（出号后约 2–3 周）
+
+它家有两种计费方式，首年价格和内容完全一样，区别只在第 12 个月之后：
+
+| 计划 | 首年 | 12 个月后 |
+|---|---|---|
+| 一次性计划 | €79 | 无任何收费，不自动续费 |
+| 自动续费计划 | €79 | 每年自动续 €79，代表继续收转税务局信件 |
+
+**建议选一次性计划**：到期前把 Finanças 的电子通知开通好，税务局的通知直接走线上，法律上就不再强制需要税务代表（这是 2022 年葡萄牙税法改革后的规则，适用于在葡萄牙没有纳税义务的非居民）。号码终身有效，不受影响。
+
+退款条款也算清楚：费用由 €40 流程费 + €39 成功费组成；付款 24 小时内且未开始处理可全退；开始处理后、出号前退 €39；出号后不退。材料获批且授权书签署后 10 个工作日没出号，可取消并全额退款。
+
+## 申请流程（全程线上）
+
+1. **官网下单**：表单只有几步——选成人、用途（如开银行账户）、标准时效，填护照上的姓名（必须与护照完全一致），付款 €79。付款方式为 Visa / Mastercard / Google Pay / Apple Pay。
+2. **上传材料**：付款后开通客户门户，在门户里上传护照扫描件和地址证明。
+3. **签授权书（POA）**：材料合格后，对方发来授权书，签字后回传。注意：葡萄牙税务局会核对授权书签名与护照签名是否一致，签的时候照护照签名页的样子签。从签署完成开始计算办理时效。
+4. **等出号**：标准时效 3–7 个工作日，NIF 证书以 PDF 形式发到邮箱。
+5. **收尾两件事**：需要的话让代办顺带申请 Portal das Finanças 密码；出号约 2 周后，在门户里开通电子通知（Portal das Finanças → Gerir Canais → 激活 Portal 渠道），为税务代表到期做准备。电子通知每月 10 日前申请、次月 1 日生效，10 日后申请则下下月 1 日生效，算好时间。
+
+## 材料清单（中国申请人重点看这段）
+
+只需要两样，但细节决定成败：
+
+**1. 护照扫描件**
+- 清晰扫描件，不要用手机照片代替（照片件会被要求重传、拖慢进度）
+- 护照在有效期内，包含签名页
+
+**2. 地址证明**
+- 开立日期在**近 3 个月内**，过期直接打回
+- 显示你的姓名和现住址
+- 可用：银行账单、水电费/话费账单、租赁合同、政府文件等
+- **语言只接受英文或葡文**。中文文件属于非罗马字母文件，按规则须附经认证的翻译件（译者签名 + 盖章）——这是中国申请人最容易踩的坑。省事的办法：找能出**英文版或双语版账单**的银行（不少银行的 App/网银开具的交易明细自带英文抬头和英文地址），先交双语版，被要求补翻译再补。
+
+不需要公证，不需要海牙认证，不需要证件照。
+
+## 常见问题
+
+**办了 NIF 要在葡萄牙交税吗？**
+不用。没有葡萄牙收入就没有税。NIF 不改变你的税务居民身份，你住在中国，税务居民还是在中国。
+
+**税务代表不续费，税号会被回收吗？**
+不会。回收的说法不存在，NIF 终身有效。代表只是税务局在葡萄牙境内的收信联系人；到期后你若在葡萄牙没有纳税义务，开通电子通知即可合法承接。以后真在葡萄牙有业务了，随时可以重新指定代表，号码不变。
+
+**能不能自己上葡萄牙税务局网站申请？**
+非居民的官方远程通道就是通过税务代表在 e-Balcão 系统提交，个人无法直接在线自助申请，这也是代办存在的意义。
+
+**NIF 能用来开葡萄牙银行账户吗？**
+NIF 是开户的前置条件之一，但开户本身还要过银行的 KYC。代办另有 NIF + 银行账户套餐（€359 起），比单办 NIF 贵不少，先拿号、账户按需再说更划算。
+
+## 总结
+
+- 人在葡萄牙：去 Finanças 柜台免费办
+- 人在国内：远程代办 €79 一次性计划，3–7 个工作日，终身有效
+- 材料成败关键：地址证明别过期、语言要英文
+- 拿号不交税、不续费不回收，先占住这个欧盟税号，成本就是一顿饭钱
+
+官方与办理入口：
+- 葡萄牙税务局 Portal das Finanças：https://www.portaldasfinancas.gov.pt
+- Novomove NIF 服务页：https://novomove.com/portugal-nif-online/
+
+## 美国 ITIN 办理攻略：用美股分红退税通道拿号，成本一封挂号信
+
+# 美国 ITIN 办理攻略：用美股分红退税通道拿号，成本一封挂号信
+
+**一句话导读：** 没有美国收入、没有 SSN，也能正规办下 ITIN：让美股分红先按 30% 预扣，再以中美协定 10% 税率报 1040-NR 退税，W-7 随税表一起寄出，号和退税一起办完；着急的走 Exception 1(d) 例外通道先拿号。官方收费 $0，总成本约一封 ¥30 的国际挂号信。
+
+**最后核实：2026-11-17**
+
+![IRS 官网 ITIN 说明页截图](https://jianyunyi.gv.uy/img/2026-11-17-美国ITIN/step1.webp)
+
+## ITIN 是什么，为什么难办
+
+ITIN（Individual Taxpayer Identification Number）是美国国税局 IRS 发给没有 SSN 资格的人的联邦税号，是非居民在美国开银行/信用社账户、办担保信用卡、攒美国信用记录的关键钥匙。
+
+它难办在一个死循环上：**申请 ITIN 要附一份联邦税表，可没有美国收入的人根本没有税表可附。** 于是市面上的代办收费几百上千，质量还参差不齐。
+
+其实 IRS 的规则里留了正规的解法，核心是一句话：**先制造一笔真实的、可退的美国税款，退税诉求本身就是最硬的申请理由。** 这笔税不用你额外掏钱，它来自美股分红的预扣规则。
+
+## 原理：30% 预扣和 10% 协定税率之间的差
+
+- 外国投资者持有美股，美国分红的法定预扣率是 **30%**——前提是券商那里没有你的有效 W-8BEN 表格。
+- 中美税收协定对分红的优惠税率是 **10%**。
+- 也就是说，一笔 $1,000 的分红，没交 W-8BEN 时会被扣掉 $300，而按协定你只该交 $100——**多扣的 $200 是 IRS 欠你的，报税就能退。**
+
+而「我要报税退这笔钱」恰好就是申请 ITIN 的标准理由：把 W-7 申请表贴在 1040-NR 税表最上面一起寄出，IRS 先发号、再处理你的退税。这不是钻空子，这就是 IRS 设计的标准流程。
+
+## 动手前的前提（也是唯一的真门槛）
+
+这条路成立的前提是：**你的美股分红真实地被按 30% 扣过税。**
+
+现实中，多数面向非居民的主流券商在开户环节就要求填 W-8BEN，填完立刻按 10% 扣，这条路就走不通。所以第一步的实质，是找到一个开户时未提交有效 W-8BEN、分红确实被全额 30% 预扣的账户状态——比如开户流程不强制 W-8、或表格未生效期间已产生分红。状态必须是真实的：先有 30% 的实际扣税记录，后面的每一步才有根基。分红金额不用大，几百美元的分红就足够启动，月分红型股票/ETF 能让时间线更可控。
+
+## 路线 A：等 1042-S，退税和拿号一次办完（稳妥版）
+
+适合不急的人，全程只寄一次信。
+
+| 时间（以 2026 年底产生分红为例） | 动作 |
+|---|---|
+| 2026 年 11–12 月 | 持有分红型美股，分红到账，被扣 30% |
+| 2027 年 3 月 15 日前 | 券商寄发 1042-S（记录你全年被预扣税款的官方表格，留意邮箱/账户文件） |
+| 2027 年 6 月 15 日前 | 填 1040-NR（非居民税表，申报这笔分红并 claim 多扣的 20% 退税），W-7 贴在税表最上面，SSN 栏留空，连同护照原件或认证副本一起寄出 |
+| 2027 年 8–9 月前后 | 收到 CP565 通知，ITIN 下发；护照等证件在 60 天内寄回 |
+| 2027 年 12 月前 | 退税款到账（退到你指定的账户/支票） |
+
+要点：
+
+- 1040-NR 对没有美国工资收入的非居民，申报截止日是 **6 月 15 日**，别套用居民 4 月 15 日的日期。
+- W-7 上申请理由勾 **b 项**（非居民提交美国联邦税表）。
+- IRS 处理周期：常规约 7 周；1 月中至 4 月底旺季、或从美国境外申请，按 **9–11 周**预留。
+
+## 路线 B：Exception 1(d) 例外通道，先拿号（快速版）
+
+W-7 说明书里有 5 类「例外」，允许不附税表单独申请 ITIN。收分红的人对应的是 **Exception 1(d)**：正在领取养老金、年金、租金、特许权使用费或**分红**等款项、且预扣方需要你的 ITIN 的人。
+
+流程：
+
+1. 分红产生并被扣 30% 后，**找券商开一封证明信**：须为原件、带券商抬头、由券商签署，写明你是其客户、正在领取需向 IRS 申报/预扣的分红、且需要 ITIN 来处理本年度的分配款项。
+2. 填 W-7：理由勾 **h 项**，并在旁边注明「Exception 1(d)」，附上证明信和护照原件或认证副本寄出。
+3. 约 **7–11 周**下号（境外申请按上限估）。
+4. 号下来后立刻给券商补交 **W-8BEN**：之后的分红直接按协定 10% 扣，不再多扣。
+5. 之前多扣的 20% 不受影响：等 1042-S 到了，照样在 6 月 15 日前报 1040-NR 退回（此时税表上填你已拿到的 ITIN）。
+
+注意 Exception 1 有一个限制：**如果你本来就有必须报税的义务，就不能用 Exception 1**——那种情况直接走路线 A，把 W-7 附在税表上。另外，例外通道要求预扣/申报发生在**当前纳税年度**内，跨年就得重新产生分红记录。
+
+B 路比 A 路快约半年拿到号，退税节奏两条路一样，都是第二年年底前。券商愿不愿意开这封信因家而异，开口要一次不丢人，被拒就走 A 路，不损失什么。
+
+## 材料与寄送
+
+![IRS 官方 Form W-7 表格首页截图](https://jianyunyi.gv.uy/img/2026-11-17-美国ITIN/step2.webp)
+
+- **Form W-7**：IRS 官网下载最新版，英文填写、签名
+- **身份与外国身份证明**：护照是最稳的单一证件。IRS 接受**护照原件**，或签发机关出具的**认证副本（certified copy）**——注意，自己复印的不算。原件会被 IRS 留存至处理完毕，一般 60 天内寄回；这段时间护照不在手边，是这条路最实际的代价
+- 不想寄护照原件的替代方案：找 IRS 授权的 **CAA（Certifying Acceptance Agent）**，他们当面核验护照并出具证明，你不用寄原件；或人在美国时去 IRS 纳税人援助中心（TAC，需预约、且不是每个网点都办 ITIN）。**找 CAA 一定要先在 IRS 官网的 CAA 名录里核对资质**——市面上几百元的「ITIN 代办」翻车案例，拒信原因大多写的是代理没有 CAA 资质；花了钱、等了几个月，最后只换来一封 CP567 拒信
+- **邮寄地址**：Internal Revenue Service, ITIN Operation, P.O. Box 149342, Austin, TX 78714-9342
+- **结果通知**：CP565 = 已发号；CP566 = 需补材料（45 天内回复）；CP567 = 被拒
+
+## 成本清单
+
+| 项目 | 费用 |
+|---|---|
+| IRS 申请费 | $0，官方不收费 |
+| 国际挂号信（国内寄奥斯汀，约 50 克） | 约 ¥30 |
+| 1040-NR / W-7 表格 | 官网免费下载 |
+| 可选：CAA 核验服务 | 各家自定价，非必需 |
+
+对比动辄 ¥399–600+ 的代办，这条自办路线的全部成本就是一封挂号信。
+
+## 拿到号之后：两件事别忘
+
+1. **补 W-8BEN**：把号填进 W-8BEN 交给券商，之后分红按 10% 扣，账户状态回归正常。
+2. **别让号闲置过期**：ITIN 连续 **3 个纳税年度**没有出现在任何一份联邦税表上就会过期（银行开户、填表使用都不算，只认税表）。这条路拿到的号天然报过一次 1040-NR，起点很好；之后每两三年至少让它在税表上出现一次即可。过期不罚款，要用时可免费续，但没必要走到那一步。
+
+另外提醒：ITIN 只是税号，不带来工作许可、移民身份或社保福利；它真正解锁的是它在金融机构眼里的「可识别纳税人」身份——这正是非居民开美国账户、起步美国信用的前置条件。
+
+## 常见问题
+
+**完全没有美国收入能办吗？**
+不能凭空办。这条路的本质是先用一笔小额分红「造」出一笔真实的预扣税款：没有被扣过 30% 的分红记录，A、B 两条路都无从谈起。
+
+**分红要多少才够？**
+没有官方下限。$1,000 分红对应 $200 可退税款，是个好算账的例子；实际几百美元分红、多扣几十美元，同样构成退税理由。重点是记录真实、1042-S 金额对得上。
+
+**报 1040-NR 会不会反而让我欠美国税？**
+按协定税率 10% 结算，你预扣了 30%，结果只会是退税。1040-NR 本身就是非居民的正规税表，如实申报分红和预扣即可。
+
+**被拒了怎么办？**
+看拒信代码：CP566 是补材料，45 天内补齐；CP567 是整单被拒，通常栽在证件不合格或例外证明不达标，修正后可重新递交，不影响下一次申请。
+
+## 官方依据
+
+- IRS ITIN 总说明：https://www.irs.gov/individuals/individual-taxpayer-identification-number
+- Form W-7 及填写说明（例外条款表在说明内）：https://www.irs.gov/forms-pubs/about-form-w-7
+- IRS 授权 CAA 名录（找代理前先查资质）：https://www.irs.gov/individuals/international-taxpayers/itin-acceptance-agent-program
+
+## 爱沙尼亚 e-Residency 申请攻略：€150 拿欧盟数字身份和个人税号
+
+# 爱沙尼亚 e-Residency 申请攻略：€150 拿欧盟数字身份和个人税号
+
+**一句话导读：** 爱沙尼亚 e-Residency 是政府发给非居民的数字身份证，获批即带一个终身个人识别码——它就是爱沙尼亚的个人税号。国家费 €150（2027 年涨到 €165），必须本人在线提交，背调约 30 天，最后去使馆按指纹领卡。它不是居留、不是免税，真正的价值是在线开一家欧盟公司。
+
+**最后核实：2026-11-17**
+
+![爱沙尼亚 e-Residency 官网首页截图](https://jianyunyi.gv.uy/img/2026-11-17-爱沙尼亚e-Residency/step1.webp)
+
+## e-Residency 是什么
+
+e-Residency（电子居民）是爱沙尼亚政府 2014 年推出的项目：向非居民发放一张政府背书的数字身份证卡，让你人在任何国家，都能以经过官方验证的身份使用爱沙尼亚的电子政务，并全程在线开设和经营一家欧盟公司。
+
+获批的同时，你会获得一个**爱沙尼亚个人识别码（isikukood，11 位数字）**。爱沙尼亚没有单独的税号，这个人识别码就是该国的个人税号（TIN），印在数字身份证卡上，终身不变。
+
+先把边界说清，它**不是**：
+
+- 不是居留许可，不能凭它去爱沙尼亚或欧盟居住
+- 不是签证，不带来任何入境权利
+- 不是税务居留：爱沙尼亚税务局明确，e-居民在税务上就是非居民，你住在中国，税务居民身份还是中国
+
+它**是**：一个欧盟成员国政府发行的数字身份 + 个人税号 + 一套在线开公司的钥匙。
+
+## 费用：2026 年 €150，2027 年涨价
+
+- 国家费 **€150**（约 ¥1,100），申请时在线用 Visa / Mastercard 支付
+- **2027 年 1 月 1 日起涨到 €165**，年底前申请能省 €15
+- 卡有效期 **5 年**，无年费；续期按新申请同价
+- 注意：**拒签不退款**，这 €150 是审查费性质
+
+后续如果开公司，爱沙尼亚公司（OÜ）在线注册的国家费是 €265，那是另一笔、自愿的钱，不开公司就不用交。
+
+## 申请条件与材料
+
+任何国籍都可以申请（目前受限名单是俄罗斯、白俄罗斯、伊朗、尼日利亚等少数国家，中国不在其中），要过爱沙尼亚警方的背景审查。材料四样：
+
+1. **护照**扫描件
+2. **数字证件照**：符合 ICAO 标准的近照，官网有规格说明，别拿自拍凑数
+3. **个人简介**：CV 或 LinkedIn 等公开主页链接
+4. **申请动机**：一段话说明你为什么申请、打算用它做什么（比如计划开设一家提供线上服务的公司）。写得具体、真实，通过率更高
+
+## 申请流程
+
+![e-Residency 官网申请步骤截图](https://jianyunyi.gv.uy/img/2026-11-17-爱沙尼亚e-Residency/step2.webp)
+
+1. **官网在线提交**（约 30 分钟）：在 e-Residency 官网填写申请、上传材料、选领卡地点、付 €150。**必须本人提交，中介代交不受理**——市面上声称能代办 e-Residency 的都是代填表，决定权和提交动作都在你本人，钱别多花。
+2. **背景审查**：警务与边防局审查，官方口径约 30 天内出决定，期间可能要求补充信息。
+3. **制卡与寄送**：获批后卡片制作并寄往你选的领取点，约 2–5 周。
+4. **本人领卡**：带申请时用的护照，**到领取点现场按指纹**领取，不能邮寄、不能代领。全球 50 多个领取点，国内选**爱沙尼亚驻北京大使馆**即可。卡到领取点后 6 个月内要取走。
+5. **激活使用**：领卡时拿到 PIN/PUK 码，配合读卡器（或手机 Smart-ID）即可使用数字签名和各项电子服务，个人税号随卡生效。
+
+全程时间预算：提交 → 拿到卡，大约 1.5–2.5 个月，其中大头是审查和寄送，急不来。
+
+## 拿到之后能干什么
+
+- **全程在线开爱沙尼亚公司（OÜ）**：不用去爱沙尼亚，不用本人到场，注册费 €265，公司是正经欧盟公司，可在欧盟范围内经营、开发票、签合同
+- **数字签名**：爱沙尼亚的数字签名与手写签名同等法律效力，签合同、办政务都在线完成
+- **报税与政务在线化**：公司账目、年报、税务申报都在 e-MTA 系统里线上处理
+- **一个欧盟个人税号**：个人识别码即税号，在需要提供欧盟税号的场景（如以爱沙尼亚公司经营、与欧洲客户结算）直接可用
+
+也要泼两盆冷水：
+
+- **银行开户不保证**：传统爱沙尼亚银行对 e-居民公司开户审核很严，多数人实际用的是 Wise、Paysera 等金融科技账户。数字身份解决的是「身份验证」，解决不了银行的商业审核。
+- **税在公司层面照常交**：爱沙尼亚公司税制是「利润分配时才征税」（现行税率 22%），留存利润不征税，这是它受欢迎的原因；但你个人从公司拿工资、分红，还涉及你本人税务居民所在地（中国）的申报，别把 e-Residency 当避税工具，它官方定位就不是这个。
+
+## 和葡萄牙 NIF 怎么选
+
+| 对比项 | 葡萄牙 NIF | 爱沙尼亚 e-Residency |
+|---|---|---|
+| 本质 | 纯税号 | 数字身份 + 税号 |
+| 费用 | 代办 €79 一次性 | 国家费 €150 |
+| 时效 | 3–7 个工作日 | 约 1.5–2.5 个月 |
+| 要不要本人出面 | 全程不用 | 领卡要去使馆按指纹 |
+| 核心用途 | 在葡萄牙开户、置业、签约的前置号 | 在线开欧盟公司、数字签名 |
+| 有效期 | 终身 | 卡 5 年（号码终身） |
+
+只要一个欧洲税号傍身、图快图便宜：选葡萄牙 NIF。打算认真在线经营一家欧盟公司：e-Residency 是目前全球最成体系的方案。两者不冲突，不少跨境从业者是两个都办。
+
+## 总结
+
+- €150、一次申请、5 年有效，年底前办省 €15
+- 必须本人在线提交，材料就四样，动机陈述写认真点
+- 它给的是数字身份和开公司的钥匙，不是居留、不是免税
+- 领卡要跑一趟北京使馆，这是全程唯一一次线下动作
+
+官方入口：
+- e-Residency 官网：https://www.e-resident.gov.ee
+- 申请门户与费用说明均在官网内，认准 .gov.ee 域名，不要通过第三方「代办」提交
+
+## 免费域名：isroot.in 图文教程——GitHub 登录领二级域名，默认 1 个、点 Star 解锁到 5 个，每年手动免费续期
+
+# 免费域名：isroot.in 图文教程——GitHub 登录领二级域名，默认 1 个、点 Star 解锁到 5 个，每年手动免费续期
+
+**一句话导读：** isroot.in 是个号称「永久免费、一次拿下 5 个域名」的免费二级域名服务，我按官网、官方文档和服务条款逐条核实了一遍：免费是真的、免绑卡也是真的，但有三处要打折听——它给的是二级域名不是独立域名；「5 个」默认只有 1 个，要给官方 GitHub 仓库点 Star 才解锁；「永久」靠每年手动免费续期一次，忘续就会过期。
+
+**最后核实：2026-11-16**
+
+![isroot.in 官网首页截图](https://jianyunyi.gv.uy/img/2026-11-17-免费域名-isroot/step1.webp)
+
+## isroot.in 是什么
+
+isroot.in 是一个面向开发者、学生和独立开发者的**免费二级域名**服务，由 NeverCode 团队维护，项目本身在 GitHub 上开源（仓库 nevercode-in/FreeDomains，AGPL-3.0 协议）。
+
+它提供的不是 `yourname.com` 这种你真正拥有的独立域名，而是挂在它主域名下面的二级域名：
+
+```
+yourname.isroot.in
+```
+
+比如 `blog.isroot.in`、`api.isroot.in`、`myproject.isroot.in` 这种形式，前缀可以自己挑（没被别人注册、且符合命名规则即可）。平台只提供域名和 DNS 解析管理，**不提供服务器和网站空间**——网站内容还是要放在你自己的服务器或 GitHub Pages、Vercel 这类托管平台上，再用解析指过去。
+
+## 你到底能领到什么：规则速览
+
+以下全部来自官网 FAQ 与官方文档（docs.isroot.in），核实时间为 2026 年 11 月：
+
+| 项目 | 官方规则 |
+| --- | --- |
+| 域名形式 | `你的前缀.isroot.in` 二级域名，仅此一个后缀 |
+| 价格 | 免费，无需信用卡，无隐藏费用 |
+| 注册方式 | 只能用 GitHub 账号登录（GitHub OAuth），无邮箱注册、无需实名 |
+| 默认名额 | 每个账号 **1 个** |
+| 解锁更多 | 给官方 GitHub 仓库点 Star 后回后台刷新状态，最多解锁到 **共 5 个** |
+| 注册间隔 | 每成功注册 1 个，要等 **1 小时**才能注册下一个 |
+| 命名规则 | 3–63 个字符，小写字母、数字、连字符；不能以连字符开头结尾；保留词（如 admin、www）和不适当名称会被拒 |
+| 有效期 | **365 天** |
+| 续期 | 免费手动续期，到期前 **60 天**开放续期入口，一次续 365 天；平台会发到期提醒邮件 |
+| 过期宽限 | 过期后有 **7 天**宽限期可续，超期或被暂停的只能联系客服，不保证能找回 |
+| DNS 记录 | 支持 **A、AAAA、CNAME、MX、TXT** 五种，可改 TTL（最低 60 秒），MX 可设优先级 |
+| 默认 NS | ns1.nevercode.in / ns2.nevercode.in |
+
+## 注册与领取步骤（完整版）
+
+**第 1 步：用 GitHub 登录**
+打开官网 isroot.in，点 **Get Started**，按提示填写名字、过验证码，然后选 **Signup with GitHub**，在 GitHub 页面完成授权。官方文档明确说：目前只支持 GitHub 这一种登录方式，没有 GitHub 账号的先去注册一个（免费）。
+
+**第 2 步：注册第一个域名**
+登录后进入后台的 **Subdomains**，打开创建表单，输入你想要的前缀（只填前缀，不要带 `.isroot.in`，也不要带 http 或路径），过验证码，点 **Create Subdomain**。看到 `你的前缀.isroot.in` 出现在子域名列表里，就注册成功了。注册时平台会自动尝试完成初始 DNS 设置；如果后台出现 **Retry setup / migration** 按钮，在 DNS Records 里点它重试即可。
+
+**第 3 步：解锁到 5 个名额（可选）**
+默认只有 1 个名额。想拿满 5 个：在后台提示里找到 **Star repo** 入口，用**登录 isroot 的同一个 GitHub 账号**给它链接的官方仓库（nevercode-in/FreeDomains）点一个 Star，回到后台点 **Refresh status** 刷新状态，额度就会提升到总共 5 个。注意是「总共 5 个」，不是在 1 个之外再加 5 个；而且每注册一个要等 1 小时冷却，所以 5 个最快也要分几个小时领完。
+
+## DNS 解析设置步骤
+
+注册成功只是占了个名字，要让它能访问你的网站，还得加解析记录：
+
+1. 后台进入 **DNS Records**，选中你要配置的子域名；
+2. 点 **Add Record**，选择记录类型：**A**（指向 IPv4）、**AAAA**（指向 IPv6）、**CNAME**（指向另一个主机名）、**MX**（邮件）、**TXT**（验证文本）；
+3. 填 **Name/Host**、**Value** 和 **TTL**；MX 还要填优先级（0–65535）。保存后在记录列表里确认出现即生效，官方称大多数修改即时生效，全球同步可能需要几分钟。
+
+几个最常用的填法：
+
+- **指向自己的服务器**：类型选 A，Name 填 `@`（代表 `你的前缀.isroot.in` 本身），Value 填服务器公网 IPv4。
+- **再配一个 www**：Name 填 `www`，就是 `www.你的前缀.isroot.in`，可以单独指到别处。注意 Name 是相对写法：填 `@` 是域名本身，填 `www` 是它的下一级，千万别把完整地址粘进去，否则会拼成一串重复后缀。
+- **指向 GitHub Pages**：类型选 CNAME，Name 填 `@`，Value 填 `你的用户名.github.io`；然后去 GitHub 仓库设置里把这个域名填为自定义域名。CNAME 和 MX 的值只填主机名，不要带 `https://`、端口或路径。
+- **验证类需求**（比如搜索引擎站长验证、某些平台的域名所有权验证）：用 TXT 记录按对方给的字符串填即可。
+
+改完想验证是否生效，可以在本地终端用 `dig 你的前缀.isroot.in A +short` 查一下（Windows 可用在线 DNS 查询工具代替）。
+
+## 续期：别忘了这一年一次的动作
+
+- 每个域名有效期 365 天，到期时间在后台 **Subdomains** 里能看到，平台也会发提醒邮件；
+- 到期前 60 天，后台出现 **Renew**（或在 Manage 里点 **Renew Domain**），点一下即可免费续期，一次续 365 天，不花钱、不用绑卡；
+- 万一过期了，还有 7 天宽限期可以走同样的续期流程；超过宽限期、或域名处于被暂停状态，就续不了了，只能联系客服，且不保证能要回来；
+- 删除是**永久删除**：在 Manage 里 Delete 需要输入 DELETE 确认，删了别指望还能把同一个名字注册回来。
+
+建议领完就给自己设个日历提醒（比如到期前 30 天），这是这类免费域名最常见的翻车点——不是收费，是**忘续**。
+
+## 关于「改 NS / 接入 Cloudflare」：官网自己都说法不一
+
+这一节要专门提醒，因为网上很多教程会说「可以托管到 Cloudflare」，实际情况比较微妙：
+
+- 官网首页 FAQ 写的是：**自定义 NS 暂不支持**，原因是 isroot.in 还没有进入公共后缀列表（Public Suffix List），并说「即将推出」；
+- 但官方文档里却已经有完整的 **Edit Nameservers** 操作说明：可以在后台把 NS 改成外部 DNS 商家的两台服务器（表单只有 NS1、NS2 两个空），文档还给了 deSEC、Bunny DNS 的对接示例；
+- 对 Cloudflare，官方文档的口径很明确：**免费版 Cloudflare 接不了**——给这种二级域名单独建 zone 需要 Cloudflare 的企业版子域名功能，普通免费开通不是受支持的路径。所以「把 isroot 域名托管到 Cloudflare DNS」目前基本走不通；但把记录 **CNAME 指向** Cloudflare Pages 等服务的地址，是另一回事，没问题。
+
+两个口径冲突时，以你自己后台里实际能点的功能为准；就算改 NS 成功，也要注意：改完之后 isroot 后台的 DNS 编辑会停用，记录要去外部商家那边管，且官方提醒 NS 变更最长可能要 24–48 小时才完全生效。
+
+## 视频说法 vs 官网核实
+
+| 视频/标题说法 | 核实结果 |
+| --- | --- |
+| 「永久免费域名」 | ⚠️ 半真半夸大。免费属实、续期也免费；但它是**二级域名**不是独立域名，且有效期只有 365 天，要靠每年手动续期来「永久」，忘续就会过期 |
+| 「一次拿下 5 个免费域名」 | ⚠️ 有条件。默认只有 1 个；给官方 GitHub 仓库点 Star 并刷新状态后才解锁到共 5 个，且每个之间有 1 小时冷却，不存在「一次拿下」 |
+| 「支持多种 DNS 解析」 | ✅ 属实。官方文档确认支持 A、AAAA、CNAME、MX、TXT 五种，比官网首页写的还多两种（AAAA、TXT） |
+| 「适合个人建站、项目部署」 | ✅ 基本属实。前提是你自己有服务器或托管平台，它只给域名和解析 |
+
+## 适合 / 不适合
+
+**适合：**
+
+- 给个人博客、作品集、毕设、练手项目配一个好记的免费地址；
+- 给自己部署的 API、测试服务、NAS/个人服务器（配合 A 记录/DDNS 思路）留个固定入口；
+- 多个小项目各配一个独立网址，又不想为每个都买域名续费的人。
+
+**不适合：**
+
+- **正经长期业务、网店、要收款的站点**：域名所有权不在你手里，别把身家性命放上面；
+- 需要把 DNS 托管到 Cloudflare（免费版）的场景；
+- 需要 NS、SRV、CAA 等更多记录类型，或要给域名做所有权转移、过户的场景；
+- 拿它当主邮箱域名要格外谨慎：MX 虽然能配，但域名一旦过期或被收回，邮件会跟着一起丢。
+
+## 风险提示：免费二级域名的固有风险
+
+这类服务省钱，但下面几条是结构性的，不是 isroot 一家的问题：
+
+1. **所有权归平台，不归你。** `isroot.in` 主域名属于 NeverCode 团队，你只有使用权。平台改规则、停服务、甚至关停，你的地址都会跟着没——重要项目请始终以自己买的独立域名为主，这个只当备用和练手。
+2. **违规会被直接收回。** 平台设有滥用举报通道，钓鱼、垃圾邮件、恶意软件、抢注商标名等用途会被撤销；具体禁止清单以官网服务条款与使用政策的最新版本为准，注册前建议自己扫一眼。
+3. **没进公共后缀列表（PSL）的兼容性问题。** 有些托管平台、验证系统会因为它不是 PSL 后缀而拒绝绑定或区别对待；不同子域名之间在浏览器看来也同属一个「站点」，cookie 隔离不如独立域名干净。绑定第三方平台前先小规模试通再正式用。
+4. **忘续 = 丢失。** 365 天到期、60 天续期窗、7 天宽限，错过之后名字可能被别人注册走。设提醒，别偷懒。
+5. **平台还很年轻。** 项目 2026 年初才开源上线，文档自称还在 beta；服务稳定性、长期存续都没有历史背书。代码在你的仓库里、数据做好备份，就不怕它哪天突然下线。
+
+## 总结
+
+isroot.in 是个规则写得还算坦诚的免费二级域名服务：GitHub 登录、免绑卡、默认 1 个、点个 Star 解锁到 5 个，A/AAAA/CNAME/MX/TXT 该有的解析都有，每年记得免费续一次期。视频里「永久免费、一次拿下 5 个」的说法要打个折听——本质是「可长期免费续用的二级域名，需要手动解锁和续期」。
+
+拿它给小项目配个好记的地址，完全够用；但请记住那句老话：**免费的域名再方便，也不是你的资产。** 真正在乎的项目，花十几块钱买个自己的域名，才是睡得着觉的做法。
+
+官网直达：https://isroot.in （GitHub 登录即可注册）
+
+## 来源
+
+- isroot.in 官网 FAQ：https://isroot.in ——核实日期 2026-11-16
+- isroot.in 官方文档：https://docs.isroot.in ——核实日期 2026-11-16
+- 官方 GitHub 仓库（nevercode-in/FreeDomains）：https://github.com/nevercode-in/FreeDomains ——核实日期 2026-11-16
+
+*本文参数核实自 isroot.in 官网 FAQ、官方文档与官方 GitHub 仓库，核实时间为 2026 年 11 月；平台政策如有变动，以官网最新页面为准。*
+
+## 免费域名：StackRyze 图文教程——一个账号领 4 个二级域名，indevs.in 与 sryze.cc 已进 PSL、还能接 Cloudflare
+
+# 免费域名：StackRyze 图文教程——一个账号领 4 个二级域名，indevs.in 与 sryze.cc 已进 PSL、还能接 Cloudflare
+
+**一句话导读：** StackRyze Domains 是个免费二级域名服务，一个账号可以领 4 个不同后缀的域名，自带 DNS 解析、还能接 Cloudflare，有效期 1 年、续期免费；我按官方文档逐条核实：免费是真的、免绑卡、新注册目前开放，但要注意三点——每账号配额官方文档自己打架（现行 FAQ 写 4 个、旧文档写 5 个，本文按 4 个、实际以后台为准），续期是在后台点「Renew」按钮而不是论坛说的「刷新页面」，4 个后缀里只有 2 个进了公共后缀名单（PSL），选后缀优先挑这两个。
+
+**最后核实：2026-11-16**
+
+![StackRyze 官网首页截图](https://jianyunyi.gv.uy/img/2026-11-17-免费域名-StackRyze/step1.webp)
+
+## StackRyze 是什么
+
+StackRyze Domains 是一个免费二级域名注册服务，由 Stackryze 团队运营（同一团队还做 Stackryze DNS 解析服务），项目在 GitHub 上开源（仓库 stackryze/FreeDomains，AGPL-3.0 协议），2026 年 7 月发布了 1.0 正式版、开放公开注册。
+
+它给的不是 `yourname.com` 这种归你所有的独立域名，而是挂在它 4 个主域名下面的二级域名，比如 `yourname.indevs.in`。平台只提供域名和 DNS 解析，**不提供服务器和网站空间**——网站内容还是放在你自己的服务器或 GitHub Pages、Vercel 这类平台上，再用解析指过去。
+
+## 4 个后缀怎么选
+
+注册时从 4 个后缀（官方称「命名空间」）里挑一个，注册后**不能更换**，想换只能删掉重注册（还要等冷却期）。
+
+| 后缀 | 官方定位 | 是否在公共后缀名单（PSL） |
+| --- | --- | --- |
+| indevs.in | 最早的主力后缀，存量名字最多 | ✅ 已进 PSL |
+| sryze.cc | 最短，项目里很受欢迎 | ✅ 已进 PSL |
+| ryzedns.org | 开放社区向 | ❌ 未查到 |
+| nx.kg | 最紧凑，偏工具和服务用 | ❌ 未查到 |
+
+「进了 PSL」有什么用？公共后缀名单是浏览器、证书机构和密码管理器共同参考的一份名单：后缀在名单里，你领到的名字会被当成一个独立注册域名对待——不同名之间的 Cookie 互相隔离、证书机构可以按你的名字签发 TLS 证书、密码管理器按名隔离凭据。官方文档声称每个注册名都会提交 PSL，但我去 PSL 官方名单（publicsuffix.org）实际核对，目前只有 `indevs.in` 和 `sryze.cc` 在名单里（提交方署名就是 Stackryze），另外两个还没查到。**建议优先选 indevs.in 或 sryze.cc**，兼容性最稳；只是挂个内部小工具、不在意这些的话，nx.kg 最短也无妨。
+
+## 规则速览
+
+以下来自官方 FAQ、管理文档与生命周期文档（文档更新时间 2026 年 7 月），核实时间为 2026 年 11 月：
+
+| 项目 | 规则 |
+| --- | --- |
+| 价格 | 100% 免费，无隐藏费用 |
+| 每账号配额 | 4 个，每个后缀各 1 个（见下方口径提示） |
+| 有效期 | 注册起 1 年 |
+| 续期 | 到期前 60 天开放，免费，点 Renew；每次 +1 年（从原到期日起算），每天最多续 1 次，多次可叠加 |
+| 过期宽限 | 15 天：期间解析照常、仍可续期；第 15 天删除解析，再冷却 7 天，第 22 天起开放抢注 |
+| 注册方式 | 邮箱 + 密码（官方推荐）或 GitHub 登录 |
+| 命名规则 | 3–63 字符，仅小写字母、数字、连字符，不能以连字符开头或结尾 |
+| 保留名 | www、mail、admin、api、dashboard、ns1–ns4、含 stackryze/indevs 的名字等不可注册 |
+| 删除 | 立即删除解析、不可恢复；名字进入 7 天冷却期（原主人也不能注册），之后先到先得 |
+
+**配额口径提示（官方文档自相矛盾）**：现行 FAQ、管理文档、产品介绍三处都写「4 个、每个后缀各 1 个」；但官方入门页、1.0 版更新日志和旧版文档站仍写「默认 5 个」。本文按更新更晚、口径一致的三处文档取 4 个；你实际注册时以后台提示为准。不够用的话，可以发邮件到官方支持邮箱申请增加配额。
+
+## 注册领取步骤
+
+**第 1 步：打开官网建号**
+打开 **domain.stackryze.com**，点右上角 **Get Started**。两种建号方式：
+
+- **方式 A（官方推荐）：邮箱 + 密码**。点 Get Started / Register，填姓名、邮箱和密码（至少 8 位），完成 Cloudflare Turnstile 人机验证，点 **Create Account**，再输入邮箱收到的 6 位验证码确认。
+- **方式 B：GitHub 登录**。点 Login，切到 GitHub 页签授权登录。注意：官方故障排查文档写明，**GitHub 账号需注册满 7 天**才能用，刚注册的 GitHub 小号会被拒。
+
+（早前旧文档曾提到 GitHub 新注册暂停，现行文档与 1.0 更新日志均为开放公开注册，邮箱注册也不再依赖 GitHub。）
+
+**第 2 步：进入注册页**
+登录后点左侧边栏的 **Register Domain**。
+
+**第 3 步：填名字、选后缀**
+输入想要的前缀名并选好后缀，系统会实时查可用性：🟢 绿勾 = 可用，🔴 红叉 = 已被注册或不符合规则。规则：3–63 个字符，只能用小写字母、数字和连字符，不能以连字符开头或结尾（如 `myproject`、`john-portfolio` 可以，`ab`、`-myproject` 不行）。
+
+**第 4 步：提交注册**
+勾选同意《服务条款》和《隐私政策》，完成 hCaptcha 验证，点 **Register Domain**。注册立即生效：默认分配官方 NS（`ns1.stackryze.com`、`ns2.stackryze.com`），有效期 1 年，之后在 **My Domains** 里管理。
+
+**注意**：名字注册后不能改名。填错了可以在 15 天内删除重注册，但被删的名字要等 7 天冷却期结束才重新释放，别指望删完马上抢回来。
+
+## DNS 设置：自带解析与接 Cloudflare
+
+### 方式一：用自带 Stackryze DNS（默认，够用）
+
+注册完默认就用官方解析，在解析后台直接加记录即可。支持的记录类型很全：A、AAAA、CNAME、MX、TXT、SRV、CAA 等经典类型都有，还有 SVCB、HTTPS、TLSA 等很多免费解析商都不支持的现代类型。默认 TTL 300 秒，改动通常 5–10 分钟生效，全球最长 48 小时。
+
+两个常用例子：
+
+- 指到自己的服务器：加一条 **A** 记录，主机名填 `@`，值填服务器 IP。
+- 指到 GitHub Pages：加一条 **CNAME** 记录，主机名填 `@`（或子路径名），值填 `你的用户名.github.io`。
+
+### 方式二：接 Cloudflare（官方有专门教程）
+
+想用 Cloudflare 的解析、免费 SSL 和防护，官方给了一份完整的 7 步教程：
+
+1. 登录 Cloudflare 后台，点 **Add a Site**，填入你的**完整子域名**（如 `yourname.indevs.in`，不要只填主域名），选 **Free** 免费计划。
+2. 记下 Cloudflare 分配给你的两个 NS（每人不同，形如 `ava.ns.cloudflare.com`）。
+3. 回到 StackRyze 后台：**My Domains** → 点你的域名 → **DNS Configuration** → **Edit**，填入 Cloudflare 的两个 NS，保存。
+4. 回 Cloudflare 点 **Check nameservers now**，等它验证通过（通常几分钟，最长 24 小时，会发邮件通知）。
+5. 在 Cloudflare 的 **DNS → Records** 里加解析记录。指 GitHub Pages 的例子：类型 CNAME、名称 `@`、目标 `你的用户名.github.io`、代理状态选 **DNS only（灰云）**、TTL 自动。
+6. 到 **SSL/TLS** 把模式设为 **Full** 或 **Full (strict)**，打开 **Always Use HTTPS**。刚开始建议所有记录先用灰云跑通，再考虑开橙云代理。
+
+**NS 规则要知道**：按官方概念文档，`ns1.stackryze.com` 和 `ns2.stackryze.com` 这两个官方 NS 是**强制保留、删不掉**的，在此之外最多再加 4 个自定义 NS（总上限 6 条）；想完全只用第三方 NS，需要发邮件联系官方客服处理。所以接 Cloudflare 后，记录到底以哪边为准，跟着实际生效的 NS 走，别两边同时乱改。
+
+## 续期操作（附论坛说法核对）
+
+1. **什么时候能续**：到期前 60 天进入续期窗口，后台域名状态会变成「Expiring Soon」，官方会在到期前 60 天和 10 天各发一封提醒邮件，邮件里带续期直达链接。
+2. **怎么续**：后台 **My Domains** → 点 **Renew** → 确认。免费，续完到期日往后推 1 年——注意是从**原到期日**起算，不是点哪天从哪天算，早续不吃亏。
+3. **可以叠加**：每天最多续 1 次，多次续期年限叠加，想一次多保几年可以分几天点。
+4. **过期了还有救**：过期后 15 天是宽限期，解析照常工作、记录还能改、还能续期。但第 15 天一到，解析被删除、名字进入 7 天冷却期，第 22 天起谁都能抢注，**原主人没有任何优先权**。宽限期也别拖，设好日历提醒。
+
+**核对论坛说法**：LINUX DO 近期有帖子说 StackRyze 的域名到期后「进入管理页面点击刷新后自动续期」。对照官方文档，实际按钮叫 **Renew（续期）**，不是刷新网页；「免费续 1 年」这点属实，操作以本文为准。
+
+## 关于「账户验证」：基础使用不用绑卡
+
+网上有资料提到 StackRyze 验证账户要绑支付方式，这里按官方验证文档说清楚：
+
+- **基础注册、领域名、用自带 DNS：不需要账户验证，不绑卡，零费用。**
+- 「账户验证」是一个**可选**的一次性步骤，只在你要用高级功能时才需要：签发 API 令牌、开启 DNSSEC、使用 Webhooks、接入你自己的域名，或提高解析的区域/记录数限额。
+- 验证方式二选一：① 拿一个你自己的域名，按提示加一条 TXT 记录证明所有权；**或者** ② 绑一张支付方式做一笔 **$0 预授权（立即退回）**。不想绑卡，选 TXT 记录那条就行。
+
+## 适合 / 不适合
+
+**适合：**
+
+- 个人项目、作品集、毕设演示，给 GitHub Pages / Vercel / 自有小服务器配一个好记的地址
+- 想把解析放 Cloudflare、要免费 SSL 和基础防护的小站
+- 一次想备齐几个不同后缀、各占一个坑位的开发者
+- 练手、测试、临时活动页这类丢了也不心疼的用途
+
+**不适合：**
+
+- 正经商业站、长期品牌官网：域名所有权不在你手里
+- 需要把域名转出到其他注册商的：官方明确写了**不可转出**，名字一辈子绑在所选后缀下
+- 收重要邮件的生产域名：免费二级域名做 MX 在技术上可行，但稳定性和信誉都别指望
+- 无法承受平台变动的服务：平台停服或改规则，你名下所有域名一起受影响
+
+## 和 isroot.in 的区别
+
+同是免费二级域名，两家路数不完全一样：
+
+- **后缀与配额**：StackRyze 是 4 种后缀、各领 1 个（共 4 个）；isroot 只有 `.isroot.in` 一个后缀，但同后缀可领多个（默认 1 个，给官方仓库点 Star 后解锁到 5 个）。
+- **PSL**：StackRyze 的 indevs.in、sryze.cc 已进公共后缀名单；isroot.in 未进——这也是 isroot 改 NS 受限、接不进 Cloudflare 免费版的重要原因。
+- **接 Cloudflare**：StackRyze 有官方完整教程、明确支持；isroot 官方两种口径互相矛盾，免费版 Cloudflare 明确接不了。
+- **注册方式**：StackRyze 邮箱或 GitHub 都行；isroot 只能用 GitHub 登录。
+- **相同点**：都是二级域名、有效期 1 年、靠每年手动免费续期、域名所有权归平台。
+
+## 风险提示
+
+1. **所有权不在你手里**：4 个后缀域名都属于 Stackryze 注册局，官方原话是你「租」了下面的一个位置。不能转出、不能过户，平台就是规则本身。
+2. **平台可持续性风险**：这是个仍在快速迭代的年轻项目（2026 年 7 月才发 1.0），连官方文档内部都存在配额写 4 个还是 5 个这种口径不一致。免费服务关停、改规则的先例不少，重要项目请用自己花钱买的域名。
+3. **滥用会被处置**：官方把垃圾邮件、钓鱼、挂马分发、端口扫描、撞库等列为滥用，处理流程是先暂停相关解析/记录，严重或屡犯直接删名。正常建站不用担心，但别拿它做灰产测试。
+4. **忘续 = 丢名**：宽限期只有 15 天，过期满 22 天名字就可能被别人注册走，且没有找回通道。领完就把续期提醒写进日历。
+5. **信任背书弱**：二级域名不适合收款页、对外商务、需要用户输入敏感信息的场景，访客和部分平台风控对这类域名的信任度天然更低。
+6. **平台只给域名不给空间**：领完域名还得自己有服务器或托管平台放网站，别把它当成「免费建站全家桶」。
+
+## 总结
+
+StackRyze 是目前免费二级域名里功能比较完整的一个：4 种后缀可选、两个主力后缀进了 PSL、自带解析记录类型齐全、官方教程支持接 Cloudflare、续期免费还能叠加年限。代价也还是那句老话——它是个二级域名，所有权和生杀大权都在平台手里。拿来给小项目、练手和演示站配地址很合适；真要长期经营的项目，还是花几十块买个自己的域名更踏实。
+
+官网直达：https://domain.stackryze.com （文档：https://docs.stackryze.com ）
+
+## 来源
+
+- StackRyze 官方文档（FAQ、管理与生命周期文档、账户验证文档）：https://docs.stackryze.com ——核实日期 2026-11-16
+- StackRyze Domains 官网：https://domain.stackryze.com ——核实日期 2026-11-16
+- 公共后缀名单（Public Suffix List）：https://publicsuffix.org ——核实日期 2026-11-16
+
+*本文参数核实自 StackRyze 官方文档及公共后缀名单官网，核实时间为 2026 年 11 月；官方文档个别数字存在口径出入，文中已标注，实际以注册后台显示为准。*
+
+## 免费 AI 智能体：中国电信 TeleAgent 图文教程——注册送 3000 积分、每月登录再领 3000，网页版还白送一台云电脑
+
+# 免费 AI 智能体：中国电信 TeleAgent 图文教程——注册送 3000 积分、每月登录再领 3000，网页版还白送一台云电脑
+
+**一句话导读：** 不用绑卡、不用买套餐，中国电信的 AI 智能体 TeleAgent 现在有一整套免费积分可以领：注册送 3000、每月登录再送 3000、每天签到还有 100，首月最多 6000 分到手；11 月刚上线的网页版正处在限时免费期，第一次打开就给你分配一台专属 Windows 云电脑，关了浏览器它还在云端替你干活。所有规则都按天翼 AI 官网文档、官方更新日志和当期活动口径核对过，个别官方自己口径不一的地方文中都标了出来。
+
+**最后核实：2026-11-16**
+
+![天翼AI开放平台官网截图（TeleAgent）](https://jianyunyi.gv.uy/img/2026-11-17-TeleAgent免费积分/step1.webp)
+
+## TeleAgent 是什么
+
+TeleAgent（星辰超级智能体）是中国电信天翼 AI 推出的 AI 办公智能体，背后是电信自研的星辰大模型。它和普通聊天 AI 的区别是能真正"动手干活"：你用一句话交代任务，它会自己规划步骤、调用工具，最后交付成果——整理本地文件、写文档、做表格、查资料做调研、生成 PPT，甚至写代码搭一个小应用，都在它的活儿范围内。
+
+目前有三种用法：
+
+- **桌面版**：装在自己电脑上，任务在本地执行，文件要你逐个授权它才能碰。支持 Windows 10 及以上、macOS 13 及以上，另有 Linux 信创版（银河麒麟、统信 UOS）。
+- **网页版**：11 月 2 日随 3.0 版本上线，不用安装，浏览器打开就能用，任务在一台云端 Windows 云电脑里跑（下面「网页版云电脑怎么用」一节细说）。
+- **安卓 App**：已上线，可以远程遥控桌面端或连接云端版，出门在外发句话，家里的电脑就开干；iOS 和鸿蒙版官方说还在开发中。
+
+在 IDC 发布的《中国企业级通用 Agent 产品技术评估》里，它综合得分排第三，并通过了信通院的智能体安全能力检验——央企出品，合规和安全这块是它的主打卖点。
+
+## 免费福利清单
+
+先说结论：**首月最多能领 6000 积分**（注册 3000 + 当月登录 3000），之后每月登录保底 3000，再加上每天签到的 100，轻度办公基本可以一直白嫖下去。
+
+| 福利 | 额度 | 有效期 | 领取方式 |
+| --- | --- | --- | --- |
+| 新用户注册赠分 | 3000 积分 | 3 个月 | 注册并首次登录自动到账 |
+| 每月登录赠分 | 3000 积分/月 | 当月有效 | 每月首次登录自动发放 |
+| 每日签到 | 100 积分/天 | 以账户明细为准（见下方说明） | 客户端「积分福利社」打卡 |
+| 邀请好友奖励 | 邀请人 500/人，好友 3000 | 邀请人 1 年、好友 1 个月 | 福利社生成自己的邀请链接（每月上限 30000 积分） |
+| 网页版限时免费 | 全功能免费 + 专属云电脑 | 限时，结束时间官方未公布 | 打开网页版直接使用 |
+| 错峰半价 | 每日 22:00–次日 08:00 积分消耗 5 折 | 长期福利 | 该时段内跑任务自动生效 |
+
+几处需要说明的口径：
+
+- **每月 3000 登录分**：官方更新日志最初写的是"2026 年 9 月 30 日前"发放，但 10 月、11 月的官方 FAQ 口径和实际发放都还在继续，目前仍可领。活动随时可能调整，以福利社当期公示为准。
+- **每日签到 100 分的有效期**：官方不同渠道的说法不一致，有的写"当日有效"，有的写"30 天内有效"。稳妥起见，领了就尽快用，具体到期时间看客户端里的积分明细。
+- **邀请奖励**：官方更新日志里这个活动原定到 2026 年 9 月 30 日结束，但 11 月的官方 FAQ 仍在完整介绍这套规则（好友注册后 7 日内登录才算数），近期也有用户实测能拿到。结论：**目前大概率仍可参与，但官方没发过明确的续期公告**，参与前先去福利社确认活动还在不在。另外有网友实测提醒：被邀请的人最好登录一次桌面客户端，积分到账更稳妥——这条是用户经验，不是官方规则。
+- **注册门槛**：用手机号 + 验证码就能注册登录，官方口径是"限时福利面向大众用户开放"，**没有要求必须是电信手机号**，移动、联通号码一样能注册领分。网上偶尔能看到的"电信用户专属福利"，多半是地方电信分公司的阶段性活动（比如某地的云电脑申领、试点地区的会员赠送），和这套全国通用的积分福利不是一回事，别搞混。
+
+## 领取步骤
+
+**第 1 步：注册账号**
+打开网页版 agent.teleai.com.cn，或在官网 teleai.com.cn 的产品页下载桌面版。用手机号 + 验证码注册并登录，不需要绑卡，也不用买任何套餐。
+
+**第 2 步：领注册分和月度分**
+首次登录后，3000 注册积分自动到账；当月的 3000 登录积分也会在首次登录时发放。首月 6000 分就齐了。到账情况在客户端点头像，或打开「积分福利社」查看积分明细和每笔的到期时间——**有到期时间的先用快到期的**，系统一般按到期先后抵扣，但自己心里有数更稳妥。
+
+**第 3 步：每天签到**
+打开客户端里的「积分福利社」，每日打卡领 100 积分。金额不大，但胜在天天有，攒一个月就是 3000，相当于多领一份月度分。
+
+**第 4 步：（可选）邀请好友**
+在福利社里生成你自己的邀请链接发给朋友。朋友通过链接注册、并在 7 天内登录，你得 500 积分（1 年有效），朋友得 3000 积分（1 个月有效），每月邀请奖励上限 30000 积分。注意别拿网上陌生人的邀请码注册——你得的还是那 3000 分，但对方白赚 500；要注册就直接走官网，或者用熟人的链接互相成全。
+
+## 网页版云电脑怎么用
+
+网页版是这次 3.0 更新的重头戏，也是限时免费里最值的一部分：
+
+1. 打开网页版并登录，首次使用时平台会为你分配一台**专属 Windows 云电脑**，等右上角状态变成「运行中」就可以下任务了。
+2. 任务都在这台云电脑里执行，不占你本机资源，也不需要你电脑开着。定时任务到点时，它还会自己把云电脑唤醒来执行。
+3. 点「运行中」状态可以打开云电脑的桌面，像用一台普通 Windows 电脑一样装软件、整理文件。
+4. 要交给它处理的文件，先上传到云电脑 **D 盘的 data 目录**——网页端「文件」里只认这个目录，其他位置的文件不会显示。
+5. 长时间不用，云电脑会自动关机省资源，下次打开自动恢复，**工作空间、文件、定时任务和设置都会保留**，不用担心关机丢东西。
+
+两个提醒：云电脑的具体配置（CPU、内存、硬盘）官方没有公布，别按高性能服务器期待；另外使用高峰期资源紧张，进去之后可能要排队等分配，急用的活儿尽量避开高峰。目前网页版限时免费的**结束时间官方没有公布**，想体验的趁早。
+
+## 错峰半价：同样的积分，干两倍的活
+
+官方有一条长期福利：**每天 22:00 到次日 08:00 使用 TeleAgent，所有任务的积分消耗直接打 5 折**。
+
+用法很简单：把耗时的大活儿——批量处理文件、长篇调研、生成整套 PPT、多轮调试代码——攒到晚上 10 点之后再跑；白天只处理急事和小事。配合桌面版/云电脑的定时任务，你甚至可以睡前把任务排好，让它在半价时段自己跑完，早上起来收成果。
+
+## 积分怎么花：先看消耗，再选档位
+
+积分是 TeleAgent 的统一计量单位，1 次任务的消耗取决于任务复杂度和调用的模型，官方明确说**不设固定的 Token 兑换比例**。官方资费文档给了实测参考（日间价）：
+
+| 任务场景 | 单次消耗参考 | 常见水平 |
+| --- | --- | --- |
+| 深度调研 | 30–120 积分 | 约 70 |
+| 表格分析与处理 | 37–110 积分 | 约 45 |
+| 搭应用、写代码 | 20–100 积分 | 约 35 |
+| 文档撰写与处理 | 20–200 积分 | 约 60 |
+| 任务执行（整理文件等） | 20–90 积分 | 约 40 |
+
+照这个消耗算，首月 6000 积分大约够跑 80–100 个常规任务，轻度办公绰绰有余；再叠加错峰半价，耐用度还能翻倍。
+
+模型有**智能、极速、旗舰三档**可选：极速档响应快、适合简单任务；旗舰档能力最强，留给复杂活儿；拿不准就用智能档。具体每档对应哪个模型、各档的积分倍率，**官方没有公布**，建议的用法是：日常任务先用智能或极速跑，效果不满意再换旗舰重跑，别一上来就全程旗舰烧积分。另外它也支持接入自定义模型（填自己的 API Key），有现成额度的可以走自己的 Key，把免费积分省下来。
+
+## 付费套餐：一句话版本
+
+真用超了再考虑付费：个人套餐三档，月付 49 / 99 / 199 元（基础版 / 标准版 / 高级版），连续包月有折扣；也有按量买的积分加油包。免费积分够用之前，没必要花这个钱。
+
+## 注意事项
+
+1. **积分只能在 TeleAgent 里用，不能导出成 API Key**，也不能提现、转让。别把它和中国电信的另一个产品「星辰 TokenHub」搞混——TokenHub 是面向开发者的模型 API 平台，卖的是 API Token；TeleAgent 是给你直接干活的智能体产品，两边账号权益不互通。
+2. **每笔积分都有有效期**，过期作废、不结转。尤其是每月登录送的 3000 当月清零，签到分也要看明细里的到期时间，别囤着。
+3. **活动规则以官方当期公示为准**。这套福利从今年 8 月积分体系上线以来已经调整过几轮（比如邀请活动原定 9 月底结束），本文的口径核对至 2026 年 11 月中旬，领取前请以客户端「积分福利社」和官网的实时展示为准。
+4. **桌面版会申请文件授权**。它处理本地文件前需要你授权文件夹，敏感资料建议单独放、谨慎授权，授权时养成选"允许一次"的习惯，重要文件先备份。
+5. **交付成果记得自己验收**。再强的智能体也会出错，文档、表格、数据类的产出交出去之前，自己快速过一遍。
+6. 注册认准官网 **teleai.com.cn** 和网页版 **agent.teleai.com.cn**，不要从来路不明的链接下载客户端，更不要用别人的邀请链接注册陌生账号。
+
+## 总结
+
+TeleAgent 这波羊毛的含金量在于"可持续"：不是一次性体验券，而是注册 3000 + 每月 3000 + 每日签到 100 的长期组合，再叠加错峰半价和限时免费的云电脑，轻度办公用户基本可以零成本长期用下去。现在网页版免费期还没公布结束时间，积分福利也都在发放中，想薅的话，今天注册就是最划算的时点。
+
+官网直达：https://www.teleai.com.cn （网页版：https://agent.teleai.com.cn ）
+
+## 来源
+
+- 天翼 AI 官网（TeleAgent 产品页与资费文档）：https://www.teleai.com.cn ——核实日期 2026-11-16
+- TeleAgent 网页版：https://agent.teleai.com.cn ——核实日期 2026-11-16
+- TeleAgent 官方更新日志与 FAQ（积分福利口径）——核实日期 2026-11-16
+
+*本文福利口径核实自天翼 AI 官网资费文档、官方更新日志及当期活动说明，核实时间为 2026 年 11 月；活动如有调整，以官方最新公示为准。*
+
+## 零注册、不绑卡，免费 OCR 三家横评 2026 年 11 月实测：同一张图三家全对，但有一家把 4 行并成 1 行
+
+# 零注册、不绑卡，免费 OCR 三家横评 2026 年 11 月实测：同一张图三家全对，但有一家把 4 行并成 1 行
+
+**一句话导读：** 手里一堆截图、发票、名片要转成文字，又不想装软件、不想注册？OCR.space、OnlineOCR.net、Google Drive OCR 这三家免费文字识别，我用同一张 4 行测试图全跑了一遍：三家词句全对、花费 0 美元，但一家保留换行、一家并成一行、一家还要 Google 账号；想批量自动跑的，还有一条不用注册的免费 API。
+
+**最后核实：2026-11-13**
+
+## 前置条件（需要什么）
+
+- 一个浏览器（Chrome / Edge / Safari / Firefox 都行）。
+- 一张带文字的图片：我自制了一张测试图（白底黑字，900×300 像素，23 KB），4 行内容分别是 `Free OCR Test 2026`、`The quick brown fox jumps over the lazy dog.`、`Invoice No. 12345 Total: $99.00`、`Hello World OCR.space free tier test`。下面三家都用同一张图跑，方便你复现对照。
+- **OCR.space 网页版和 OnlineOCR.net 不需要账号、不需要手机号、不需要信用卡。** Google Drive OCR 需要一个免费 Google 账号；OCR.space API 用演示 Key `helloworld` 就能跑，注册免费 Key 也不用绑卡。
+- 关于截图的一句说明：网页版两家在真实浏览器里跑通并逐字核对了结果；API 部分是我在终端里用 curl 实测的，截图为渲染后的真实返回结果。
+
+## 实测总览：同一张图，三家全对，花费 0 美元
+
+| # | 操作 | 结果 | 耗时 |
+|---|---|---|---|
+| 1 | OCR.space 网页版上传测试图，默认 Engine 2 | 4 行全对，换行保留，页面报告处理时间 0.328 秒 | 不足 1 分钟 |
+| 2 | OnlineOCR.net 上传测试图，语言 English、输出 txt | 词句全对，但 4 行被并成一行 | 不足 1 分钟 |
+| 3 | Google Drive 上传测试图，右键“打开方式 → Google 文档” | 4 行全对，首行加粗也保留了；图片在上、文字在下 | 数秒至十几秒 |
+| 4 | OCR.space API，一条 curl，不注册 | 英文 100% 正确，服务端 312 毫秒；中文图字全对、空格被压掉 | 约 1.5 秒（含网络往返） |
+| 5 | OCR.space API 换 Engine 2 再跑英文图 | 100% 正确，服务端 625 毫秒 | 约 2 秒 |
+| 6 | OCR.space API 传一张 18 MB 大图试上限 | 被拒，返回 `E556: File too large. Max 5 MB for Hello World Plan` | 即时 |
+
+总花费：**0 美元**。三家网页版实测都在 2026 年 11 月 13 日完成，全程没有出现人机验证，也没有出现用量上限提示。
+
+## 步骤一：OCR.space 网页版——不用注册，默认引擎 0.328 秒出结果
+
+打开 https://ocr.space/，页面顶部就是免费在线 OCR 表单，不用注册、不用登录。上传图片或 PDF（.png、.jpg、.webp 或 .PDF），语言选 English，默认已经勾选“Auto-enlarge content”，输出默认是“Just extract text and show overlay（最快）”。
+
+![OCR.space 首页表单](https://jianyunyi.gv.uy/img/2026-11-13-免费OCR三家横评/step1.webp)
+
+点“Choose File”选好测试图，文件名会显示在按钮旁边；引擎默认是 Engine 2（页面标注“Default engine. Best all-round choice”），不用改。点右下角绿色的“Start OCR!”。
+
+![选好测试图后的表单](https://jianyunyi.gv.uy/img/2026-11-13-免费OCR三家横评/step2.webp)
+
+结果很快就出来了，页面顶部显示：
+
+> Parsed Successfully! All images / pages were parsed successfully. (Processing time: 0.328 seconds)
+
+提取的文字一字不差，连换行都保留了：
+
+```
+****** Result for Image/Page 1 ******
+Free OCR Test 2026
+The quick brown fox jumps over the lazy dog.
+Invoice No. 12345 Total: $99.00
+Hello World OCR.space free tier test
+```
+
+注意一个小变化：表单底部写着“Use OCR Engine 1 (Deprecated as of October 2026. Replaced by Engine 2 and 3)”——Engine 1 已在 2026 年 10 月被弃用，别再手动选它，默认的 Engine 2 就是现在的推荐项。
+
+免费额度（官网 API 页，2026-11-13 核实）：免费版每月 25,000 次请求、每天每 IP 500 次、单个文件 1 MB、PDF 最多 3 页；网页版单文件上限是 5 MB，比 API 宽松。PRO 版 30 美元/月，PRO PDF 版 60 美元/月。
+
+## 步骤二：OnlineOCR.net——不用注册，但 4 行会被并成一行
+
+打开 https://www.onlineocr.net/，首页就是一个上传框：“Drag and Drop file here or Select File”，下面写着“Max file size 15 mb”，不用注册。
+
+![OnlineOCR.net 首页上传区](https://jianyunyi.gv.uy/img/2026-11-13-免费OCR三家横评/step3.webp)
+
+点“Select File”上传测试图，语言选 English（ENGLISH），输出选 Text Plain (txt)，点“Convert File”。按钮会短暂显示“waiting...”，不到 1 分钟出结果。
+
+![OnlineOCR.net 首页，广告不少](https://jianyunyi.gv.uy/img/2026-11-13-免费OCR三家横评/step4.webp)
+
+识别结果词句全部正确，但 4 行被合并成了一行：
+
+```
+Free OCR Test 2026 The quick brown fox jumps over the lazy dog. Invoice No. 12345 Total: $99.00 Hello World OCR.space free tier test
+```
+
+如果你要的是“能直接粘贴进文档的段落”，这没问题；但如果你要保留发票、名单那种分行结构，复制回去还得自己手动断行——这是它和 OCR.space 最大的使用差别。
+
+访客限额（官网 FAQ 原文，2026-11-13 核实）：“Capturing text from images is totally free for 'Guest' users (without registration) and allows you to convert 5 files per hour. If you need more pages to convert, please sign Up and you will get 50 free pages.”也就是说不注册每小时 5 个文件，注册后送 50 页。输出格式有 5 种：PDF、Word、Excel、RTF、纯文本，适合要直接拿 Word 稿的人。
+
+## 步骤三：Google Drive OCR——已有 Google 账号的人最顺手，但要多两步
+
+这家没有独立的 OCR 网站，藏在 Google Drive 里：上传图片 → 右键 → 打开方式 → Google 文档，Drive 会把图片转成一个 Google 文档，图片在上、识别出的文字在下，直接就能编辑。
+
+实测过程（2026-11-13，账号 thisontran58@gmail.com）：13:40 上传 23 KB 的测试图，上传框显示“已完成 1 项上传”；右键 → 打开方式 → Google 文档，文档在 13:42 当分钟内就完整打开了，也就是数秒到十几秒。提取的文字逐字核对，4 行全对：
+
+```
+Free OCR Test 2026
+The quick brown fox jumps over the lazy dog.
+Invoice No. 12345 Total: $99.00
+Hello World OCR.space free tier test
+```
+
+连格式细节都保住了：第一行“Free OCR Test 2026”是加粗的，提取文字是 9 号 Arial；文档顶部是原图本身，图片下方有一条分隔线，分隔线下面才是可编辑的文字。
+
+两个小卡点：第一，右键菜单的“打开方式”子菜单用鼠标点“Google 文档”时两次被挡回、子菜单自动收起，最后用键盘解决（右方向键进子菜单、下移三项按回车）；第二，文档首次打开会弹一张 Gemini 推广卡片“让 Gemini 编辑您的文档”，点右上角 X 关掉就行，对识别没影响。
+
+免费额度：没有单独的 OCR 次数上限，限制就是 Google Drive 免费 15 GB 存储。适合已经在用 Google 全家桶的人；没有 Google 账号的话，注册一个免费账号就行，不用绑卡。
+
+## 步骤四：想批量跑？OCR.space 免费 API，一条 curl 不用注册
+
+网页版一次只能传一张图。如果你手里有一叠发票截图要批量转文字，OCR.space 有免费 API，演示 Key `helloworld` 不用注册就能跑（官网示例代码里直接用的就是这个 Key）：
+
+```bash
+curl -H "apikey: helloworld" -F "file=@test-en.png" \
+     -F "language=eng" https://api.ocr.space/parse/image
+```
+
+![curl 实测返回结果](https://jianyunyi.gv.uy/img/2026-11-13-免费OCR三家横评/step5.webp)
+
+我实测的三组数字（2026-11-13，终端 curl）：
+
+| 测试 | 结果 | 服务端处理时间 |
+|---|---|---|
+| 英文测试图，默认 Engine 1 | 4 行 100% 正确 | 312 毫秒 |
+| 中文测试图（`免费文字识别测试 2026 / 光学字符识别 把图片变成文字 / 发票号 12345 合计 99.00 元`），language=chs | 字全部正确，但空格被压掉，变成“发票号12345合计99.00元” | 312 毫秒 |
+| 英文测试图，Engine 2（`OCREngine=2`） | 4 行 100% 正确 | 625 毫秒 |
+
+也就是说英文干净印刷体三个引擎都稳；中文能认，但行内空格别指望，数字、金额本身没错。
+
+还有两个实测出来的上限细节，很关键：
+
+- **演示 Key 比注册免费 Key 宽松。** 我传了一张 3.1 MB 的图，演示 Key 照样认、100% 正确；传 18 MB 的图才被拒，报错是 `E556: File too large. Max 5 MB for Hello World Plan`。但官网写明注册后的免费 Key 单文件上限是 1 MB——演示 Key 的 5 MB 不等于注册后的额度，别拿演示 Key 的表现去推断注册后的上限，手机拍的原图通常都超过 1 MB，批量用之前先压图（上期三家图片压缩横评里的方法正好用得上）。
+- **免费版生成的可搜索 PDF 带水印。** 网页版选“Create searchable PDF”的免费结果会打水印；只要纯文本就没这个问题。
+
+## 三家对照表：怎么选，一句话
+
+|  | OCR.space | OnlineOCR.net | Google Drive OCR |
+|---|---|---|---|
+| 注册 | 不用 | 不用 | 要免费 Google 账号 |
+| 英文准确率（本次实测） | 4/4 行全对 | 词句全对 | 4/4 行全对 |
+| 换行保留 | 保留 | 不保留，并成一行 | 保留 |
+| 中文 | 认得出，空格会被压掉 | 支持 46 种语言（含中文） | 支持多语言，实测未单独测中文 |
+| 免费上限 | 网页版 5 MB/文件；API 免费 Key 每月 25,000 次、每天每 IP 500 次、1 MB/文件、PDF 3 页 | 访客每小时 5 个文件、15 MB/文件；注册送 50 页 | 无 OCR 次数上限，受 15 GB Drive 存储限制 |
+| 输出 | 纯文本、JSON、可搜索 PDF（免费版带水印） | txt、Word、Excel、PDF、RTF | 可编辑 Google 文档 |
+| 批量/自动化 | 有免费 API，演示 Key 不用注册 | 另有付费 OCR Web Service API | 没有公开 API |
+| 隐私 | 官网称文件处理完立即删除 | 官网称访客文件转换后自动删除、不存储 | 文件存在你的 Drive 里 |
+| 广告 | 界面干净 | 首页广告不少 | 无 |
+
+**结论：**
+
+- **只想偶尔转一两张图，要分行、要干净：选 OCR.space 网页版。** 不用注册、换行保留、还报处理时间，0.328 秒这个速度在三家里也是最透明的。
+- **要直接拿 Word/Excel 稿、且不在乎换行：选 OnlineOCR.net。** 输出格式最全，但每小时 5 个文件是硬上限，量大就别指望它。
+- **已经在用 Google Drive、图已经存在云盘里：直接用 Drive OCR。** 不用再传去第三方，识别完就是一篇能编辑的文档；但注意它要 Google 账号，而且右键子菜单偶尔要点两次。
+- **要批量、要接进自己的流程：用 OCR.space 免费 API。** 演示 Key 先跑通，量上去了再注册免费 Key；记住 1 MB 单文件上限，传之前先压图。
+
+**不适合的人：** 手写体、模糊拍照、表格发票这三类，免费 OCR 都不稳——本次测试图是干净的电脑生成文字；真实场景里褶皱、反光、倾斜都会掉准确率，先拿一张实拍图试，别直接批量。
+
+## 注意事项、费用、坑点
+
+- **费用：三家本次实测全部 0 美元。** OCR.space PRO 30 美元/月、PRO PDF 60 美元/月，只有量大或要去水印、要 EU/亚洲节点才用得上；OnlineOCR.net 注册送 50 页，之后是付费；Google Drive 免费 15 GB，超了才要付费。
+- **Engine 1 已弃用：** OCR.space 官网 2026 年 10 月起把 Engine 1 标为 Deprecated，别再手动选它，默认 Engine 2 就行；Engine 3 支持 200 多种语言，遇到生僻语种再试。
+- **演示 Key ≠ 免费 Key：** `helloworld` 演示 Key 单文件上限实测是 5 MB，但注册后的免费 Key 官网写的是 1 MB。别用演示 Key 跑生产量——它还有每天每 IP 500 次的限制，撞上就直接报错。
+- **OnlineOCR.net 的访客限额以官网为准：** 有第三方横评写的是每小时 15 个文件，但官网 FAQ 原文（2026-11-13 核实）是 5 个文件/小时，以官网为准。
+- **中文空格问题：** OCR.space 认中文没问题，但行内空格会被压掉（“发票号12345合计99.00元”），金额数字本身没错；要原样保留中文排版，优先试 Google Drive OCR。
+- **隐私提醒：** 免费 OCR 都要把图传到对方服务器。身份证、银行卡、合同这种敏感件，别用任何一家免费在线 OCR——本地 Tesseract 开源免费、不用上传，是更稳的选择。
+- **长期免费的前科核查：** OCR.space 自 2016 年运营至今，免费层 25,000 次/月的额度多年来没变过；OnlineOCR.net 自 2009 年运营；Google Drive OCR 是 Google 账号自带功能。三家都没有批量封号、悄悄收费或突然下线的前科记录，但免费额度随时可能调整，用之前看一眼官网当前页面。
+
+## 来源
+
+- OCR.space 免费 API 说明与额度：https://ocr.space/ocrapi ——核实日期 2026-11-13（免费版每月 25,000 次、每天每 IP 500 次、1 MB/文件、PDF 3 页；PRO 30 美元/月、PRO PDF 60 美元/月）
+- OCR.space 在线 OCR（网页版表单与引擎说明）：https://ocr.space/ ——核实日期 2026-11-13（网页版 5 MB/文件；Engine 1 自 2026 年 10 月弃用；文件处理后立即删除）
+- OnlineOCR.net 首页与 FAQ：https://www.onlineocr.net/ ——核实日期 2026-11-13（访客每小时 5 个文件、15 MB/文件；注册送 50 页；输出 5 种格式）
+- Google Drive OCR（上传图片后用 Google 文档打开）：https://drive.google.com/ ——核实日期 2026-11-13（实测：4 行全对、首行加粗保留；免费 15 GB 存储）
+- 免费 OCR 额度横向核对：https://aifree.dev/learn/free-ocr-api ——核实日期 2026-11-13（OCR.space 25,000 次/月等额度与官网一致）
+- 免费 OCR 工具横评参考：https://www.online-tech-tips.com/free-online-ocr-image-pdf-to-text/ ——核实日期 2026-11-13（Google Drive OCR、OnlineOCR.net、OCR.space 三家入选依据；其中 OnlineOCR.net 每小时文件数以官网为准，见正文坑点）
 
 ## 英国手机号保号对比：Giffgaff、VOXI 与 eSIM.net
 
@@ -14339,11 +16116,11 @@ Saily 是 Nord Security（NordVPN 背后的公司）做的旅游 eSIM，覆盖 2
 
 ## 官网
 
-saily.com（价格与套餐以官网实时页面为准）
+[saily.com](https://go.saily.site/aff_c?offer_id=101&aff_id=17845)（价格与套餐以官网实时页面为准）
 
 ## 说明
 
-本文信息基于 esimdb 2026年10月5–6日各国 Saily 页面及 ranzware、myroami、wise 等公开评测整理，截至 2026年10月8日。eSIM 套餐与价格调整频繁，购买前请以官网为准。本文未做实测。
+本文信息基于 esimdb 2026年10月5–6日各国 Saily 页面及 ranzware、myroami、wise 等公开评测整理，截至 2026年10月8日。eSIM 套餐与价格调整频繁，购买前请以官网为准。本文未做实测。披露：本文官网链接为联盟推广链接，通过该链接购买，我可能获得佣金，你支付的价格不变。
 
 「每日 eSIM」每天一款，明天见。
 
