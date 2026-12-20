@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next';
 import { site, SITE_URL } from '@/lib/articles';
+import { isNoindex } from '@/lib/noindex';
 import { CATEGORIES } from '@/lib/site-content';
 
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const posts = site.articles.map((a) => ({
+  const posts = site.articles.filter((a) => !isNoindex(a.slug)).map((a) => ({
     url: `${SITE_URL}/posts/${a.slug}.html`,
     lastModified: a.date,
     changeFrequency: 'weekly' as const,

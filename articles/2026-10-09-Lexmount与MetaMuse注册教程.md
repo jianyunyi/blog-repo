@@ -1,5 +1,8 @@
 ---
 category: tax-id
+
+![Lexmount与MetaMuse注册教程配图](/img/covers/2026-10-09-lexmount与metamuse注册教程.webp)
+
 ---
 
 # Lexmount 注册 + Meta Muse 注册完整教程（国内绕过地区限制）

@@ -1,5 +1,8 @@
 ---
 category: sim-keep
+
+![官网页（2026-12-20 实拍）](img/2026-10-23-澳洲ALDIMobile保号攻略/step1.png)
+
 ---
 
 # 澳洲 ALDI Mobile 保号全攻略：一年只充 $15 澳元、漫游收短信免费——但先过实名这一关

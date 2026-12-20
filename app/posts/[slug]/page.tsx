@@ -13,6 +13,7 @@ import { renderArticleHtml } from '@/lib/markdown';
 import { languagesFor } from '@/lib/hreflang-pairs';
 import { JsonLd } from '@/components/json-ld';
 import { PostEngagement } from '@/components/post-engagement';
+import { isNoindex } from '@/lib/noindex';
 import { categoryOf, postsInCategory, postHref, hubFor, hubHref } from '@/lib/site-content';
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
@@ -35,6 +36,7 @@ export async function generateMetadata({
   return {
     title: article.title,
     description: article.excerpt,
+    ...(isNoindex(article.slug) ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical, languages: languagesFor(article.slug, article.lang, SITE_URL, (s) => !!findArticle(s)) },
     openGraph: {
       title: article.title,

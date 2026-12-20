@@ -1,5 +1,8 @@
 ---
 category: ai-tools
+
+![官网页（2026-12-20 实拍）](img/2026-11-03-腾讯云TokenHub新人100万Token图文教程/step1.png)
+
 ---
 
 # 一个账号白嫖几十个大模型：腾讯云 TokenHub 新人 100 万 Token 全攻略
