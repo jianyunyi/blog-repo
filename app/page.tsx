@@ -47,6 +47,7 @@ const webSiteLd = {
   alternateName: 'Going Global Tutorials',
   url: SITE_URL,
   inLanguage: 'zh-CN',
+  author: { '@type': 'Person', name: 'jianyunyi' },
   description:
     '手把手实操笔记：域名、支付、税号、eSIM 与 AI 工具 —— 全部当天实测，照着做就能上线。',
 };

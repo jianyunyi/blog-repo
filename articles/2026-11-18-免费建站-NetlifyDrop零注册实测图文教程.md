@@ -1,5 +1,6 @@
 # 不注册、不绑卡，Netlify Drop 免费建站 2026 年 11 月实测：9 秒上线，但链接 1 小时后就过期
 
+**作者：jianyunyi · 发布：2026-11-18**
 **一句话导读：** 手里有个做好的静态网页（作品集、落地页、活动单页），想立刻发个链接给别人看，又不想注册账号、不想碰 Git、不想绑卡？Netlify Drop 拖一下文件夹，9 秒就给一个能上网的链接，花费 0 美元——但别高兴太早：不注册拿到的链接先是一道密码墙，1 小时后还过期，本文把这条路从头到尾实测了一遍，告诉你它到底能干什么、不能干什么。
 
 **最后核实：2026-11-18**
@@ -139,3 +140,8 @@
 - GitHub Pages 官方限制文档（站点 ≤1 GB、带宽软上限 100 GB/月、禁商用）：https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits ——核实日期 2026-11-18
 - Cloudflare Pages 免费版（带宽不限、每月 500 次构建）：https://www.sofast.host/blog/cloudflare-pages-vs-github-pages/ ——核实日期 2026-11-18
 - 本次实测部署的测试站（未领取，已于部署约 1 小时后过期）：https://guileless-tapioca-757b72.netlify.app ——部署时间 2026-11-18 约 12:49 CST，临时密码 `My-Drop-Site`（随站点过期已失效）
+
+
+## 实测说明
+
+本文由作者 jianyunyi 于 2026-11-18 实际操作/核实后写成，文中价格与条款以核实当日页面为准；未亲自验证的环节已在文中标注。

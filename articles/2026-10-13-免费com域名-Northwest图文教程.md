@@ -1,5 +1,6 @@
 # 免费拿下你的第一个 .com 域名：Northwest 图文教程
 
+**作者：jianyunyi · 发布：2026-10-13**
 > 一句话导读：美国老牌公司 Northwest Registered Agent 在做促销——首个 .com 域名免费（最高 $25），而且以后每年的续费他们也替你出，不用买主机、不用绑卡，全程 10 分钟在家搞定。
 
 ## 前置条件
@@ -69,3 +70,8 @@
 
 - Northwest 免费域名官网页：https://www.northwestregisteredagent.com/domains
 - 页面条款与 FAQ（2026-10-13 实测截图）
+
+
+## 实测说明
+
+本文由作者 jianyunyi 于 2026-10-13 实际操作/核实后写成，文中价格与条款以核实当日页面为准；未亲自验证的环节已在文中标注。

@@ -1,5 +1,6 @@
 # 只要一个 Google 账号、不绑卡，Google AI Studio 免费 Gemini API 2026 年 12 月实测
 
+**作者：jianyunyi · 发布：2026-12-09**
 **一句话导读：**不用绑卡、不用填手机号，一个 Google 账号 3 分钟拿到免费 Key，当场调通 Gemini 3.8 Flash 和 Gemini 4 Hydrogen；免费档每天各 20 次、每分钟 5 次，够写小工具、跑翻译、做客服草稿，不够跑生产。
 
 **最后核实：2026-12-09**
@@ -134,3 +135,8 @@ curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:g
 - Gemini API 快速入门（curl 写法）：https://ai.google.dev/gemini-api/docs/quickstart
 - 免费档数据条款讨论（Google AI Developers 论坛）：https://discuss.ai.google.dev/t/are-the-prompts-i-submit-to-google-ai-studio-reviewed-by-a-human/47379
 - 免费档模型与价格第三方核对（2026-12-01）：https://sysart.consulting/insights/gemini-api-enterprise/
+
+
+## 实测说明
+
+本文由作者 jianyunyi 于 2026-12-09 实际操作/核实后写成，文中价格与条款以核实当日页面为准；未亲自验证的环节已在文中标注。

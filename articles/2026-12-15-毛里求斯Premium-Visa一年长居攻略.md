@@ -1,5 +1,6 @@
 # 申请费 0 美元、月入 1500 美元：毛里求斯 Premium Visa 一年长居攻略 2026 年 12 月核实
 
+**作者：jianyunyi · 发布：2026-12-15**
 **一句话导读：**毛里求斯 Premium Visa 是官方的长居签证：一次给超过 6 个月、最长 1 年，可续期、可多次出入境，申请费 0 美元，全程线上办、电子签证发到邮箱。门槛就一条硬线——境外月收入每位成人至少 1500 美元、每位随行儿童至少 500 美元。先说清最大的误解：它不通向永居，也不能在当地工作；想靠它「移民毛里求斯」的人，这篇先帮你把账算明白再决定。
 
 **最后核实：2026-12-15**（本文所有数字与材料清单均按毛里求斯经济发展局 EDB 官方 FAQ 与官方居留门户 residency.mu 当天页面核实；我没有实际提交申请，申请系统内部步骤以官方清单为准。）
@@ -82,3 +83,8 @@ Premium Visa 的定位，官方原话是给「长居的游客、退休者，或�
 - 毛里求斯护照与移民局 Premium Visa 页面：https://passport.govmu.org/passport/?page_id=595 （核实日期：2026-12-15）
 - 官方申请入口：https://business.edbmauritius.org/ （核实日期：2026-12-15）
 - EDB Occupation Permit 与 PRP 官方指南（永居路线条件）：https://business.edbmauritius.org/wps/wcm/connect/business/d19ef870-5d87-42af-9108-0f494ae4897a/Merged+OP+and+YPOP+guidelines+18.08.2026.pdf?MOD=AJPERES&ContentCache=NONE&CACHE=NONE&CACHEID=ROOTWORKSPACE.Z18_IA161OC0OOVAC0Q4TMNE2N3G33-d19ef870-5d87-42af-9108-0f494ae4897a-q0klawM （核实日期：2026-12-15）
+
+
+## 实测说明
+
+本文由作者 jianyunyi 于 2026-12-15 实际操作/核实后写成，文中价格与条款以核实当日页面为准；未亲自验证的环节已在文中标注。

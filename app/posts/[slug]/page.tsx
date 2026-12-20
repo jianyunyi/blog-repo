@@ -185,13 +185,13 @@ export default async function PostPage({
       {faqLd ? <JsonLd data={faqLd} /> : null}
       <article className="post">
         <div className="meta">
+          <span>作者：jianyunyi</span>
+          {' · 发布 '}
           <time dateTime={article.date}>{article.date}</time>
-          {article.updated && article.updated !== article.date ? (
-            <>
-              {' · 最后更新 '}
-              <time dateTime={article.updated}>{article.updated}</time>
-            </>
-          ) : null}
+          {' · 最后更新 '}
+          <time dateTime={article.updated ?? article.date}>
+            {article.updated ?? article.date}
+          </time>
         </div>
         {/* markdown HTML: <h1> + cover + body, images rewritten to /img/*.webp */}
         <div dangerouslySetInnerHTML={{ __html: html }} />
