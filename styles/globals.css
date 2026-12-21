@@ -773,3 +773,45 @@ section.lp-cat h2.lp-cat-name::before {
   html, body { overflow-x: clip; }
   main { overflow-x: clip; }
 }
+
+/* ===== UI polish derivative v2 (2026-12-21) =====
+   Same palette/structure; readability + interaction refinement only. */
+:root{--shadow-soft:0 10px 30px rgba(82,44,37,.08)}
+html{scroll-padding-top:84px}
+body{text-rendering:optimizeLegibility}
+h1,h2,h3,.card-title,.lp-post-title{text-wrap:balance}
+.post p,.post li,blockquote p{text-wrap:pretty}
+.post{font-size:1.02rem}
+.post p{line-height:1.92;margin:1.05em 0}
+.post a{text-decoration:underline;text-decoration-color:rgba(196,101,0,.35);text-underline-offset:3px}
+.post a:hover{text-decoration-color:var(--burnt)}
+.site-header{box-shadow:0 1px 0 rgba(82,44,37,.04),0 8px 24px rgba(82,44,37,.05)}
+.site-nav a{border-radius:999px;transition:background .15s ease,color .15s ease}
+.site-nav a:hover{background:var(--surface-warm)}
+.card,.lp-card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card-cover,.lp-cover{transition:transform .35s ease}
+.card:hover .card-cover,.lp-card:hover .lp-cover{transform:scale(1.03)}
+.card:focus-visible,.lp-card:focus-visible,.post-nav-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.lp-toc a,.foot-links a{transition:background .15s ease,color .15s ease,transform .15s ease}
+.lp-toc a:hover,.foot-links a:hover{transform:translateY(-1px)}
+table{border-radius:12px;overflow:hidden;box-shadow:var(--shadow-soft)}
+thead th{background:#f3e3c8}
+tbody tr{transition:background .12s ease}
+tbody tr:hover{background:#fff3df}
+pre{scrollbar-width:thin;scrollbar-color:var(--border-strong) transparent}
+::selection{background:#024f47;color:#fafadc}
+img{background:#f2efe6}
+.post-related,.post-hub,.post-conclusion,.lp-faq{box-shadow:var(--shadow-soft),var(--hard-sm)}
+@media (max-width:640px){
+  .site-nav a{padding:8px 10px;min-height:36px;display:inline-flex;align-items:center}
+  .post-nav{flex-direction:column}
+  .post{font-size:1rem}
+  .lp-toc{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  .lp-toc a{flex:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .card:hover,.lp-card:hover,.lp-toc a:hover,.foot-links a:hover{transform:none}
+  .card:hover .card-cover,.lp-card:hover .lp-cover{transform:none}
+}
