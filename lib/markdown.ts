@@ -43,6 +43,16 @@ function dimsFor(absPath: string): [number, number] | undefined {
 function articleImagesPlugin(article: Article) {
   return (tree: AnyNode) => {
     visit(tree, 'element', (node: AnyNode) => {
+      // Affiliate links (Awin) must carry rel="sponsored nofollow" —
+      // Markdown links can't express rel, so tag them at render time.
+      if (node.tagName === 'a') {
+        const href: string = node.properties?.href ?? '';
+        if (href.includes('awin1.com/cread.php')) {
+          node.properties.rel = ['sponsored', 'nofollow', 'noopener'];
+          node.properties.target = '_blank';
+        }
+        return;
+      }
       if (node.tagName !== 'img') return;
       const src: string = node.properties?.src ?? '';
       // micromark percent-encodes non-ASCII link/image destinations
