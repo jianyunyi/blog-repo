@@ -26,19 +26,19 @@ export const CATEGORIES: Category[] = [
     key: 'domain-email',
     name: '域名与邮箱',
     label: '域名与邮箱',
-    match: /域名(邮箱|与)|免费域名|邮箱|Zoho|Forward|is-a\.dev|afraid|Northwest|Freenom/i,
+    match: /域名(邮箱|与)|免费域名|邮箱|Zoho|Forward|is-a\.dev|afraid|Northwest|Freenom|短链接/i,
   },
   {
     key: 'vps-server',
     name: 'VPS与服务器',
     label: 'VPS与服务器',
-    match: /VPS|免费云|甲骨文|Oracle|AWS/i,
+    match: /VPS|免费云|甲骨文|Oracle|AWS|建站|网站测速|Netlify/i,
   },
   {
     key: 'tax-id',
     name: '税号与身份',
     label: '税号与身份',
-    match: /税号(申请|实录|在线|免费)|EIN|TIN|EORI/,
+    match: /税号(申请|实录|在线|免费)|EIN|TIN|EORI|Premium Visa|长居/i,
   },
   {
     key: 'sim-keep',
@@ -50,13 +50,13 @@ export const CATEGORIES: Category[] = [
     key: 'payment',
     name: '收款与支付',
     label: '收款与支付',
-    match: /Wise|收款|多币种|银行账户|数字银行|开户|境外银行|支付/,
+    match: /Wise|收款|多币种|银行账户|数字银行|开户|境外银行|支付|汇率/i,
   },
   {
     key: 'ai-tools',
     name: 'AI工具',
     label: 'AI工具',
-    match: /\bAI\b|智能体|Copilot|赠金|MiMo|Dify|n8n|Flowise|扣子|Coze|会员/i,
+    match: /\bAI\b|智能体|Copilot|赠金|MiMo|Dify|n8n|Flowise|扣子|Coze|会员|接口|横评|修图|二维码|PDF|OCR|截图/i,
   },
 ];
 

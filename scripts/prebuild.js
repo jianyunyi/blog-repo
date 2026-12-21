@@ -86,12 +86,12 @@ const CATEGORY_KEYS = ['domain-email', 'vps-server', 'tax-id', 'sim-keep', 'paym
  * Kept in sync with lib/site-content.ts CATEGORIES[].match.
  */
 const CATEGORY_RULES = [
-  { key: 'domain-email', match: /域名(邮箱|与)|免费域名|邮箱|Zoho|Forward|is-a\.dev|afraid|Northwest|Freenom/i },
-  { key: 'vps-server', match: /VPS|免费云|甲骨文|Oracle|AWS/i },
-  { key: 'tax-id', match: /税号(申请|实录|在线|免费)|EIN|TIN|EORI/ },
+  { key: 'domain-email', match: /域名(邮箱|与)|免费域名|邮箱|Zoho|Forward|is-a\.dev|afraid|Northwest|Freenom|短链接/i },
+  { key: 'vps-server', match: /VPS|免费云|甲骨文|Oracle|AWS|建站|网站测速|Netlify/i },
+  { key: 'tax-id', match: /税号(申请|实录|在线|免费)|EIN|TIN|EORI|Premium Visa|长居/i },
   { key: 'sim-keep', match: /eSIM|号码|手机号|TextNow|Google Voice|TextFree|Giffgaff|VOXI/i },
-  { key: 'payment', match: /Wise|收款|多币种|银行账户|数字银行|开户|境外银行|支付/ },
-  { key: 'ai-tools', match: /\bAI\b|智能体|Copilot|赠金|MiMo|Dify|n8n|Flowise|扣子|Coze|会员/i },
+  { key: 'payment', match: /Wise|收款|多币种|银行账户|数字银行|开户|境外银行|支付|汇率/i },
+  { key: 'ai-tools', match: /\bAI\b|智能体|Copilot|赠金|MiMo|Dify|n8n|Flowise|扣子|Coze|会员|接口|横评|修图|二维码|PDF|OCR|截图/i },
 ];
 
 /**

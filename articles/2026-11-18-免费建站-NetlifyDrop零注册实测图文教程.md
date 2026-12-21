@@ -1,3 +1,6 @@
+---
+category: vps-server
+---
 # 不注册、不绑卡，Netlify Drop 免费建站 2026 年 11 月实测：9 秒上线，但链接 1 小时后就过期
 
 **作者：jianyunyi · 发布：2026-11-18**
