@@ -219,6 +219,53 @@ export const SITE_DASHBOARD = (() => {
   };
 })();
 
+/**
+ * Live topic chips + fact pair for one category card, computed from
+ * data/articles.json: topics are the category's newest posts
+ * (MM-DD + shortened real title), facts are how many posts the
+ * category published in the 30 days up to the site's newest post
+ * and the category's newest date; weeklyBars are the category's
+ * post counts for the last 7 weeks ending at the site's newest
+ * post, normalized to bar heights (same convention as
+ * SITE_DASHBOARD.weeklyBars). Replaces the old hardcoded
+ * TOPIC_MAP / FACT_MAP labels and bar-height arrays, so new
+ * posts move these on rebuild.
+ */
+export function categoryLiveLabels(key: string): {
+  topics: string[];
+  facts: string[];
+  weeklyBars: number[];
+} {
+  const posts = postsInCategory(key);
+  const topics = posts
+    .slice(0, 4)
+    .map(
+      (p) =>
+        `${p.date.slice(5)} ${p.title.length > 8 ? `${p.title.slice(0, 7)}…` : p.title}`,
+    );
+  const siteNewest = Date.parse(zh[0].date);
+  const recent30 = posts.filter(
+    (p) => siteNewest - Date.parse(p.date) < 30 * 86400000,
+  ).length;
+  const facts = [
+    `近30天 ${recent30}篇`,
+    posts[0] ? `${posts[0].date.slice(5)} 最新` : '',
+  ];
+  const weeklyCounts = Array.from({ length: 7 }, (_, i) => {
+    const from = siteNewest - (6 - i) * 7 * 86400000;
+    const to = from + 7 * 86400000;
+    return posts.filter((p) => {
+      const t = Date.parse(p.date);
+      return t >= from && t < to;
+    }).length;
+  });
+  const maxWeekly = Math.max(...weeklyCounts, 1);
+  const weeklyBars = weeklyCounts.map((n) =>
+    Math.max(15, Math.round((n / maxWeekly) * 100)),
+  );
+  return { topics, facts, weeklyBars };
+}
+
 /** Hand-picked representative posts for 热门教程 (one per topic). */
 const HOT_SLUGS = [
   '2026-10-11-美国ein免费注册',

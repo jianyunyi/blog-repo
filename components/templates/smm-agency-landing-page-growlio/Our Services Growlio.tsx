@@ -8,6 +8,7 @@ import {
   oneLineSummary,
   postHref,
   SITE_DASHBOARD,
+  categoryLiveLabels,
 } from '@/lib/site-content';
 
 const ArrowUpIcon = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C45E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>;
@@ -16,26 +17,6 @@ const CheckIcon = () => <svg width="10" height="10" viewBox="0 0 24 24" fill="no
 /** Shorten a real post title so it stays inside its mockup row. */
 const shortTitle = (title: string, max = 12): string =>
   title.length > max ? `${title.slice(0, max - 1)}…` : title;
-
-/** Real topic keywords per category (each appears in the category's real post titles). */
-const TOPIC_MAP: Record<string, string[]> = {
-  'domain-email': ['免费域名', '邮箱转发', 'Zoho Mail', 'is-a.dev', 'afraid.org'],
-  'vps-server': ['甲骨文免费云', 'AWS 免费', 'VPS 横评'],
-  'tax-id': ['EORI 清关号', '美国 EIN', '各国税号', '土耳其税号'],
-  'sim-keep': ['eSIM 免费流量', '美国号码', '英国保号', 'VOXI'],
-  'payment': ['Wise 多币种', '数字银行', '境外银行卡', '地址证明'],
-  'ai-tools': ['Langflow 自托管', 'n8n 工作流', 'Flowise', 'AI 赠金'],
-};
-
-/** Real, verifiable fact pairs per category (taken from the posts' own titles/summaries). */
-const FACT_MAP: Record<string, string[]> = {
-  'domain-email': ['0 元注册', '年年免费续'],
-  'vps-server': ['永久免费', '2核·12G'],
-  'tax-id': ['免费申请', '在家可办'],
-  'sim-keep': ['3 家可领', '2 家已下线'],
-  'payment': ['40+ 币种', '本地收款'],
-  'ai-tools': ['开源免费', '数据不出门'],
-};
 
 /** Real data for one tutorial category, computed from data/articles.json. */
 interface CategoryData {
@@ -56,6 +37,7 @@ interface CategoryData {
   checklist: string[]; // newest post titles, shortened
   topics: string[];
   facts: string[];
+  weeklyBars: number[]; // last 7 weeks, normalized heights
 }
 
 const CATEGORY_DATA: CategoryData[] = CATEGORIES.map((category) => {
@@ -79,8 +61,7 @@ const CATEGORY_DATA: CategoryData[] = CATEGORIES.map((category) => {
     thirdTitle: third ? third.title : '',
     dates: posts.slice(0, 5).map((p) => p.date.slice(5)),
     checklist: posts.slice(0, 4).map((p) => shortTitle(p.title, 12)),
-    topics: TOPIC_MAP[category.key] || [],
-    facts: FACT_MAP[category.key] || [],
+    ...categoryLiveLabels(category.key),
   };
 });
 
@@ -328,7 +309,7 @@ const Card3Design = ({ data }: { data: CategoryData }) => (
       <p style={{ fontSize: '11px', color: '#65758B', margin: '0 0 4px 0', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>最新实测</p>
       <h4 style={{ fontSize: '18px', fontWeight: 800, margin: '0 0 12px 0', color: '#0E162A', whiteSpace: 'nowrap' }}>{data.newestDate}</h4>
       <div style={{ display: 'flex', gap: '6px', alignItems: 'flex-end', height: '40px' }}>
-        {[20, 30, 45, 60, 80, 100].map((h, i) => (
+        {data.weeklyBars.map((h, i) => (
           <div key={i} style={{ flex: 1, minWidth: 0, height: `${h}%`, background: 'linear-gradient(to top, #F572B7, #FA7185)', borderRadius: '4px' }} />
         ))}
       </div>
@@ -446,7 +427,7 @@ const Card5Design = ({ data }: { data: CategoryData }) => (
               </div>
             </div>
             <div style={{ display: 'flex', gap: '8px', marginTop: 'auto', alignItems: 'flex-end', height: '60px' }}>
-              {[30, 45, 35, 55, 70, 90, 100].map((h, i) => (
+              {data.weeklyBars.map((h, i) => (
                 <div key={i} style={{ flex: 1, minWidth: 0, height: `${h}%`, background: 'linear-gradient(to top, #FBBF24, #F59E0B)', borderRadius: '4px', opacity: i > 3 ? 1 : 0.6 }} />
               ))}
             </div>
