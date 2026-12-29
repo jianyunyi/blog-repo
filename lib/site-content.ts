@@ -170,6 +170,55 @@ export const WEEKDAY_COUNTS: number[] = (() => {
 /** The 4 most recent real posts (newest first). */
 export const RECENT_POSTS: Article[] = zh.slice(0, 4);
 
+/**
+ * Site-wide dashboard figures for the homepage category card,
+ * computed live from data/articles.json at build time: total count,
+ * newest publish date, the most recent publish dates, the latest
+ * 4 posts, per-category topic chips (name + live count, ordered by
+ * each category's newest post) and weekly publish bars for the
+ * last 7 weeks ending at the newest post. Nothing here is hardcoded,
+ * so every new post moves these numbers on the next build.
+ */
+export const SITE_DASHBOARD = (() => {
+  const newest = zh[0];
+  const recentDates = [...new Set(zh.map((a) => a.date))]
+    .sort()
+    .reverse()
+    .slice(0, 5)
+    .map((d) => d.slice(5));
+  const categoryTopics = CATEGORIES.map((category) => {
+    const posts = postsInCategory(category.key);
+    return {
+      label: `${category.label} ${posts.length}篇`,
+      newestDate: posts[0] ? posts[0].date : '',
+    };
+  })
+    .sort((a, b) => b.newestDate.localeCompare(a.newestDate))
+    .map((t) => t.label);
+  const end = Date.parse(newest.date);
+  const weeklyCounts = Array.from({ length: 7 }, (_, i) => {
+    const from = end - (6 - i) * 7 * 86400000;
+    const to = from + 7 * 86400000;
+    return zh.filter((a) => {
+      const t = Date.parse(a.date);
+      return t >= from && t < to;
+    }).length;
+  });
+  const maxWeekly = Math.max(...weeklyCounts, 1);
+  const weeklyBars = weeklyCounts.map((n) =>
+    Math.max(15, Math.round((n / maxWeekly) * 100)),
+  );
+  return {
+    total: zh.length,
+    newestDate: newest.date,
+    shortDate: newest.date.slice(5),
+    recentDates,
+    latestPosts: RECENT_POSTS,
+    categoryTopics,
+    weeklyBars,
+  };
+})();
+
 /** Hand-picked representative posts for 热门教程 (one per topic). */
 const HOT_SLUGS = [
   '2026-10-11-美国ein免费注册',

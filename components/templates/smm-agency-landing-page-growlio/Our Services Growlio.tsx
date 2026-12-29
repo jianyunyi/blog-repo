@@ -7,6 +7,7 @@ import {
   newestInCategory,
   oneLineSummary,
   postHref,
+  SITE_DASHBOARD,
 } from '@/lib/site-content';
 
 const ArrowUpIcon = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C45E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>;
@@ -83,7 +84,9 @@ const CATEGORY_DATA: CategoryData[] = CATEGORIES.map((category) => {
   };
 });
 
-const Card1Design = ({ data }: { data: CategoryData }) => (
+// Site-wide live dashboard (SITE_DASHBOARD from data/articles.json),
+// not this category's own stale figures.
+const Card1Design = (_props: { data: CategoryData }) => (
   <div style={{ position: 'relative', width: '100%', height: '100%', background: 'linear-gradient(135deg, #FEF1F5 0%, #F2E9FE 50%, #FFE5E1 100%)', overflow: 'hidden' }}>
     {/* Background decorative blobs */}
     <div style={{ position: 'absolute', top: '-10%', left: '-10%', width: '60%', height: '60%', background: 'radial-gradient(circle, rgba(255,192,203,0.3) 0%, rgba(255,192,203,0) 70%)', borderRadius: '50%', filter: 'blur(40px)' }} />
@@ -97,13 +100,13 @@ const Card1Design = ({ data }: { data: CategoryData }) => (
           <div className="svc-tile svc-count-tile" style={{ flex: 1.2, minWidth: 0, backgroundColor: 'white', borderRadius: '16px', padding: '20px', boxShadow: '0 10px 30px rgba(0,0,0,0.03)', display: 'flex', flexDirection: 'column' }}>
             <p style={{ fontSize: '13px', fontWeight: 600, color: '#1F293B', margin: '0 0 12px 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>分类教程</p>
             <div className="svc-count-row" style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
-              <h4 className="svc-count" style={{ fontSize: '28px', fontWeight: 800, margin: 0, color: '#0E162A', whiteSpace: 'nowrap' }}>{data.count} 篇</h4>
+              <h4 className="svc-count" style={{ fontSize: '28px', fontWeight: 800, margin: 0, color: '#0E162A', whiteSpace: 'nowrap' }}>{SITE_DASHBOARD.total} 篇</h4>
               <div className="svc-count-date" style={{ display: 'flex', alignItems: 'center', color: '#10B881', fontSize: '12px', fontWeight: 700, whiteSpace: 'nowrap' }}>
-                <ArrowUpIcon /> {data.shortDate} 最新
+                <ArrowUpIcon /> {SITE_DASHBOARD.shortDate} 最新
               </div>
             </div>
             <div className="svc-bars" style={{ display: 'flex', gap: '8px', marginTop: 'auto', alignItems: 'flex-end', height: '60px' }}>
-              {[25, 35, 30, 45, 60, 80, 100].map((h, i) => (
+              {SITE_DASHBOARD.weeklyBars.map((h, i) => (
                 <div key={i} style={{ flex: 1, minWidth: 0, height: `${h}%`, background: 'linear-gradient(to top, #F572B7, #FA7185)', borderRadius: '4px', opacity: i > 3 ? 1 : 0.6 }} />
               ))}
             </div>
@@ -112,7 +115,7 @@ const Card1Design = ({ data }: { data: CategoryData }) => (
           <div className="svc-tile svc-dates-tile" style={{ flex: 1, minWidth: 0, backgroundColor: 'white', borderRadius: '16px', padding: '16px', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}>
             <p style={{ fontSize: '13px', fontWeight: 600, color: '#1F293B', margin: '0 0 16px 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>更新日历</p>
             <div className="svc-dates-row" style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', color: '#65758B', marginBottom: '12px', fontWeight: 600, minWidth: 0 }}>
-              {data.dates.slice(0, 5).map((d, i) => <span key={i} className="svc-date" style={{ whiteSpace: 'nowrap' }}>{d}</span>)}
+              {SITE_DASHBOARD.recentDates.map((d, i) => <span key={i} className="svc-date" style={{ whiteSpace: 'nowrap' }}>{d}</span>)}
             </div>
             <div style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
               <div style={{ width: '35%', height: '16px', backgroundColor: '#F572B7', borderRadius: '8px' }}></div>
@@ -136,7 +139,7 @@ const Card1Design = ({ data }: { data: CategoryData }) => (
           <div className="svc-tile svc-topics-tile" style={{ flex: 1.2, minWidth: 0, backgroundColor: 'white', borderRadius: '16px', padding: '16px', boxShadow: '0 10px 30px rgba(0,0,0,0.03)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <p style={{ fontSize: '13px', fontWeight: 600, color: '#1F293B', margin: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>分类主题</p>
             <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', minWidth: 0 }}>
-              {data.topics.map((topic) => (
+              {SITE_DASHBOARD.categoryTopics.map((topic) => (
                 <div key={topic} style={{ padding: '4px 10px', backgroundColor: '#F1F4F8', borderRadius: '8px', fontSize: '11px', fontWeight: 600, color: '#324055', whiteSpace: 'nowrap', maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis' }}>{topic}</div>
               ))}
             </div>
@@ -144,12 +147,12 @@ const Card1Design = ({ data }: { data: CategoryData }) => (
           {/* Latest Tutorials */}
           <div className="svc-tile svc-latest-tile" style={{ flex: 1, minWidth: 0, backgroundColor: 'white', borderRadius: '16px', padding: '16px', boxShadow: '0 10px 30px rgba(0,0,0,0.03)' }}>
             <p className="svc-latest-title" style={{ fontSize: '13px', fontWeight: 600, color: '#1F293B', margin: '0 0 16px 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>最新教程</p>
-            {data.checklist.map((item, i) => (
+            {SITE_DASHBOARD.latestPosts.map((post, i) => (
               <div key={i} className="svc-check-row" style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px', minWidth: 0 }}>
                 <div style={{ width: '16px', height: '16px', borderRadius: '50%', backgroundColor: '#10B881', display: 'flex', justifyContent: 'center', alignItems: 'center', flexShrink: 0 }}>
                   <CheckIcon />
                 </div>
-                <span style={{ fontSize: '11px', color: '#324055', fontWeight: 600, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item}</span>
+                <span style={{ fontSize: '11px', color: '#324055', fontWeight: 600, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{shortTitle(post.title, 12)}</span>
               </div>
             ))}
           </div>
