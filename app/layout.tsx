@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import '../styles/globals.css';
+import SentryInit from '../components/sentry-init';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://jianyunyi.gv.uy'),
@@ -48,6 +49,7 @@ export default function RootLayout({
         />
         {/* Blog chrome (SiteHeader/main/SiteFooter) lives in app/posts/layout.tsx;
             the Growlio landing page at / renders its own header/footer. */}
+        <SentryInit />
         {children}
       </body>
     </html>
