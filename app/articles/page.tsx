@@ -6,12 +6,12 @@ import { JsonLd } from '@/components/json-ld';
 export const metadata: Metadata = {
   title: '最新文章 · 出海实操教程',
   description: `本站全部 ${site.articles.length} 篇出海实操教程：域名邮箱、VPS 服务器、税号身份、手机保号、跨境收款与 AI 工具，每篇亲手实测，配真实封面、标题、日期和分步截图，按日期倒序照着做就能办成。`,
-  alternates: { canonical: `${SITE_URL}/articles` },
+  alternates: { canonical: `${SITE_URL}/articles/` },
   openGraph: {
     title: '最新文章 · 出海实操教程',
     description: `本站全部 ${site.articles.length} 篇出海实操教程，每篇亲手实测，照着做就能办成。`,
     type: 'website',
-    url: `${SITE_URL}/articles`,
+    url: `${SITE_URL}/articles/`,
   },
 };
 
@@ -20,7 +20,7 @@ const collectionPageLd = {
   '@type': 'CollectionPage',
   name: '最新文章 · 出海实操教程',
   description: `本站全部 ${site.articles.length} 篇出海实操教程，按日期倒序。`,
-  url: `${SITE_URL}/articles`,
+  url: `${SITE_URL}/articles/`,
   isPartOf: {
     '@type': 'WebSite',
     name: '出海实操教程',

@@ -11,6 +11,7 @@ import TestimonialsGrowlio from "@/components/templates/smm-agency-landing-page-
 import FAQGrowlio from "@/components/templates/smm-agency-landing-page-growlio/FAQ Growlio";
 import FooterGrowlio from "@/components/templates/smm-agency-landing-page-growlio/Footer Growlio";
 import { JsonLd } from '@/components/json-ld';
+import { organizationLd } from '@/lib/structured-data';
 import { SITE_URL } from '@/lib/articles';
 import { HOT_POSTS, postHref } from '@/lib/site-content';
 
@@ -50,17 +51,6 @@ const webSiteLd = {
   author: { '@type': 'Person', name: 'jianyunyi' },
   description:
     '手把手实操笔记：域名、支付、税号、eSIM 与 AI 工具 —— 全部当天实测，照着做就能上线。',
-};
-
-const organizationLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: '出海实操教程',
-  url: SITE_URL,
-  logo: {
-    '@type': 'ImageObject',
-    url: `${SITE_URL}/logo-mark.svg`,
-  },
 };
 
 /** The flip-card hot posts shown on the homepage (one per topic). */

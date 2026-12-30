@@ -39,13 +39,9 @@ function main() {
   }
   console.log(`[postbuild] lang="en" restored on ${fixed} English article pages`);
 
-  /* Second-level listing pages (/articles, /categories): with
-     output:'export' + trailingSlash:false, Next writes them as flat
-     out/<name>.html. The site links them as clean URLs (/articles,
-     /categories), so publish each as a directory index file — the
-     form every static host (Cloudflare Pages included) serves at the
-     clean path. */
-  for (const name of ['articles', 'categories']) {
+  // Publish listing pages as directory indexes for /articles/, /categories/
+  // and /tools/. Child pages keep their flat, slashless URLs.
+  for (const name of ['articles', 'categories', 'tools']) {
     const flat = path.join(OUT, `${name}.html`);
     const index = path.join(OUT, name, 'index.html');
     if (!fs.existsSync(flat)) {

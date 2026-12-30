@@ -1,17 +1,21 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/json-ld';
+import { organizationLd, webPageLd } from '@/lib/structured-data';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 
-export const metadata: Metadata = {
+export const metadata = {
   title: '隐私政策 · 出海实操教程',
   description:
     '出海实操教程的隐私政策：本站不要求登录、不收集账号密码与身份证件；统计、广告、评论与点赞分别由 Cloudflare、Google AdSense、Waline 与 Cloudflare Worker 提供。',
   alternates: { canonical: 'https://jianyunyi.gv.uy/privacy' },
-};
+} satisfies Metadata;
 
 export default function PrivacyPage() {
   return (
     <>
+      <JsonLd data={webPageLd(metadata)} />
+      <JsonLd data={organizationLd} />
       <SiteHeader />
       <main className="container">
         <article className="post">

@@ -2,6 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { PATH_TIERS, tierPosts, postHref } from '@/lib/site-content';
+import AllArticlesLink from './AllArticlesLink';
 
 /** Per-tier non-price headline + phase label (no prices anywhere). */
 const TIER_AMOUNT: Record<string, string> = { start: '免费', steady: '进阶', payment: '落地' };
@@ -363,6 +364,7 @@ const Pricing = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             三条路从零走到收款：每档都只列真实教程，跟着走完，域名、服务器、收款账户都办成。
+            <AllArticlesLink />
           </motion.p>
         </div>
       </div>
@@ -410,7 +412,7 @@ const Pricing = () => {
             <div className="card-right">
               <h4 className="included-title">照着这些教程走</h4>
               <div className="features-list">
-                {tierPosts(tier).map((post) => (
+                {tierPosts(tier).slice(0, 6).map((post) => (
                   <a key={post.slug} href={postHref(post)} style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '5px', textDecoration: 'none', width: '100%', minWidth: 0 }}>
                     <div className="feature-dot" style={{ flexShrink: 0 }}></div>
                     <p className="feature-text" style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'left' }}>{post.title}</p>

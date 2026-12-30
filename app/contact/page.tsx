@@ -1,17 +1,21 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/json-ld';
+import { organizationLd, webPageLd } from '@/lib/structured-data';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 
-export const metadata: Metadata = {
+export const metadata = {
   title: '联系方式 · 出海实操教程',
   description:
     '联系出海实操教程：文章纠错、政策变动提醒、建议与删除请求，请在对应文章下留言，或通过本页公布的邮箱联系。',
   alternates: { canonical: 'https://jianyunyi.gv.uy/contact' },
-};
+} satisfies Metadata;
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={webPageLd(metadata)} />
+      <JsonLd data={organizationLd} />
       <SiteHeader />
       <main className="container">
         <article className="post">

@@ -13,6 +13,7 @@ import {
   oneLineSummary,
   postHref,
 } from '@/lib/site-content';
+import AllArticlesLink from './AllArticlesLink';
 
 /* ------------------------------------------------------------------
  * Real data computed from data/articles.json (via lib/site-content).
@@ -361,7 +362,7 @@ const ProcessCreateLaunchDesign = () => (
         <h4 style={{ margin: '0 0 12px 4px', fontFamily: 'Inter Tight', fontWeight: 600, fontSize: '16px', color: '#101927' }}>图文预览</h4>
         <a href={PREVIEW_HREF} style={{ display: 'flex', flexDirection: 'column', gap: '6px', flex: 1, textDecoration: 'none', minWidth: 0 }}>
           <div style={{ flex: 1, borderRadius: '8px', position: 'relative', overflow: 'hidden', backgroundColor: '#E3ECE7' }}>
-            <img src={PREVIEW_COVER} alt={PREVIEW_POST.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <img loading="lazy" decoding="async" src={PREVIEW_COVER} alt={PREVIEW_POST.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             <div style={{ position: 'absolute', bottom: '6px', left: '6px', padding: '3px 8px', backgroundColor: '#FEFFFF', borderRadius: '6px', display: 'flex', alignItems: 'center', gap: '4px' }}>
               <div style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#109D74' }} />
               <span style={{ fontFamily: 'Inter Tight', fontSize: '10px', fontWeight: 600, color: '#101927' }}>{topicLabel(PREVIEW_POST)}</span>
@@ -404,7 +405,7 @@ const ProcessCreateLaunchDesign = () => (
         </div>
 
         <a href={PREVIEW_HREF} style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '12px', textDecoration: 'none', minWidth: 0 }}>
-          <img src={PREVIEW_COVER} alt={PREVIEW_POST.title} style={{ width: '56px', height: '56px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 }} />
+          <img loading="lazy" decoding="async" src={PREVIEW_COVER} alt={PREVIEW_POST.title} style={{ width: '56px', height: '56px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 }} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', minWidth: 0 }}>
             <span style={{ fontFamily: 'Inter Tight', fontSize: '13px', fontWeight: 600, color: '#101927', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{PREVIEW_POST.title}</span>
             <div style={{ backgroundColor: '#E8F4F1', borderRadius: '999px', padding: '4px 8px', display: 'flex', alignItems: 'center', gap: '4px', width: 'fit-content' }}>
@@ -583,7 +584,7 @@ const ProcessAnalyzeGrowDesign = () => {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', flex: 1, minWidth: 0 }}>
             {HOT_3.map((post, idx) => (
               <a key={post.article.slug} href={post.href} style={{ display: 'flex', alignItems: 'center', gap: '12px', textDecoration: 'none', minWidth: 0 }}>
-                <img src={post.cover} alt={post.title} style={{ width: '42px', height: '42px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 }} />
+                <img loading="lazy" decoding="async" src={post.cover} alt={post.title} style={{ width: '42px', height: '42px', borderRadius: '8px', objectFit: 'cover', flexShrink: 0 }} />
                 <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   <span style={{ fontFamily: 'Inter Tight', fontSize: '12px', fontWeight: 600, color: '#101927', lineHeight: '1.1', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{post.title}</span>
                   <span style={{ fontFamily: 'Inter Tight', fontSize: '9px', fontWeight: 400, color: '#6A7280', lineHeight: '1.1' }}>{post.date} · {post.topic}</span>
@@ -752,6 +753,7 @@ const Process = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             从选主题到办成后维护，每一步都有真实图文教程照着做。
+            <AllArticlesLink />
           </motion.p>
         </div>
 
@@ -911,6 +913,7 @@ const Process = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               从选主题到办成后维护，每一步都有真实图文教程照着做。
+              <AllArticlesLink />
             </motion.p>
           </div>
         </div>

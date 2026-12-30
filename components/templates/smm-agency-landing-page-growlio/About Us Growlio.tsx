@@ -44,6 +44,7 @@ const About = () => {
 
   return (
     <div id="about" style={isMobile ? { ...styles.fullWidthWrapper, height: 'auto', minHeight: '100vh', paddingBottom: '0' } : { ...styles.fullWidthWrapper, height: `${889 * scale}px`, minHeight: '100vh' }}>
+      <style>{`#about h2::before { content: none; }`}</style>
       <div style={isMobile ? {
         width: '100%',
         display: 'flex',
@@ -105,7 +106,7 @@ const About = () => {
               </div>
 
               {/* Headline: two block lines, each rising from its mask */}
-              <motion.h1
+              <motion.h2
                 style={isMobile ? { ...styles.aboutHeadline, fontSize: '40px', lineHeight: 1.2, width: '100%', marginTop: 0 } : styles.aboutHeadline}
                 initial="hidden"
                 whileInView="visible"
@@ -137,7 +138,7 @@ const About = () => {
                     照着做就能办成
                   </motion.span>
                 </span>
-              </motion.h1>
+              </motion.h2>
 
               {/* Mint rule */}
               <div style={isMobile ? { ...styles.aboutRule, marginTop: 0 } : styles.aboutRule}></div>
@@ -162,7 +163,7 @@ const About = () => {
 
               {/* Start Reading Button (desktop: bottom of left column) */}
               {!isMobile && (
-                <a href="/articles" className="animated-btn" style={{ ...styles.ctaButtonWrapper, marginTop: '36px', textDecoration: 'none' }}>
+                <a href="/articles/" className="animated-btn" style={{ ...styles.ctaButtonWrapper, marginTop: '36px', textDecoration: 'none' }}>
                   <div style={styles.ctaIconCircle}>
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M6 5L13 12L6 19" stroke="#024F46" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
@@ -186,19 +187,19 @@ const About = () => {
               {isMobile ? (
                 <>
                   <a href="/posts/2026-10-13-免费com域名-northwest图文教程.html" style={{ textDecoration: 'none', width: '48%', minWidth: '0', boxSizing: 'border-box' }}>
-                    <img src="/img/thumbs/2026-10-13-免费com域名-northwest图文教程.webp" alt="免费拿下你的第一个 .com 域名：Northwest 图文教程" style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', border: '4px solid #FEFEEA', borderRadius: '12px', boxSizing: 'border-box', display: 'block' }} />
+                    <img loading="lazy" decoding="async" src="/img/thumbs/2026-10-13-免费com域名-northwest图文教程.webp" alt="免费拿下你的第一个 .com 域名：Northwest 图文教程" style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', border: '4px solid #FEFEEA', borderRadius: '12px', boxSizing: 'border-box', display: 'block' }} />
                   </a>
                   <a href="/posts/2026-10-15-免费esim-giffgaff保号图文教程.html" style={{ textDecoration: 'none', width: '48%', minWidth: '0', boxSizing: 'border-box' }}>
-                    <img src="/img/thumbs/2026-10-15-免费esim-giffgaff保号图文教程.webp" alt="人在国内，免费领一张英国手机号：Giffgaff eSIM 保号全攻略" style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', border: '4px solid #FEFEEA', borderRadius: '12px', boxSizing: 'border-box', display: 'block' }} />
+                    <img loading="lazy" decoding="async" src="/img/thumbs/2026-10-15-免费esim-giffgaff保号图文教程.webp" alt="人在国内，免费领一张英国手机号：Giffgaff eSIM 保号全攻略" style={{ width: '100%', aspectRatio: '1/1', objectFit: 'cover', border: '4px solid #FEFEEA', borderRadius: '12px', boxSizing: 'border-box', display: 'block' }} />
                   </a>
                 </>
               ) : (
                 <>
                   <a href="/posts/2026-10-13-免费com域名-northwest图文教程.html" style={{ position: 'absolute', top: 0, right: '30px', textDecoration: 'none' }}>
-                    <img src="/img/thumbs/2026-10-13-免费com域名-northwest图文教程.webp" alt="免费拿下你的第一个 .com 域名：Northwest 图文教程" style={styles.aboutPhoto} />
+                    <img loading="lazy" decoding="async" src="/img/thumbs/2026-10-13-免费com域名-northwest图文教程.webp" alt="免费拿下你的第一个 .com 域名：Northwest 图文教程" style={styles.aboutPhoto} />
                   </a>
                   <a href="/posts/2026-10-15-免费esim-giffgaff保号图文教程.html" style={{ position: 'absolute', top: '250px', right: '300px', textDecoration: 'none' }}>
-                    <img src="/img/thumbs/2026-10-15-免费esim-giffgaff保号图文教程.webp" alt="人在国内，免费领一张英国手机号：Giffgaff eSIM 保号全攻略" style={styles.aboutPhoto} />
+                    <img loading="lazy" decoding="async" src="/img/thumbs/2026-10-15-免费esim-giffgaff保号图文教程.webp" alt="人在国内，免费领一张英国手机号：Giffgaff eSIM 保号全攻略" style={styles.aboutPhoto} />
                   </a>
                 </>
               )}
@@ -206,7 +207,7 @@ const About = () => {
 
             {/* Start Reading Button (mobile: below the photos) */}
             {isMobile && (
-              <a href="/articles" className="animated-btn" style={{ ...styles.ctaButtonWrapper, marginTop: '28px', textDecoration: 'none' }}>
+              <a href="/articles/" className="animated-btn" style={{ ...styles.ctaButtonWrapper, marginTop: '28px', textDecoration: 'none' }}>
                 <div style={styles.ctaIconCircle}>
                   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M6 5L13 12L6 19" stroke="#024F46" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />

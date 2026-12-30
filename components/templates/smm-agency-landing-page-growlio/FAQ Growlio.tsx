@@ -465,7 +465,7 @@ const FAQ = () => {
               <div className="contact-cta" style={{ position: 'relative', left: 0, top: 0, padding: 0, marginTop: '40px', flexWrap: 'wrap', gap: '15px', justifyContent: 'flex-start' }}>
                 <p className="contact-text">还有别的问题？</p>
                 
-                <a href="/articles" className="contact-btn animated-btn" style={{ textDecoration: 'none' }}>
+                <a href="/articles/" className="contact-btn animated-btn" style={{ textDecoration: 'none' }}>
                   <div className="btn-text-container">
                     <p className="btn-text">看全部教程</p>
                   </div>
@@ -605,7 +605,7 @@ const FAQ = () => {
             <div className="contact-cta">
               <p className="contact-text">还有别的问题？</p>
               
-              <a href="/articles" className="contact-btn animated-btn" style={{ textDecoration: 'none' }}>
+              <a href="/articles/" className="contact-btn animated-btn" style={{ textDecoration: 'none' }}>
                 <div className="btn-text-container">
                   <p className="btn-text">看全部教程</p>
                 </div>

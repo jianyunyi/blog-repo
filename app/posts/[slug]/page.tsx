@@ -88,7 +88,7 @@ function blogPostingLd(article: Article, canonical: string) {
   };
 }
 
-/** Home → category (or /articles when uncategorized) → article. */
+/** Home → category (or /articles/ when uncategorized) → article. */
 function breadcrumbLd(article: Article, canonical: string) {
   const cat = categoryOf(article);
   const items = [
@@ -106,7 +106,7 @@ function breadcrumbLd(article: Article, canonical: string) {
       '@type': 'ListItem',
       position: 2,
       name: '最新文章',
-      item: `${SITE_URL}/articles`,
+      item: `${SITE_URL}/articles/`,
     });
   }
   items.push({

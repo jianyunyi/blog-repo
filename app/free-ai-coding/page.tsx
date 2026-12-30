@@ -21,6 +21,7 @@ import { JsonLd } from '@/components/json-ld';
  */
 
 const TOTAL = FREE_AI_ENTRIES.length;
+const SECTION_PREVIEW = 6;
 const NO_CARD = FREE_AI_ENTRIES.filter((e) => !e.cardRequired).length;
 const CANONICAL = `${SITE_URL}/free-ai-coding`;
 const DESCRIPTION = `免费 AI 编程与 API 清单共 ${TOTAL} 条（其中 ${NO_CARD} 条免绑卡）：编程 Agent、厂商官方免费 API、限时试用与聚合平台，全部经开源清单每周两次探针实测、本站二次筛选，标注验证日期与免费模型。`;
@@ -131,6 +132,8 @@ export default function FreeAiCodingPage() {
       {FREE_AI_SECTIONS.map((s) => {
         const entries = entriesInSection(s.key);
         if (entries.length === 0) return null;
+        const cards = entries.map((entry) => <FreeAiCard key={entry.id} entry={entry} />);
+        const remaining = cards.slice(SECTION_PREVIEW);
         return (
           <section key={s.key} className="lp-cat" id={s.anchor}>
             <div className="lp-cat-head">
@@ -150,11 +153,18 @@ export default function FreeAiCodingPage() {
             <p className="lp-note" style={{ textAlign: 'left' }}>
               {s.blurb}
             </p>
-            <div className="lp-grid">
-              {entries.map((e) => (
-                <FreeAiCard key={e.id} entry={e} />
-              ))}
-            </div>
+            <div className="lp-grid">{cards.slice(0, SECTION_PREVIEW)}</div>
+            {remaining.length > 0 && (
+              <details style={{ marginTop: '18px' }}>
+                <summary
+                  className="lp-cat-count"
+                  style={{ width: 'fit-content', margin: '0 auto 18px', padding: '8px 16px', cursor: 'pointer' }}
+                >
+                  展开其余 {remaining.length} 条
+                </summary>
+                <div className="lp-grid">{remaining}</div>
+              </details>
+            )}
           </section>
         );
       })}
@@ -178,7 +188,7 @@ export default function FreeAiCodingPage() {
         数据来源：<a href={FREE_AI_SOURCE}>awesome-free-ai-coding</a>
         （MIT 协议，作者 mvalentsev），本站同步与筛选脚本随本站源码一同公开。单项实测教程见{' '}
         <a href="/categories/ai-tools">AI 工具分类</a>，或回到{' '}
-        <a href="/categories">全部教程分类</a>。
+        <a href="/categories/">全部教程分类</a>。
       </p>
     </div>
   );

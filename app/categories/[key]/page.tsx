@@ -83,7 +83,7 @@ export default async function CategoryPage({
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: '首页', item: SITE_URL },
-      { '@type': 'ListItem', position: 2, name: '教程分类', item: `${SITE_URL}/categories` },
+      { '@type': 'ListItem', position: 2, name: '教程分类', item: `${SITE_URL}/categories/` },
       { '@type': 'ListItem', position: 3, name: cat.name, item: canonical },
     ],
   };
@@ -153,8 +153,8 @@ export default async function CategoryPage({
             <a href="/free-ai-coding">免费 AI 编程与 API 清单</a>。{' '}
           </>
         )}
-        回到 <a href="/categories">全部教程分类</a>，或按日期浏览{' '}
-        <a href="/articles">最新文章</a>。
+        回到 <a href="/categories/">全部教程分类</a>，或按日期浏览{' '}
+        <a href="/articles/">最新文章</a>。
       </p>
     </div>
   );

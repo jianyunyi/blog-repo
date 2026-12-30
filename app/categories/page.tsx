@@ -17,12 +17,12 @@ const total = sections.reduce((n, s) => n + s.posts.length, 0);
 export const metadata: Metadata = {
   title: '教程分类 · 出海实操教程',
   description: `六大教程分类：${sections.map((s) => s.cat.name).join('、')}，共 ${total} 篇中文实测图文，每篇亲手实测，配真实封面、标题、日期和分步截图，按主题浏览照着做就能办成。`,
-  alternates: { canonical: `${SITE_URL}/categories` },
+  alternates: { canonical: `${SITE_URL}/categories/` },
   openGraph: {
     title: '教程分类 · 出海实操教程',
     description: `六大教程分类，共 ${total} 篇中文实测图文，按主题浏览。`,
     type: 'website',
-    url: `${SITE_URL}/categories`,
+    url: `${SITE_URL}/categories/`,
   },
 };
 
@@ -31,7 +31,7 @@ const collectionPageLd = {
   '@type': 'CollectionPage',
   name: '教程分类 · 出海实操教程',
   description: `六大教程分类，共 ${total} 篇中文实测图文，按主题浏览。`,
-  url: `${SITE_URL}/categories`,
+  url: `${SITE_URL}/categories/`,
   isPartOf: {
     '@type': 'WebSite',
     name: '出海实操教程',
@@ -86,7 +86,7 @@ export default function CategoriesPage() {
       ))}
       <p className="lp-note">
         上方六大主题已覆盖本站全部 {total} 篇中文实测图文；按日期浏览见{' '}
-        <a href="/articles">最新文章</a>。
+        <a href="/articles/">最新文章</a>。
       </p>
     </div>
   );

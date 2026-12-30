@@ -3,10 +3,9 @@
 import { usePathname } from 'next/navigation';
 
 /**
- * Sticky segmented header — ported 1:1 from the old site.
- * Nav behaviour is identical to the old build_site.py output:
+ * Sticky segmented header with internal and external tool links.
  *   - homepage (/)  → in-page anchors 中文 / English (#zh / #en)
- *   - article pages → single "← 首页 Home" link back to the index
+ *   - article pages → "← 首页 Home" link back to the index
  */
 export function SiteHeader() {
   const pathname = usePathname();
@@ -14,7 +13,7 @@ export function SiteHeader() {
 
   return (
     <header className="site-header">
-      <div className="header-inner">
+      <div className="header-inner" style={{ flexWrap: 'wrap' }}>
         <a className="brand" href="/">
           <img
             className="brand-logo"
@@ -33,6 +32,7 @@ export function SiteHeader() {
             <>
               <a href="#zh">中文</a>
               <a href="#en">English</a>
+              <a href="/tools/">工具箱</a>
               <a href="https://cs-tool.us.ci/" target="_blank" rel="noopener">
                 工具直达
               </a>
@@ -40,6 +40,7 @@ export function SiteHeader() {
           ) : (
             <>
               <a href="/">← 首页 Home</a>
+              <a href="/tools/">工具箱</a>
               <a href="https://cs-tool.us.ci/" target="_blank" rel="noopener">
                 工具直达
               </a>

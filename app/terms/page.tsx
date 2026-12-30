@@ -1,18 +1,22 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/json-ld';
+import { organizationLd, webPageLd } from '@/lib/structured-data';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 import { SITE_URL } from '@/lib/articles';
 
-export const metadata: Metadata = {
+export const metadata = {
   title: '使用条款 · 出海实操教程',
   description:
     '出海实操教程的使用条款，说明文章的参考用途、第三方服务与本站的关系、操作责任、转载要求和联系渠道。',
   alternates: { canonical: SITE_URL + '/terms' },
-};
+} satisfies Metadata;
 
 export default function TermsPage() {
   return (
     <>
+      <JsonLd data={webPageLd(metadata)} />
+      <JsonLd data={organizationLd} />
       <SiteHeader />
       <main className="container">
         <article className="post">

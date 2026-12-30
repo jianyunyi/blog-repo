@@ -82,7 +82,7 @@ const Whychooseus = () => {
           viewport={{ once: false, amount: 0.2 }}
         >
           <a href="/posts/2026-10-15-免费出海资源大集合-图文攻略.html" style={{ textDecoration: 'none' }}>
-            <img src="/img/covers/2026-10-15-免费出海资源大集合-图文攻略.webp" alt="2026 免费出海资源大集合：7 个亲测能用的白嫖姿势（图文攻略）" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', borderRadius: '12px' }} />
+            <img loading="lazy" decoding="async" src="/img/covers/2026-10-15-免费出海资源大集合-图文攻略.webp" alt="2026 免费出海资源大集合：7 个亲测能用的白嫖姿势（图文攻略）" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', borderRadius: '12px' }} />
           </a>
         </motion.div>
 
@@ -178,7 +178,7 @@ const Whychooseus = () => {
 
         {/* CTA Button */}
         <motion.a 
-          href="/articles"
+          href="/articles/"
           className="animated-btn" 
           style={{ ...styles.ctaWrapper, position: 'relative', left: 'auto', top: 'auto', marginTop: '40px', textDecoration: 'none' }}
           initial={{ opacity: 0, y: 20 }}
@@ -216,7 +216,7 @@ const Whychooseus = () => {
           viewport={{ once: false, amount: 0.2 }}
         >
           <a href="/posts/2026-10-15-免费出海资源大集合-图文攻略.html" style={{ textDecoration: 'none' }}>
-          <img src="/img/covers/2026-10-15-免费出海资源大集合-图文攻略.webp" alt="2026 免费出海资源大集合：7 个亲测能用的白嫖姿势（图文攻略）" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', borderRadius: '12px' }} />
+          <img loading="lazy" decoding="async" src="/img/covers/2026-10-15-免费出海资源大集合-图文攻略.webp" alt="2026 免费出海资源大集合：7 个亲测能用的白嫖姿势（图文攻略）" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', borderRadius: '12px' }} />
         </a>
         </motion.div>
 
@@ -270,7 +270,7 @@ const Whychooseus = () => {
         </div>
 
         {/* CTA Button */}
-        <a href="/articles" className="animated-btn" style={{ ...styles.ctaWrapper, textDecoration: 'none' }}>
+        <a href="/articles/" className="animated-btn" style={{ ...styles.ctaWrapper, textDecoration: 'none' }}>
           <div style={styles.ctaIconBox}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FEFFFE" strokeWidth="2">
               <path d="M13 17l5-5-5-5M6 17l5-5-5-5" />

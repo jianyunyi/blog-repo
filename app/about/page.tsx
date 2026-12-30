@@ -1,17 +1,21 @@
 import type { Metadata } from 'next';
+import { JsonLd } from '@/components/json-ld';
+import { organizationLd, webPageLd } from '@/lib/structured-data';
 import { SiteHeader } from '@/components/site-header';
 import { SiteFooter } from '@/components/site-footer';
 
-export const metadata: Metadata = {
+export const metadata = {
   title: '关于本站 · 出海实操教程',
   description:
     '出海实操教程是一个面向国内读者的境外服务实操博客：域名邮箱、VPS、税号身份、手机保号、跨境收款与 AI 工具，选题来自作者本人办过的手续和踩过的坑。',
   alternates: { canonical: 'https://jianyunyi.gv.uy/about' },
-};
+} satisfies Metadata;
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={webPageLd(metadata)} />
+      <JsonLd data={organizationLd} />
       <SiteHeader />
       <main className="container">
         <article className="post">

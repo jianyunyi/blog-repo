@@ -10,6 +10,7 @@ import {
   SITE_DASHBOARD,
   categoryLiveLabels,
 } from '@/lib/site-content';
+import AllArticlesLink from './AllArticlesLink';
 
 const ArrowUpIcon = () => <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#22C45E" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>;
 const CheckIcon = () => <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M20 6L9 17l-5-5"/></svg>;
@@ -171,7 +172,7 @@ const Card2Design = ({ data }: { data: CategoryData }) => (
 
         {/* Real article thumbnail */}
         <div style={{ flex: 1, backgroundColor: '#8A5CF6', borderRadius: '6px', marginBottom: '10px', display: 'flex', justifyContent: 'center', alignItems: 'center', overflow: 'hidden' }}>
-          <img src={data.thumb} alt={data.newestTitle} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <img loading="lazy" decoding="async" src={data.thumb} alt={data.newestTitle} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
 
         {/* Button */}
@@ -199,7 +200,7 @@ const Card2Design = ({ data }: { data: CategoryData }) => (
 
         {/* Real article thumbnail */}
         <div style={{ flex: 1, backgroundColor: '#EDF3F6', borderRadius: '6px', marginBottom: '10px', overflow: 'hidden', position: 'relative' }}>
-          <img src={data.secondThumb} alt={data.secondTitle} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <img loading="lazy" decoding="async" src={data.secondThumb} alt={data.secondTitle} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '32px', height: '32px', borderRadius: '50%', border: '2px solid white', backgroundColor: 'rgba(0,0,0,0.3)', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M5 3l14 9-14 9V3z"/></svg>
           </div>
@@ -256,7 +257,7 @@ const Card3Design = ({ data }: { data: CategoryData }) => (
         </div>
       </div>
       <div style={{ flex: 1, backgroundColor: '#EDF3F6', borderRadius: '12px', position: 'relative', overflow: 'hidden', marginBottom: '10px' }}>
-        <img src={data.thumb} alt={data.newestTitle} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <img loading="lazy" decoding="async" src={data.thumb} alt={data.newestTitle} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '36px', height: '36px', borderRadius: '50%', border: '2px solid white', backgroundColor: 'rgba(0,0,0,0.3)', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M5 3l14 9-14 9V3z"/></svg>
         </div>
@@ -273,12 +274,12 @@ const Card3Design = ({ data }: { data: CategoryData }) => (
 
     {/* Left Polaroid (real post thumbnail) */}
     <div style={{ position: 'absolute', left: '30px', top: '40px', width: '130px', height: '170px', backgroundColor: 'white', padding: '8px', paddingBottom: '24px', borderRadius: '8px', boxShadow: '0 10px 30px rgba(0,0,0,0.08)', transform: 'rotate(-8deg)', zIndex: 5 }}>
-      <img src={data.secondThumb} alt={data.secondTitle} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '4px' }} />
+      <img loading="lazy" decoding="async" src={data.secondThumb} alt={data.secondTitle} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '4px' }} />
     </div>
 
     {/* Right Polaroid (real post thumbnail) */}
     <div style={{ position: 'absolute', right: '30px', top: '50px', width: '130px', height: '170px', backgroundColor: 'white', padding: '8px', paddingBottom: '24px', borderRadius: '8px', boxShadow: '0 10px 30px rgba(0,0,0,0.08)', transform: 'rotate(8deg)', zIndex: 5 }}>
-      <img src={data.thirdThumb} alt={data.thirdTitle} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '4px' }} />
+      <img loading="lazy" decoding="async" src={data.thirdThumb} alt={data.thirdTitle} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '4px' }} />
     </div>
 
     {/* Red Count Bubble */}
@@ -326,7 +327,7 @@ const Card4Design = ({ data }: { data: CategoryData }) => (
 
     {/* Left Post Thumbnail */}
     <div style={{ position: 'absolute', left: '20px', top: '70px', width: '140px', height: '280px', backgroundColor: 'white', padding: '6px', borderRadius: '16px', boxShadow: '0 15px 35px rgba(0,0,0,0.08)', transform: 'rotate(-5deg)', zIndex: 5 }}>
-      <img src={data.secondThumb} alt={data.secondTitle} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '12px' }} />
+      <img loading="lazy" decoding="async" src={data.secondThumb} alt={data.secondTitle} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '12px' }} />
     </div>
 
     {/* Green Squiggly Line (above left post) */}
@@ -350,7 +351,7 @@ const Card4Design = ({ data }: { data: CategoryData }) => (
       <div style={{ position: 'absolute', top: '8px', left: '50%', transform: 'translateX(-50%)', width: '80px', height: '18px', backgroundColor: '#1F293B', borderBottomLeftRadius: '12px', borderBottomRightRadius: '12px', zIndex: 20 }}></div>
 
       <div style={{ flex: 1, backgroundColor: '#EDF3F6', borderRadius: '24px', position: 'relative', overflow: 'hidden' }}>
-        <img src={data.thumb} alt={data.newestTitle} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+        <img loading="lazy" decoding="async" src={data.thumb} alt={data.newestTitle} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
 
         {/* Play Button */}
         <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '44px', height: '44px', borderRadius: '50%', border: '2px solid white', backgroundColor: 'rgba(0,0,0,0.3)', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
@@ -401,7 +402,7 @@ const Card4Design = ({ data }: { data: CategoryData }) => (
 
     {/* Bottom Right Photo (real post thumbnail) */}
     <div style={{ position: 'absolute', right: '20px', bottom: '40px', width: '140px', height: '140px', backgroundColor: 'white', padding: '6px', borderRadius: '16px', boxShadow: '0 15px 35px rgba(0,0,0,0.08)', zIndex: 5 }}>
-      <img src={data.thirdThumb} alt={data.thirdTitle} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '12px' }} />
+      <img loading="lazy" decoding="async" src={data.thirdThumb} alt={data.thirdTitle} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '12px' }} />
     </div>
 
   </div>
@@ -511,7 +512,7 @@ const Card6Design = ({ data }: { data: CategoryData }) => (
 
         {/* Real article thumbnail */}
         <div style={{ flex: 1, backgroundColor: '#0891B2', borderRadius: '6px', marginBottom: '10px', display: 'flex', justifyContent: 'center', alignItems: 'center', overflow: 'hidden' }}>
-          <img src={data.thumb} alt={data.newestTitle} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <img loading="lazy" decoding="async" src={data.thumb} alt={data.newestTitle} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
         </div>
 
         {/* Button */}
@@ -539,7 +540,7 @@ const Card6Design = ({ data }: { data: CategoryData }) => (
 
         {/* Real article thumbnail */}
         <div style={{ flex: 1, backgroundColor: '#EDF3F6', borderRadius: '6px', marginBottom: '10px', overflow: 'hidden', position: 'relative' }}>
-          <img src={data.secondThumb} alt={data.secondTitle} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+          <img loading="lazy" decoding="async" src={data.secondThumb} alt={data.secondTitle} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '32px', height: '32px', borderRadius: '50%', border: '2px solid white', backgroundColor: 'rgba(0,0,0,0.3)', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M5 3l14 9-14 9V3z"/></svg>
           </div>
@@ -685,7 +686,7 @@ const Services = () => {
   // Six real tutorial categories: real counts, real summaries, real links.
   const totalCount = CATEGORY_DATA.reduce((sum, c) => sum + c.count, 0);
 
-  const cards = CATEGORY_DATA.map((data, idx) => ({
+  const cards = CATEGORY_DATA.slice(0, 6).map((data, idx) => ({
     ...CARD_COLORS[idx],
     data,
     title: data.name,
@@ -755,6 +756,7 @@ const Services = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             {`六大主题，共 ${totalCount} 篇实测图文：域名邮箱、VPS 服务器、税号身份、手机保号、跨境收款和 AI 工具。每篇都亲手实测，配真实截图和分步说明，照着做就能办成。`}
+            <AllArticlesLink />
           </motion.p>
         </div>
 
@@ -888,6 +890,7 @@ const Services = () => {
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
                 {`六大主题，共 ${totalCount} 篇实测图文：域名邮箱、VPS 服务器、税号身份、手机保号、跨境收款和 AI 工具。每篇都亲手实测，配真实截图和分步说明，照着做就能办成。`}
+                <AllArticlesLink />
               </motion.p>
             </div>
           </div>

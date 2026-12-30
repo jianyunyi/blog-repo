@@ -11,8 +11,9 @@ const anchorHref = (href: string, prefix: string) =>
   href.startsWith('#') ? prefix + href : href;
 
 const NAV_ITEMS = [
-  { label: '教程分类', href: '/categories' },
-  { label: '最新文章', href: '/articles' },
+  { label: '教程分类', href: '/categories/' },
+  { label: '最新文章', href: '/articles/' },
+  { label: '工具箱', href: '/tools/' },
   { label: '工具直达', href: 'https://cs-tool.us.ci/' },
   { label: '常见问题', href: '#faq' },
 ];
@@ -170,7 +171,7 @@ const Header = ({ anchorPrefix = '', showHero = true }: { anchorPrefix?: string;
           backgroundColor: isMenuOpen ? '#FAFADC' : 'transparent'
         } : styles.navBar)}>
           <a href="/" style={{ ...styles.logoGroup, textDecoration: 'none' }}>
-            <img src="/logo-mark.svg" alt="出海实操教程" width="22" height="20" />
+            <img loading="eager" src="/logo-mark.svg" alt="出海实操教程" width="22" height="20" />
             <span style={styles.logoText}>出海实操教程</span>
           </a>
 
@@ -196,7 +197,7 @@ const Header = ({ anchorPrefix = '', showHero = true }: { anchorPrefix?: string;
               </svg>
             </div>
           ) : (
-            <a href="/articles" className="nav-item gh-cta-desktop" style={{ textDecoration: 'none' }}>
+            <a href="/articles/" className="nav-item gh-cta-desktop" style={{ textDecoration: 'none' }}>
               <div style={styles.startProject}>
                 <div style={{ ...styles.menuDot, backgroundColor: '#024F47' }}></div>
                 <span style={styles.startProjectText}>最新教程</span>
@@ -227,7 +228,7 @@ const Header = ({ anchorPrefix = '', showHero = true }: { anchorPrefix?: string;
                   <span style={{ fontFamily: 'Inter Tight', fontSize: '18px', fontWeight: 500, color: '#024F47' }}>{item.label}</span>
                 </a>
               ))}
-              <a href="/articles" style={{ textDecoration: 'none' }}>
+              <a href="/articles/" style={{ textDecoration: 'none' }}>
                 <div style={{ ...styles.startProject, alignSelf: 'flex-start', marginTop: '10px' }}>
                   <span style={styles.startProjectText}>最新教程</span>
                 </div>
@@ -364,7 +365,7 @@ const Header = ({ anchorPrefix = '', showHero = true }: { anchorPrefix?: string;
               </React.Fragment>
             ))}
           </motion.p>
-          <a href="/articles" className="animated-btn" style={{ ...(isMobile ? { ...styles.ctaWrapper, marginTop: 0 } : styles.ctaWrapper), textDecoration: 'none' }}>
+          <a href="/articles/" className="animated-btn" style={{ ...(isMobile ? { ...styles.ctaWrapper, marginTop: 0 } : styles.ctaWrapper), textDecoration: 'none' }}>
             <div style={styles.ctaIconCircle}>
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M6 5L13 12L6 19" stroke="white" strokeWidth="2.5" strokeLinecap="square" strokeDasharray="4 5" />
@@ -438,7 +439,7 @@ const Header = ({ anchorPrefix = '', showHero = true }: { anchorPrefix?: string;
                 animate={{ x: xSeq, y: ySeq, rotate: rotateSeq, opacity: 1 }}
                 transition={{ duration: 40, repeat: Infinity, ease: "linear", times: times }}
                 >
-                  <img 
+                  <img loading="eager"
                     src={icon.url} 
                     alt={`Social Icon ${idx}`}
                     style={{ width: '100%', height: '100%', objectFit: 'contain' }} 

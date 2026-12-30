@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, Variants } from 'framer-motion';
 import { HOT_POSTS, oneLineSummary, postHref } from '@/lib/site-content';
+import AllArticlesLink from './AllArticlesLink';
 
 const Testimonials = () => {
   const [scale, setScale] = useState(1);
@@ -244,6 +245,7 @@ const Testimonials = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               六篇最有代表性的实测教程：封面是真实截图，翻面看标题和一句话导读，点进去就是完整图文。
+              <AllArticlesLink />
             </motion.p>
           </div>
 
@@ -464,6 +466,7 @@ const Testimonials = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               六篇最有代表性的实测教程：封面是真实截图，翻面看标题和一句话导读，点进去就是完整图文。
+              <AllArticlesLink />
             </motion.p>
           </div>
         </div>

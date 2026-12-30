@@ -85,8 +85,8 @@ const Footer = ({ anchorPrefix = '' }: { anchorPrefix?: string }) => {
   // Real navigation + real sites (no invented socials).
   // Same link data; only '#...' hrefs get the anchorPrefix.
   const navLinks = [
-    { label: '教程分类', href: '/categories' },
-    { label: '最新文章', href: '/articles' },
+    { label: '教程分类', href: '/categories/' },
+    { label: '最新文章', href: '/articles/' },
     { label: '常见问题', href: '#faq' },
     { label: '为什么看这里', href: '#why' },
   ].map((item) => ({ ...item, href: anchorHref(item.href, anchorPrefix) }));
@@ -96,7 +96,7 @@ const Footer = ({ anchorPrefix = '' }: { anchorPrefix?: string }) => {
   const siteLinks = [
     { label: '本站 jianyunyi.gv.uy', href: 'https://jianyunyi.gv.uy' },
     { label: '备份站 jianyunyi.blogspot.com', href: 'https://jianyunyi.blogspot.com' },
-    { label: '开始看教程', href: '/articles' },
+    { label: '开始看教程', href: '/articles/' },
     { label: '常见问题', href: '#faq' },
   ].map((item) => ({ ...item, href: anchorHref(item.href, anchorPrefix) }));
 
@@ -153,6 +153,8 @@ const Footer = ({ anchorPrefix = '' }: { anchorPrefix?: string }) => {
           left: 369px; /* 449 - 80 */
           top: 130px;
         }
+
+        #footer > h2::before, .footer-header > h2::before { content: none; }
 
         .footer-title {
           font-family: 'Goudy Old Style', serif;
@@ -362,16 +364,16 @@ const Footer = ({ anchorPrefix = '' }: { anchorPrefix?: string }) => {
       {isMobile ? (
         <div id="footer" style={{ width: '100%', backgroundColor: '#1A1A1A', display: 'flex', flexDirection: 'column', alignItems: 'center', overflow: 'hidden', position: 'relative', paddingTop: '60px' }}>
           
-          <motion.h1 
+          <motion.h2
             style={{ fontSize: '60px', lineHeight: '64px', textAlign: 'center', color: '#FAFBDC', margin: '0 20px 40px', fontFamily: '"Goudy Old Style", serif' }}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
           >
             出海实操
-          </motion.h1>
+          </motion.h2>
           
           <motion.a
-            href="/articles"
+            href="/articles/"
             className="get-started-btn animated-btn"
             style={{ marginBottom: '60px', zIndex: 2, textDecoration: 'none' }}
             initial={{ opacity: 0, y: 20 }}
@@ -465,7 +467,7 @@ const Footer = ({ anchorPrefix = '' }: { anchorPrefix?: string }) => {
               top: icon.top
             }}
           >
-            <img 
+            <img loading="lazy" decoding="async"
               src={icon.url} 
               alt={`Social icon ${idx + 1}`} 
             />
@@ -473,7 +475,7 @@ const Footer = ({ anchorPrefix = '' }: { anchorPrefix?: string }) => {
         ))}
 
         <div className="footer-header">
-          <motion.h1 
+          <motion.h2
             className="footer-title"
             initial="hidden"
             whileInView="visible"
@@ -498,10 +500,10 @@ const Footer = ({ anchorPrefix = '' }: { anchorPrefix?: string }) => {
                 </span>
               </React.Fragment>
             ))}
-          </motion.h1>
+          </motion.h2>
           
           <motion.a
-            href="/articles"
+            href="/articles/"
             className="get-started-btn animated-btn"
             style={{ textDecoration: 'none' }}
             initial={{ opacity: 0, y: 20 }}

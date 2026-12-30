@@ -10,6 +10,7 @@ import {
   oneLineSummary,
   postHref,
 } from '@/lib/site-content';
+import AllArticlesLink from './AllArticlesLink';
 
 /** Section stats row — real numbers only (from data/articles.json). */
 const STATS_ROW = [
@@ -206,6 +207,7 @@ const CaseStudy = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             最近四周的新帖，每篇都亲手实测：真实封面、标题、日期和分步截图，点开就能照着做。
+            <AllArticlesLink />
           </motion.p>
         </div>
 
@@ -257,7 +259,7 @@ const CaseStudy = () => {
             transition={{ duration: 0.6 }}
           >
             <a href={activeData.href} style={{ display: 'block', width: '100%', aspectRatio: '16/9', borderRadius: '16px', overflow: 'hidden', textDecoration: 'none' }}>
-              <img src={activeData.cover} alt={activeData.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+              <img loading="lazy" decoding="async" src={activeData.cover} alt={activeData.title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
             </a>
 
             <div>
@@ -331,7 +333,7 @@ const CaseStudy = () => {
             transition={{ duration: 0.6 }}
           >
              <a href={caseStudiesData[3].href} style={{ display: 'block', width: '100%', height: '100%', textDecoration: 'none' }}>
-               <img src={caseStudiesData[3].cover} alt={caseStudiesData[3].title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+               <img loading="lazy" decoding="async" src={caseStudiesData[3].cover} alt={caseStudiesData[3].title} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
              </a>
           </motion.div>
         </div>
@@ -403,6 +405,7 @@ const CaseStudy = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               最近四周的新帖，每篇都亲手实测：真实封面、标题、日期和分步截图，点开就能照着做。
+              <AllArticlesLink />
             </motion.p>
           </div>
         </div>
@@ -451,7 +454,7 @@ const CaseStudy = () => {
           >
             
             <a href={activeData.href} style={{ ...styles.cardMainImageWrapper, textDecoration: 'none' }}>
-              <img src={activeData.cover} alt={activeData.title} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '16px' }} />
+              <img loading="lazy" decoding="async" src={activeData.cover} alt={activeData.title} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '16px' }} />
             </a>
 
             <div style={styles.cardLogoWrapper}>
@@ -530,7 +533,7 @@ const CaseStudy = () => {
             transition={{ duration: 0.6 }}
           >
              <a href={caseStudiesData[3].href} style={{ display: 'block', width: '100%', height: '100%', textDecoration: 'none' }}>
-               <img src={caseStudiesData[3].cover} alt={caseStudiesData[3].title} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '24px' }} />
+               <img loading="lazy" decoding="async" src={caseStudiesData[3].cover} alt={caseStudiesData[3].title} style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '24px' }} />
              </a>
           </motion.div>
 
