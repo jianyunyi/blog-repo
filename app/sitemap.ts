@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     ...categoryPages,
-    ...['/about', '/contact', '/privacy', '/terms'].map((path) => ({
+    ...['/about', '/contact', '/privacy', '/terms', '/tools', '/tools/iban-checker', '/tools/timezone-converter', '/tools/password-generator'].map((path) => ({
       url: SITE_URL + path,
     })),
     {

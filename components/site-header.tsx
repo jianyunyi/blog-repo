@@ -29,6 +29,7 @@ export function SiteHeader() {
           <a href="/about">关于</a>
           <a href="/categories">分类</a>
           <a href="/contact">联系</a>
+          <a href="/tools">在线工具</a>
           <a href="https://cs-tool.us.ci/" target="_blank" rel="noopener">
             工具直达
           </a>
