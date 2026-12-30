@@ -1,7 +1,1435 @@
 # 出海实操教程 · Going Global Tutorials — 全文版
 > 手把手实操笔记：域名、支付、税号、eSIM 与 AI 工具 —— 全部当天实测，照着做就能上线。
 > 
-> 本文件包含本站全部 209 篇教程的完整正文，按发布倒序排列；单篇摘要见 llms.txt：https://jianyunyi.gv.uy/llms.txt
+> 本文件包含本站全部 221 篇教程的完整正文，按发布倒序排列；单篇摘要见 llms.txt：https://jianyunyi.gv.uy/llms.txt
+
+## 零注册、不绑卡，免费占位图接口三家横评 2026 年 12 月实测：要真照片选 Picsum，要尺寸标注选 placehold.co，中文文字两家都别用
+
+# 零注册、不绑卡，免费占位图接口三家横评 2026 年 12 月实测：要真照片选 Picsum，要尺寸标注选 placehold.co，中文文字两家都别用
+
+**导读**：做独立站、落地页、App 原型，图片素材还没到、版式先要定下来，这时候你需要占位图：一个 URL 塞进 `<img src>` 就出图，尺寸写在链接里，不用自己 P 图、不用注册、不用 Key。今天我亲手测了三家零注册、免 Key、0 美元的占位图接口：Lorem Picsum（给真实照片）、placehold.co（色块+文字，六种格式）、DummyImage（老牌色块，带比例和广告位预设）。统一用 600×400 测了格式、体积、固定不变、超限、错误行为，还专门测了中文文字——结论先说：**中文文字两家色块服务都坏**，placehold.co 把「你好世界」渲染成四个问号框，DummyImage 首字缺字只剩「□好世界」；要真照片、能固定同一张，选 Picsum；要线框稿上标尺寸、换格式，选 placehold.co；要 16:9 这种比例写法和 mediumrectangle 这类广告位预设，选 DummyImage，但它的 `.webp` 回的是 200 状态码加 0 字节空体，是个会让你查半天的坑。
+
+**最后核实：2026-12-30**
+
+## 前置条件（需要什么）
+
+- 一台能上网的电脑。复现只需要把链接粘进浏览器，或塞进 HTML 的 `<img src="...">`；想核对体积和状态码用终端 `curl -I` 即可。
+- 不用注册、不用绑卡、不用 API Key，这是本次横评的入选门槛，三家都满足。
+- 本次实测 2026-12-30（北京时间）完成，花费 0 美元。每家都记录了状态码、实际像素、文件体积、响应头（CORS、缓存）和错误行为；「固定不变」类结论都请求两次比对了字节哈希，中文文字都下载下来肉眼看过。
+
+## 步骤一：Lorem Picsum，给真实照片的，首选
+
+入口长这样，宽高写在路径里：
+
+```
+https://picsum.photos/600/400
+https://picsum.photos/seed/jian123/600/400
+https://picsum.photos/id/237/600/400?grayscale
+```
+
+![Lorem Picsum 官网：照片界的 Lorem Ipsum](https://jianyunyi.gv.uy/img/2026-12-30-免费占位图接口三家横评/step1.webp)
+
+实测结果：
+
+- **随机是真随机**：裸 `/600/400` 连请求两次，分别跳到 id/460 和 id/49 两张不同的照片（15,952 字节和 28,665 字节，都是 600×400 JPEG）。拿它填商品列表、头像墙，版式立刻像真的；但截图回归测试里别用裸链接，每次刷新图都换。
+- **seed 和 id 都能固定**：`/seed/jian123/600/400` 两次请求字节哈希完全一致（29,094 字节，固定落到 id/68）；`/id/237/600/400` 是那张著名的黑狗照片，42,375 字节。种子适合「每个用户/商品一张固定图」，id 适合「我就指定这张」。
+- **图库实数 993 张**：`/v2/list` 每页 100 条翻到底，10 页共 993 个不重复 id（0 到 1084，中间有缺号，所以 id 不能自己瞎编）。`/id/237/info` 回作者 André Spieker、原图 3500×2095、Unsplash 原链接——照片来自 Unsplash，真要把某张留到正式站，先去原链接确认授权，别默认占位图能商用。
+- **灰度和模糊都真**：`?grayscale` 出黑白版（39,309 字节），`?blur=5` 出模糊版而且体积降到 16,195 字节，做毛玻璃背景、骨架屏都顺手；`.webp` 后缀出 WebP（30,716 字节，比同图 JPEG 小约 28%）。只给一个数字是正方形（`/id/237/400` 出 400×400），10×10 小图和 2000×1000 大图（229,071 字节）都正常。
+- **报错老实**：不存在的 id/99999 回 404「Image does not exist」；`?blur=99` 回 400「Invalid blur amount」。缓存头 max-age=2592000（30 天）带 immutable，CORS 是 `*`，浏览器直连、canvas 取图都没问题。
+
+![Picsum 实测：原图、灰度、模糊、种子图](https://jianyunyi.gv.uy/img/2026-12-30-免费占位图接口三家横评/step2.webp)
+
+判断：只要占位图需要「看起来像真的」——产品图、博客配图、头像、Hero 背景——直接选 Picsum，记得带 seed 或 id 固定。短板：不能加文字、不能选主题（随机到什么是什么），体积比色块大一个量级，弱网演示时要有数。
+
+## 步骤二：placehold.co，色块标注最全能
+
+入口是 `宽x高` 写法，颜色、格式、文字依次往后加：
+
+```
+https://placehold.co/600x400
+https://placehold.co/600x400/2563EB/FFFFFF/png?text=Hello+World
+https://placehold.co/300x200@2x/png?text=Retina
+```
+
+实测结果：
+
+- **默认给 SVG**：裸 `/600x400` 回 SVG（3,035 字节），图上印着尺寸「600 x 400」，放大不糊；线框稿、尺寸标注场景这是最对的形态。需要位图就换后缀：同图 PNG 6,746 字节、JPG 8,659 字节、GIF 5,345 字节、WebP 4,294 字节、AVIF 2,523 字节，六种格式今天逐个验过全通；不支持的 bmp 回 404 空体，至少状态码老实。
+- **@2x 是真的翻倍**：`/300x200@2x/png` 出的实际像素是 600×400，高清屏占位不用自己算。`?text=Line+One\nLine+Two` 多行文字正常换行；`&font=roboto` 换字体有效；背景写 `transparent` 出真透明 PNG（角落像素 alpha=0 已验），叠在任何底色上都能用。
+- **超限悄悄夹值，不报错**：要 9×9，它给 10×10；要 4001×100，它给 4000×100——状态码都是 200，不看实际像素你根本发现不了。颜色写错（zzzzzz）也不报错，悄悄回退默认灰（角落像素 #DDDDDD 已验）。写自动化断言时必须断实际尺寸，不能只看 200。
+- **中文文字是坏的**：「你好世界」渲染成四个带问号的豆腐框，一个汉字都没出来（见下图）。长英文标题也会被截断：那句 66 字符的长标题只显示到「…Image Width By」，尾巴「A Lot」没了，也不换行。缓存 14 天，CORS `*`。
+
+判断：线框图、原型标注、需要 SVG/AVIF/WebP 多格式的，选 placehold.co，它是三家里功能最全的。短板：中文别用、长标题会被截、超限静默夹值——这三点写进你的使用规范里。
+
+## 步骤三：DummyImage，老牌色块，比例和预设独一份
+
+入口和 placehold.co 像，但文字参数的写法和格式细节不同：
+
+```
+https://dummyimage.com/600x400
+https://dummyimage.com/600x400/2563EB/FFFFFF.png&text=Hello+World
+https://dummyimage.com/16:9x1080
+https://dummyimage.com/mediumrectangle
+```
+
+实测结果：
+
+- **默认 PNG，体积最小**：裸 `/600x400` 回 PNG 只有 1,785 字节（不少老教程写它默认 GIF，今天实测已经是 PNG，别再抄旧说法）。同图带文字 PNG 2,405 字节、JPG 10,285 字节、GIF 3,595 字节。
+- **比例和预设是它的绝活**：`/16:9x1080` 直接算出 1920×1080（8,377 字节）；`/mediumrectangle` 出 300×250 标准广告位。做视频封面占位、广告位预留，这两种写法另外两家都没有。
+- **两个坑要记牢**：一是 `.webp` 回 **200 状态码 + 0 字节空体**，浏览器里就是一张破图，日志里还显示成功，最难查的那种；二是 `.svg` 不报错、悄悄给你 PNG（和 .png 字节完全一致），你以为拿到矢量图，其实是位图。尺寸写错（/abc）回 200 纯文本「Too small of an image!」——状态码全程不说实话，接入时自己校验 content-type 和体积。
+- **中文同样坏，但坏法不同**：「你好世界」出的是「□好世界」，后三个字正常、首字缺字。长英文标题倒是完整显示（自动缩字号塞下整句，这点比 placehold.co 强）。4000×4000 大图正常（20,098 字节）。缓存 90 天三家最长，CORS `*`。
+
+![色块占位实测：英文都行，中文两家都坏](https://jianyunyi.gv.uy/img/2026-12-30-免费占位图接口三家横评/step3.webp)
+
+判断：需要比例写法、广告位/屏幕标准预设，或者就想要最小体积的色块，选 DummyImage。短板：格式只有 PNG/JPG/GIF 三种真货，WebP 空体和 SVG 冒充 PNG 必须在代码里绕开，中文同样别用。
+
+## 注意事项、费用、坑点
+
+- **费用**：三家今天实测全部 0 美元、零注册、免 Key，也没找到付费档。但它们都是免费公共服务，没有 SLA——正式站上线前把占位图全部换成自有素材，并在发布清单里 grep 一遍这三个域名；历史上同类服务 via.placeholder.com 曾整站下线一年多（2025 年停服、2026-10-07 才恢复，今天实测它已能出图，2,328 字节），老项目里有它的链接先别急着删，验一下再说。
+- **中文文字两家都别用**：placehold.co 全是问号框，DummyImage 首字缺字。中文站点的占位标注要么用英文，要么本地生成（PIL/canvas 几行代码），别指望这两家。
+- **状态码不可信，逐家校验**：DummyImage 的 WebP 空体、错尺寸都回 200；placehold.co 超限夹值也回 200。接入任何一家，断言都要查实际像素和 content-type，别只查状态码。Picsum 是三家里报错最老实的（404/400 都给明确文本）。
+- **固定不变靠 seed/id**：Picsum 裸链接每次换图，截图测试、给客户演示前务必换成 seed 或 id 链接；色块两家 URL 即内容，天然固定。
+- **授权别想当然**：Picsum 照片来自 Unsplash，info 接口给了作者和原链接；占位阶段随便用，真要留到正式页面，逐张去原链接确认。色块图是程序生成的，授权问题基本没有，但同样建议上线前替换。
+- **适用人群**：独立开发者做原型/线框、给客户演示版式、练响应式图片加载、预留广告位。**不适用**：正式站长期热链、中文标注占位、需要主题可控的配图（Picsum 随机不可控主题）。
+
+![对照表：选哪家](https://jianyunyi.gv.uy/img/2026-12-30-免费占位图接口三家横评/step4.webp)
+
+## 来源
+
+- Lorem Picsum 官网（核实 2026-12-30）：https://picsum.photos/ ；图库清单 https://picsum.photos/v2/list ；单图信息 https://picsum.photos/id/237/info
+- placehold.co 官网（核实 2026-12-30）：https://placehold.co/
+- DummyImage 官网（核实 2026-12-30）：https://dummyimage.com/
+- 近期第三方实测（选题与交叉核对，2026-12-30 查阅）：Placeholder Image Services in 2026 https://devresourc.es/blog/placeholder-image-services ；11 Best Placeholder Image Services, Checked December 2026 https://www.lilachbullock.com/best-placeholder-image-services/ ；via.placeholder.com 恢复说明 https://tools.placeholder.com/images
+- 本文全部状态码、像素、体积、缓存头与中文渲染结论，均为 2026-12-30 本人亲手请求并下载验图，非转述。
+
+## 零注册、不绑卡，免费假数据接口三家横评 2026 年 12 月实测：做独立站原型选 DummyJSON，学 REST 选 JSONPlaceholder，灌测试库选 FakerAPI
+
+# 零注册、不绑卡，免费假数据接口三家横评 2026 年 12 月实测：做独立站原型选 DummyJSON，学 REST 选 JSONPlaceholder，灌测试库选 FakerAPI
+
+**导读**：做独立站、后台、App 原型，前端先行、后端还没影的时候，你需要一批「看起来像真的」商品、用户、订单数据把页面撑起来；自己手写 mock 数组写到第 40 行就想放弃，还练不到真实的 fetch、分页、登录流程。其实有三家零注册、免 Key、0 美元就能调的假数据接口：JSONPlaceholder（2013 年活到今天的经典博客型数据）、DummyJSON（194 件带真图的商品，还有能真登录的 JWT 流程）、FakerAPI（每次现生成最多 1,000 条随机人/地址/公司，还支持中文）。今天我亲手把三家全测了一遍：数据量逐个实数、分页搜索排序、假写入后立刻回读、登录对错密码、种子确定性、超限行为。判断很明确：做电商/后台原型选 DummyJSON，数据最像真生意；学 REST 和写教程选 JSONPlaceholder，结构最干净、十几年不变；要成百上千条随机数据灌测试库选 FakerAPI，但它的中文数据城市和国家对不齐，别直接拿去演示。另外先说清一个共同的「谎」：三家的写入全是假的——POST 回你 201 和一个新 id，什么都没存，今天我逐家回读验证过了。
+
+**最后核实：2026-12-29**
+
+## 前置条件（需要什么）
+
+- 一台能上网的电脑。复现只需要终端 `curl`，或把链接粘进浏览器看 JSON；塞进前端就是一行 `fetch(...)`。
+- 不用注册、不用绑卡、不用 API Key，这是本次横评的入选门槛，三家都满足。
+- 本次实测 2026-12-29（北京时间）完成，花费 0 美元。每家都记录了状态码、数据量、响应头（CORS、缓存、限流）和错误行为；写入类请求全部在写入后立刻回读，验它到底存没存。
+- 一个实测插曲先交代：我这条网络出口最初发 HTTPS 的 POST/DELETE 连续超时 25 秒，我一度以为服务挂了；换 HTTP 明文和重试后全部通了——是出口代理的问题，不是三家的问题。你的网络大概率没这毛病，但如果你也碰到「GET 全通、POST 超时」，先怀疑自己的代理，别急着换服务。
+
+## 步骤一：DummyJSON，数据最像真生意的，首选
+
+入口长这样，资源名自己换（products / users / carts / posts / todos / recipes / quotes / comments）：
+
+```
+https://dummyjson.com/products?limit=10&skip=10&select=title,price,rating
+https://dummyjson.com/products/search?q=phone
+https://dummyjson.com/products/category/smartphones
+```
+
+![DummyJSON 官网：免费假 REST 接口，官网自称月请求 5 亿次](https://jianyunyi.gv.uy/img/2026-12-29-免费假数据接口三家横评/step1.webp)
+
+实测结果：
+
+- **数据量实数**：products **194** 件、users **208**、carts **208**、posts **251**、todos **254**、comments **340**、quotes **1,454**、recipes **50**，categories **24** 类（smartphones 类 16 件）。默认一页回 30 条，`limit=0` 回全部；响应自带 `total/skip/limit`，分页不用自己数。
+- **商品字段像真电商**：id=1 是 Essence Mascara，price 9.99、discountPercentage 10.48、rating 2.56、stock 99，还有 sku、dimensions、warrantyInformation、reviews、returnPolicy，缩略图是它自己 CDN 上的真图（今天实测 200、WebP）。拿它做独立站列表页/详情页/购物车原型，字段基本不用自己编。
+- **查询能力三家最强**：`limit/skip/select` 分页选字段、`search?q=phone` 搜出 23 件、`sortBy=price&order=desc` 排序（最贵是 36,999.99 的 Durango）、按分类取货，全部实测有效。`?delay=1500` 能模拟慢网络（实测总耗时约 2.4 秒，含网络往返），`/http/404` 能模拟错误状态，练 loading 和报错 UI 很方便。
+- **登录是真的能走完**：用它文档给的测试账号 emilys 登录，200 回 accessToken + refreshToken（真 JWT）；带 token 调 `/auth/me` 通，不带回 401「Access Token is required」；密码写错回 400「Invalid credentials」。练 token 存储、路由守卫、401 跳转，整条链都能跑——这是另外两家没有的。
+- **假写入已验**：`POST /products/add` 回 201、id=195，再 GET /products/195 回 404「Product with id '195' not found」；`DELETE /products/1` 回 isDeleted=true 加 deletedOn 时间戳，再 GET 商品还在。演示增删改的 UI 够用，但别指望刷新后数据还在。
+- **不存在的 id** 回 404 + 明确 message，不糊弄。CORS 反射你的 Origin 并允许凭证，浏览器直连没问题；缓存头是 no-store。响应头限流值写的是 100（窗口口径没写明，别当承诺，CI 里别拿它当压测靶子）。
+
+判断：只要你的原型沾「生意」二字——商品、购物车、用户、登录——直接选 DummyJSON。短板：数据是英文的、固定 194 件商品翻来覆去就这些；它是个免费公共服务，正式产品别把用户流量压在它身上，原型验证完就换自己的后端或本地 mock。
+
+## 步骤二：JSONPlaceholder，十几年不变的经典
+
+入口：
+
+```
+https://jsonplaceholder.typicode.com/posts/1
+https://jsonplaceholder.typicode.com/posts/1/comments
+https://jsonplaceholder.typicode.com/posts?userId=1
+```
+
+实测结果：
+
+- **六类数据实数与官网一致**：posts **100**、comments **500**、albums **100**、photos **5,000**、todos **200**、users **10**。关系是真的：/posts/1/comments 正好 5 条，`posts?userId=1` 正好 10 篇。photos 的图片链接指向 picsum.photos 的种子图。
+- **假写入逐项验过**：POST /posts 回 201、id 永远是 101，再 GET /posts/101 回 404 空对象；PUT 改标题回 200 新标题，再 GET 还是原文（两次响应 SHA 一致）；DELETE 回 200 空对象，帖子还在。官方文档自己也明说「不会真的创建/删除，只是假装」。
+- **结构极简**：post 就 userId/id/title/body 四个字段，user 带嵌套 address 和 company。没有分页参数、没有搜索、没有登录，过滤只有 `?userId=1` 这种字段等值。
+- **稳定性是它的卖点**：官网自称 2013 年至今同路由同响应、月请求 1,200 亿次、免费且一直免费。响应头限流值 3,600,000，缓存 max-age=43200（12 小时），CORS 同样反射 Origin 加凭证。不存在的 id 回 404 空对象 `{}`，前端要自己判空。
+- 正文是拉丁假文（sunt aut facere…），拿去给客户演示会显得没做完；它适合的是教学和代码示例，不是产品演示。
+
+判断：学 fetch、练 CRUD、写教程、给面试题配数据，选 JSONPlaceholder——全网教程都拿它举例，你的代码十年后还能跑。做给人看的原型，它的数据太假、太薄，换 DummyJSON。
+
+## 步骤三：FakerAPI，唯一能现生成上千条的，中文数据有坑
+
+入口（`_quantity` 条数、`_seed` 种子、`_locale` 语言）：
+
+```
+https://fakerapi.it/api/v2/persons?_quantity=100&_seed=42
+https://fakerapi.it/api/v2/persons?_quantity=10&_locale=zh_CN&_seed=42
+https://fakerapi.it/api/v2/custom?_quantity=50&name=name&email=email&city=city
+```
+
+实测结果：
+
+- **现生成、量大**：persons / addresses / companies / books / products / texts / creditCards 等资源每次现造，单次上限 **1,000** 条——今天要 1,001 条，它不报错、悄悄只给 1,000（467,858 字节）。`_quantity=0` 也不报错，悄悄回默认 10 条。这两个「悄悄」要记牢，写断言时别按你请求的数量断。
+- **种子确定性成立**：同 `_seed=42` 两次请求字节完全一致（SHA 相同）；不带种子每次都不同。灌测试库、做可复现的压测数据，种子必传。
+- **custom 资源很实用**：自己拼字段（name/email/city…），回来的就是你要的形状，不用再做字段映射。
+- **中文数据对不齐，这是大坑**：`_locale=zh_CN` 名字是中文的（邱文彬、谭依琳），但地址城市是昆明、国家却写菲律宾，电话是 +595 开头，纬度 88.6（快到北极了）；英文版也一样，城市 East Trevorstad、国家 North Korea。字段各自随机、互不照应——灌库做数量测试没问题，拿去给客户演示「中国用户列表」会当场穿帮。persons 里的 image 指向 placeimg.com，今天从我的出口请求它无响应，别依赖这张图。
+- 只有生成、没有写入、没有单条 URL、没有分页；不存在的资源回 404「Resource not found」。CORS 是 `*`，缓存 no-cache，限流头写 60（窗口未写明）。官网自称免费、免注册免 token；更新日志最新一条是 2024-09-25，维护节奏明显慢于前两家，长期可用性自己掂量，重要流水线里把生成结果落盘，别每次现调。
+
+判断：需要「量」的时候选它——给数据库灌 1,000 个假用户、给列表页压测、造一批假订单。需要「像」的时候别选它，字段对不齐是硬伤。
+
+![三家数据量实测对照](https://jianyunyi.gv.uy/img/2026-12-29-免费假数据接口三家横评/step2.webp)
+
+![假写入实测：回你 201，但什么都没存](https://jianyunyi.gv.uy/img/2026-12-29-免费假数据接口三家横评/step3.webp)
+
+## 注意事项、费用、坑点
+
+- **费用**：三家今天实测全部 0 美元、零注册、免 Key。JSONPlaceholder 官网明示「免费且一直免费」；FakerAPI 官网明示「Free. Forever」；DummyJSON 官网以免费定位、没找到付费档。限流头数值（3,600,000 / 100 / 60）是响应头实测，窗口口径三家都没写明——当参考，别当 SLA。
+- **假写入是共同的谎**：POST/PUT/DELETE 全都回成功、什么都不存（DummyJSON 和 JSONPlaceholder 今天逐项回读验过）。做演示时提前跟观众/客户说清「刷新就还原」，免得被当成 bug。真需要持久化 CRUD 的练习场，三家都不行，得自己起 json-server 或用带真实数据库的练习 API。
+- **别拿公共免费服务当生产后端**：原型、教学、测试可以；正式产品把流量压上去，限流、宕机、数据被改版都找不着人。CI 里也别每次提交都打它们——把响应录下来本地回放（MSW 之类），又快又稳。
+- **断言写形状、别写死值**：DummyJSON 的商品价格、FakerAPI 的随机字段都可能变；测试里断 `typeof price === 'number'`，别断 `price === 9.99`。FakerAPI 记得带 `_seed`，不然每次跑数据都不同。
+- **隐私红线**：别把真实用户数据、真实 token 发给任何公共假数据服务，哪怕它回你一个 201。
+- **适用人群**：独立开发者做原型、前端练 fetch/分页/登录、给客户演示电商流程、灌测试库。**不适用**：需要真实持久化、需要中文拟真数据演示、需要 SLA 的正式产品。
+
+![对照表：选哪家](https://jianyunyi.gv.uy/img/2026-12-29-免费假数据接口三家横评/step4.webp)
+
+## 来源
+
+- DummyJSON 官网与文档（核实 2026-12-29）：https://dummyjson.com/ ；https://dummyjson.com/docs ；产品增删说明 https://dummyjson.com/docs/products ；登录说明 https://dummyjson.com/docs/auth
+- JSONPlaceholder 官网（核实 2026-12-29）：https://jsonplaceholder.typicode.com/
+- FakerAPI 官网与文档（核实 2026-12-29）：https://fakerapi.it/en
+- 近期第三方实测（选题与交叉核对，2026-12-29 查阅）：DEV Community《Free APIs for Testing in 2026》https://dev.to/publicapis/free-apis-for-testing-in-2026-15-fake-and-mock-json-apis-that-actually-work-312o ；Mockbird 公共 mock API 状态监测 https://mockbird.mockbird.workers.dev/status
+- 本文全部数量、状态码、响应头与假写入结论，均为 2026-12-29 本人亲手请求实测，非转述。
+
+## 零注册、不绑卡，免费头像接口三家横评 2026 年 12 月实测：做产品选 DiceBear，要字母头像选 UI Avatars，Gravatar 只配当邮箱兜底
+
+# 零注册、不绑卡，免费头像接口三家横评 2026 年 12 月实测：做产品选 DiceBear，要字母头像选 UI Avatars，Gravatar 只配当邮箱兜底
+
+**导读**：做社区、评论、聊天、独立站会员系统，用户没上传头像时你总得给个默认图——全员同一张灰色小人显得产品没做完，自己写生成逻辑又费劲。其实有三家零注册、免 Key、0 美元就能用的头像接口：DiceBear（69 种画风，种子字符串生成）、UI Avatars（姓名首字母色块）、Gravatar 生成头像（邮箱哈希生成图案/怪物/机器人）。今天我用同一组输入亲手测了三家：种子 Felix、英文名 John Doe、中文名、不存在的风格、超大尺寸。测完的判断很明确：认真做产品选 DiceBear，画风多、SVG/PNG/WebP 全有、还能自托管；只要规规矩矩的字母头像、想一行搞定，选 UI Avatars；Gravatar 的生成头像画风最老、缓存只有 5 分钟，只适合「用户填了邮箱、顺手试试他有没有 Gravatar 真头像」这一种场景。另外先说一个实测发现：两家字母头像碰到中文名，取的都是前两个字，不是姓加名最后一个字——中文产品直接套用会怪怪的，下文细说。
+
+**最后核实：2026-12-28**
+
+## 前置条件（需要什么）
+
+- 一台能上网的电脑。复现只需要终端一条 `curl`，或者把链接粘进浏览器地址栏看图；塞进网页就是一行 `<img src="...">`。
+- 不用注册、不用绑卡、不用 API Key，这是本次横评的入选门槛，三家都满足。
+- 本次实测 2026-12-28 上午（北京时间）完成，花费 0 美元。统一测试输入：种子 `Felix`、英文名 `John Doe`、中文名（三个汉字）、单字母、四词长名、不存在的风格名、超大尺寸。每家都记录了 HTTP 状态码、文件字节数、耗时、缓存头和 CORS 头；同一输入都请求了两次，验确定性（两次字节完全一致才算数）。
+
+先交代一个落选的：RoboHash（robohash.org）本来也在名单里，机器人/猫/怪物五六套画风很有名。但今天从我的网络出口请求它，全部回 **403「Your request was blocked.」**，换 User-Agent 也一样。原因未定（可能是它对机房 IP 段的拦截），我没法亲手验证就不能写成教程，所以本篇把它剔除，改测 Gravatar 的 `d=robohash`——那正是 RoboHash 的机器人画风经 Gravatar 通道给出来，今天实测是通的。你的网络能不能直连 RoboHash，自己粘链接试一次就知道。
+
+## 步骤一：DiceBear，69 种画风，唯一能自托管的
+
+入口长这样，风格名和种子自己换：
+
+```
+https://api.dicebear.com/11.x/adventurer/svg?seed=Felix
+https://api.dicebear.com/11.x/adventurer/png?seed=Felix&size=256
+```
+
+![DiceBear 官网：69 种画风，同一名字永远同一张脸](https://jianyunyi.gv.uy/img/2026-12-28-免费头像接口三家横评/step1.webp)
+
+实测结果：
+
+- **画风数是真的多**：`https://api.dicebear.com/11.x` 返回的风格列表我数过，正好 **69 种**，和官网宣传一致。同一颗种子 Felix，我抽测了 8 种（adventurer、avataaars、bottts-neutral、lorelei、pixel-art、notionists、identicon、initials），全部 200，SVG 体积 1,517–14,786 字节。
+- **确定性成立**：同一种子两次请求，SHA-256 完全一致。种子用用户 ID 就行，头像永远稳定，不用存图。
+- **格式最全**：SVG、PNG、WebP 都实测通了（官方还支持 JPG、AVIF）。256 像素的 adventurer：PNG 11,366 字节，WebP 8,072 字节，SVG 6,923 字节且任意缩放不糊——网页里优先 SVG。
+- **中文种子没问题**：种子传中文名，adventurer 正常生成（7,345 字节）。但 `initials` 风格碰到三字中文名，图里写的是**前两个字**（姓+第二个字），不是姓+最后一个字；英文名 John Doe 则规规矩矩是 JD。中文产品想用字母/汉字头像，得自己先想好取哪两个字再传，或者干脆用图形画风。
+- **不传种子**：照样 200 给一张（8,030 字节），但每次可能不同——别依赖它，种子必传。
+- **风格名写错**：回 404 + JSON 错误信息，明明白白，不会给你一张错图糊弄。
+- **CORS 是 `*`**，浏览器里能跨域 fetch；缓存头 `max-age=31919000`，约 369 天，等于永久缓存，CDN 和浏览器都省流量。
+- 耗时约 0.7–1.6 秒（经代理实测）。
+
+![同一颗种子 Felix，DiceBear 8 种画风实测对照](https://jianyunyi.gv.uy/img/2026-12-28-免费头像接口三家横评/step2.webp)
+
+判断：DiceBear 是三家里唯一「正经产品级」的——开源、有文档、七种语言的本地库、能 Docker 自托管。**但有个授权坑必须说清**：官方明示，托管的 HTTP API 只免费给**非商用**；商用要么用本地库生成、要么自托管 API（都免费）。另外 69 种画风里有 14 种是 CC BY 4.0，商用可以但要署名。做个人项目、开源项目、非商用小站，直接热链 API 没问题；做收费产品，把生成搬到自己服务器，别热链。还有个版本坑：URL 里带版本号（现在 11.x），旧的 5.x–8.x 官方已公告 2028-04-30 停服——新项目直接上 11.x，别抄网上老教程的 9.x 链接（9.x 今天还能用，但同一颗种子生成的脸和 11.x 已经不一样了，迁移等于全员换脸）。
+
+## 步骤二：UI Avatars，一行字母头像，简单到没朋友
+
+入口：
+
+```
+https://ui-avatars.com/api/?name=John+Doe&size=256
+https://ui-avatars.com/api/?name=John+Doe&size=256&rounded=true&background=0D8ABC&color=fff&bold=true
+```
+
+实测结果：
+
+- John Doe 给 **JD**，256 像素 PNG 3,271 字节；`format=svg` 给 570 字节的 SVG。两次请求字节一致，确定性成立。
+- **中文名同样取前两个字**，和 DiceBear initials 一个毛病。三字中文名图里是前两字；想要姓+名末字，自己把要显示的两个字直接当 name 传进去。
+- 单字母名、四词长名都正常出图，不报错；不传 name 也给图（64 像素默认图，229 字节）——不会破图，但也别依赖。
+- `length=1` 只取一个字母，`length=3` 取三个，都实测有效；`rounded`、`background`、`color`、`bold` 都按文档工作。
+- **尺寸上限 512**：`size=1024` 回来的还是 512 像素那张（字节和 size=512 完全一致），不报错、悄悄封顶。要大图别指望它。
+- **`background=random` 是真随机**：同一名字连请求两次，两次颜色不同、字节不同。想要「同一用户永远同色」就别用 random，默认背景色本身就是按名字定的、稳定的。
+- CORS 是 `*`；缓存 `max-age=31536000`，整整一年。耗时约 0.8–1.1 秒。
+
+判断：UI Avatars 就一件事——字母色块头像，但做得干净。后台管理系统、企业内部工具、SaaS 控制台这种「要专业、不要花哨」的场景，它比卡通脸合适得多。短板也明显：只有字母一种形态、最大 512、官网没找到明确的商用条款和限额说明（我没查到，不等于没有——商用前自己去官网确认）。它是个小服务，长期可用性没人打包票，重要产品记得加 onerror 兜底图。
+
+## 步骤三：Gravatar 生成头像，画风最老，缓存最短
+
+入口先算邮箱哈希（MD5 或 SHA-256 都行），再拼：
+
+```
+https://gravatar.com/avatar/<邮箱哈希>?d=identicon&s=256&f=y
+```
+
+`d=` 是生成画风：`identicon`（几何图案）、`monsterid`（小怪物）、`wavatar`（卡通脸）、`retro`（8 位像素脸）、`robohash`（机器人）、`mp`（灰色小人）、`blank`（透明图）；`f=y` 是强制用生成图、不查真头像；`s=` 是尺寸。
+
+实测结果（哈希取 felix@example.com 的 MD5）：
+
+- 五种生成画风全部 200，256 像素体积：retro 最小 895 字节，identicon 16,075，monsterid 16,326，wavatar 22,155，robohash 最大 29,931 字节。`mp` 给的是 JPEG（3,177 字节），其余 PNG。`d=404` 按预期回 404，可以用它判断「这邮箱有没有真头像」。
+- 两次请求字节一致，确定性成立；SHA-256 哈希也能用，但生成的图案和 MD5 的不一样——全站统一一种哈希，别混。
+- **尺寸上限 2048**：`s=4096` 回来的和 `s=2048` 是同一张（139,772 字节），悄悄封顶，和 UI Avatars 同款脾气。
+- 哈希乱写（`notahash`）也不报错，照样生成一张图案——它对输入不做校验，拼错了你也看不出来，只会发现头像和别人对不上。
+- CORS 是 `*`；但**缓存只有 `max-age=300`，5 分钟**，三家里最短。页面上头像多的时候，访客浏览器会反复回源，速度和流量都不占便宜。
+- 耗时约 0.7–1.2 秒。
+
+![UI Avatars 字母头像与 Gravatar 五种生成画风实测对照](https://jianyunyi.gv.uy/img/2026-12-28-免费头像接口三家横评/step3.webp)
+
+判断：Gravatar 生成头像的真正价值不在生成，而在**顺带查真头像**——用户填邮箱，你拼一个 Gravatar 链接，有真头像显示真头像，没有就落到你选的生成画风，一行搞定，WordPress 评论区用了十几年就是这个套路。纯粹要「生成一张默认头像」的话，它画风老、文件大、缓存短，三项全输给 DiceBear。还有隐私账要算：邮箱哈希不是匿名——MD5 能被彩虹表反查出邮箱，把用户邮箱哈希塞进公开页面 URL，等于半公开他的邮箱。介意的话，用 DiceBear 拿用户 ID 当种子，什么都不泄露。
+
+## 注意事项、费用、坑点
+
+- **费用**：三家本次实测全程 0 美元、零注册、零绑卡。DiceBear 托管 API 非商用免费、商用自托管免费；UI Avatars 和 Gravatar 没公布限额，也没承诺不限额。
+- **商用授权别跳过**：DiceBear 托管 API 商用要自托管，14 种 CC BY 画风要署名；UI Avatars 条款我没查到明确说法，商用前自己确认；Gravatar 是 Automattic 的服务，按它的开发者条款用。
+- **中文名取字**：两家字母头像都取前两个字。中文产品要么自己预处理（传姓+名末字），要么用图形画风绕开。
+- **种子别放敏感信息**：种子/名字会出现在图片 URL 里，访客和日志都看得见。用用户 ID，别用邮箱、手机号当种子；Gravatar 哈希同理能反查。
+- **悄悄封顶**：UI Avatars 封 512、Gravatar 封 2048，都不报错。拿到图自己验像素，别假设要多大有多大。
+- **版本与稳定性**：DiceBear 链接带版本号，5.x–8.x 将于 2028-04-30 停服，新项目用 11.x；RoboHash 直连今天从我的出口被 403 拦下，原因未定——免费小服务说拦就拦，重要产品一律加 onerror 兜底，或者干脆自托管/本地生成。
+- **隐私**：热链任何一家的头像，等于让访客浏览器去请求对方服务器，对方能看到访客 IP 和你展示了哪些用户。介意的话本地生成（DiceBear 有库）或下载后自己托管。
+
+![三家对照表](https://jianyunyi.gv.uy/img/2026-12-28-免费头像接口三家横评/step4.webp)
+
+## 结论：怎么选
+
+- **做社区/聊天/会员产品，要好看又稳定**：DiceBear。非商用直接热链 11.x API；商用把库或 Docker 搬到自己服务器，顺手避开 CC BY 画风或做好署名。
+- **后台/SaaS/企业工具，要专业字母头像**：UI Avatars 一行搞定；中文名先自己取好两个字再传，别用 `background=random`。
+- **评论区/邮箱注册，想顺带显示用户真头像**：Gravatar，`d=` 选 identicon 或 robohash 兜底；纯生成头像别选它。
+- **头像量小且固定**（比如团队成员页）：任选一家生成后下载自己托管，速度、隐私、稳定性全是自己的。
+
+不适合人群：需要真人照片级头像、要 SLA 保证、或者法务对授权零容忍又不想自托管的——免费接口给不了这些，老老实实让用户上传，或本地生成。
+
+## 来源
+
+- DiceBear 官网与 HTTP API 文档（69 种画风、非商用/自托管说明、限速、旧版本停服公告）：https://www.dicebear.com/integrations/http-api/ （核实日期：2026-12-28）
+- DiceBear 风格列表接口（实测数得 69 种）：https://api.dicebear.com/11.x （核实日期：2026-12-28）
+- UI Avatars 官网（参数说明）：https://ui-avatars.com/ （核实日期：2026-12-28）
+- Gravatar 开发者文档（哈希、尺寸 1–2048、生成画风列表）：https://docs.gravatar.com/sdk/images/ （核实日期：2026-12-28）
+- RoboHash（本篇落选原因：2026-12-28 从本机出口请求全部 403）：https://robohash.org/
+- 本次全部实测数据（状态码、字节、耗时、缓存头、CORS、确定性）为 2026-12-28 上午亲手 curl 验证，测试输入：种子 Felix、英文名 John Doe、中文名、单字母、四词长名、错误风格名、超大尺寸。
+
+最后核实：2026-12-28
+
+## 零注册、不绑卡，免费网站图标接口三家横评 2026 年 12 月实测：要小图用 Google，要大图和真伪判断用 icon.horse，DuckDuckGo 会回 0 字节破图
+
+# 零注册、不绑卡，免费网站图标接口三家横评 2026 年 12 月实测：要小图用 Google，要大图和真伪判断用 icon.horse，DuckDuckGo 会回 0 字节破图
+
+**导读**：做书签站、导航页、链接预览、竞品监控面板，第一件事都是给每个域名配上它自己的小图标。自己去抓每个站的 favicon 又慢又容易被拦，其实有三家零注册、免 Key、0 美元就能用的图标接口：Google 的 s2、DuckDuckGo 的 icons、icon.horse。今天我用同一组域名亲手测了三家：github.com、wikipedia.org、我自己的 jianyunyi.gv.uy，外加 example.com（真站但没图标）和一个根本不存在的域名。测完的判断很明确：只在网页里塞 16–32 像素小图标，用 Google s2，一行 `<img>` 搞定；要 128 像素以上的大图、要程序判断「这到底是不是真图标」、要跨域 fetch，用 icon.horse，它是三家里唯一有官方文档和定价页的；DuckDuckGo 尺寸最小、格式最旧，碰到没图标的真站还会回一个 0 字节的空响应让你的图片直接破掉，只适合当长缓存的备选。
+
+**最后核实：2026-12-27**
+
+## 前置条件（需要什么）
+
+- 一台能上网的电脑。复现只需要终端一条 `curl`，或者把链接粘进浏览器地址栏看图。
+- 不用注册、不用绑卡、不用 API Key，这是本次横评的入选门槛，三家都满足。
+- 本次实测 2026-12-27 上午（北京时间）完成，花费 0 美元。统一测试对象：`github.com`、`wikipedia.org`、本站 `jianyunyi.gv.uy`、`example.com`（真实存在但没有 favicon）、`this-domain-does-not-exist-xyz123.com`（不存在的域名）。每家都记录了 HTTP 状态码、实际像素尺寸、文件字节数、耗时和缓存头。
+
+先说清一个前提：Google s2 和 DuckDuckGo icons 都是**未公开接口**——官方从没发过文档、没承诺过可用性，是社区用了很多年摸出来的地址。它们今天能用，不代表明天还在，Google 随时可以改参数或关停。icon.horse 是正经对外卖的服务，有文档、有定价页、有免费档额度说明。选型时这条要算进去：图省事用前两家，就要接受「哪天突然全站图标变地球」的风险；做长期产品，icon.horse 的确定性本身就值钱。
+
+## 步骤一：Google s2，一行 img 塞小图标，但尺寸你说了不算
+
+入口长这样，把域名换成你要的：
+
+```
+https://www.google.com/s2/favicons?domain=github.com&sz=128
+```
+
+它会 301 跳转到 `t0.gstatic.com/faviconV2` 再给图。实测结果：
+
+- `github.com`：`sz=128` 也只回 **32×32**、519 字节。我把 sz 从 16 一路试到 512：16 给 16×16，32、64、128、256 全是同一张 32×32，512 反而掉回 16×16。原因很简单——GitHub 源站最大的图标就是 32，Google 不会帮你放大，sz 只是上限不是保证。
+- `wikipedia.org`：`sz=128` 回 128×128（1,294 字节），`sz=256` 回 160×160。源站有大图，它才给大图。
+- 本站 `jianyunyi.gv.uy`：128×128、2,469 字节，真图标。
+- `example.com` 和不存在的域名：**HTTP 404**，但响应体附带一张 16×16 的默认地球图（726 字节）。这意味着 `<img>` 标签里它照样显示一个小地球，不会破图；但如果你用 `fetch` 拿图、按状态码判断成败，它会被你当成失败——两种用法结论相反，先想清楚你是哪种。
+- 缓存头 `max-age=1800`，只缓存 30 分钟；没有 CORS 头，浏览器里 `fetch` 跨域拿不到，只能当 `<img>` 的 src。
+- 耗时稳定在 1 秒上下（经代理实测，含跳转）。
+
+![同一域名三家实际返回的图标对照](https://jianyunyi.gv.uy/img/2026-12-27-免费网站图标接口三家横评/step2.webp)
+
+判断：Google s2 的定位就是「小图标快速塞」。导航站、书签列表、友链墙这种 16–32 像素的场景，它最省事，默认地球图还帮你兜底不破图。但只要你需要 64 像素以上的清晰大图，它就看源站脸色，GitHub 这种大站都只给 32。
+
+## 步骤二：DuckDuckGo icons，缓存最长，坑也最阴
+
+入口：
+
+```
+https://icons.duckduckgo.com/ip3/github.com.ico
+```
+
+实测结果：
+
+- `github.com`：ICO 格式 32×32、6,518 字节——同样的 32 像素，文件是 Google 那张的 12 倍多，ICO 本来就臃肿。
+- `wikipedia.org`：ICO 48×48、2,734 字节。没有尺寸参数，给什么就是什么。
+- 本站：PNG 32×32、1,367 字节。格式不统一，有时 ICO 有时 PNG，看它抓到了什么。
+- **`example.com`：HTTP 200，响应体 0 字节。** 这是三家里最阴的一个坑：状态码是成功，内容是空的，`<img>` 直接破图，你的代码按状态码判断还会以为拿到了。真实存在但没图标的站——小站、老站、刚上线的站多的是——都会踩这个坑。
+- 不存在的域名反而规矩：HTTP 404，附 48×48 默认图。
+- 缓存头 `max-age=2592000`，整整 30 天，三家最长；同样没有 CORS 头。
+
+判断：DuckDuckGo 唯一的长处是 30 天长缓存，适合当第二备选或者给图标做兜底链的中间一环。但 0 字节这个坑决定了它不能单独用——除非你前端加了 `onerror` 换图逻辑，否则用户迟早看到一排破图图标。
+
+## 步骤三：icon.horse，唯一有文档的，图最大，还告诉你真假
+
+入口：
+
+```
+https://icon.horse/icon/github.com
+https://icon.horse/icon/github.com/128        # 指定尺寸 16–256
+https://icon.horse/icon/github.com/svg        # 也可 /ico、/128/webp
+```
+
+![icon.horse 官网：免费档 1,000 次/月，付费档 79 美元/月](https://jianyunyi.gv.uy/img/2026-12-27-免费网站图标接口三家横评/step1.webp)
+
+实测结果：
+
+- `github.com`：**256×256**、7,723 字节。它抓的是 GitHub 的 SVG 源文件（响应头 `X-Icon-Source` 直接写明来源地址），所以能给到 256 还清晰。指定 `/64` 给 64×64，`/svg` 给 959 字节的矢量图，`/128/webp` 给 WebP，四种格式都实测通了。
+- `wikipedia.org`：160×160。
+- **本站 `jianyunyi.gv.uy`：没抓到真图标，回了一张字母占位图「J」。** 这是本次实测最值得写的一条：它现抓源站时被我站的 CDN 挡了（或者抓取失败），于是按它的规则给了占位图。但它诚实——响应头 `X-Icon-Fallback: true`、`X-Icon-Confidence: 0` 明明白白告诉你「这不是真图标」。Google 和 DuckDuckGo 给你默认图时可不会出声。
+- `example.com` 和不存在的域名：HTTP 200 + 字母占位图，同样带 `X-Icon-Fallback: true`。不想要占位、宁可报错，加 `?fallback=404`，实测回 404。
+- **CORS 是 `*`**，三家里唯一能在浏览器里 `fetch` 跨域拿、还能读到 `X-Icon-*` 响应头的。做前端工具、要在 canvas 里拼图、要判断真伪，只能选它。
+- 缓存头 `max-age=86400`（1 天）加 `stale-while-revalidate=604800`（7 天）。
+- 代价是慢：热门域名 0.7–1 秒；冷门域名第一次查要现抓源站，实测本站、example.com、不存在的域名都花了 **约 10 秒**。第一次慢、之后走缓存，所以别在用户点开页面那一刻才现查冷门域名，要么预热，要么前端先占位后替换。
+- 免费档官网明示：**每月 1,000 次**，不用账号。付费档 79 美元/月、每月 10 万次。1,000 次对个人小站够用；做公开产品、图标量大的，先算好账再上，别等超额了才发现。
+
+![没图标和域名不存在时三家各回什么](https://jianyunyi.gv.uy/img/2026-12-27-免费网站图标接口三家横评/step3.webp)
+
+## 注意事项、费用、坑点
+
+- **费用**：三家本次实测全程 0 美元、零注册、零绑卡。icon.horse 免费档每月 1,000 次，超了要么等下月、要么上 79 美元/月的付费档；Google 和 DuckDuckGo 没公布限额，也没承诺不限额。
+- **未公开接口的风险**：Google s2、DuckDuckGo icons 都没有官方文档。历史上这类接口被关停、改参数的先例不少。用它们就做好兜底：前端 `onerror` 换备用源，或者三家串成一条链（Google → DuckDuckGo → icon.horse → 本地默认图）。
+- **尺寸别想当然**：`sz=128` 不等于拿到 128。Google 和 DuckDuckGo 给多大完全看源站存了多大，拿到后自己验像素再决定显示尺寸，否则 32 的图拉到 128 显示就是一团糊。
+- **0 字节和 404 附图**：DuckDuckGo 对没图标的真站回 200 + 0 字节；Google 对没图标回 404 + 默认图。两种都骗得过只看一半的判断逻辑——只看状态码会被 DuckDuckGo 骗，只看有没有图会被 Google 骗。稳妥做法是状态码和字节数一起查，或者直接用 icon.horse 的 `X-Icon-Fallback` 头。
+- **冷门域名首查慢**：icon.horse 现抓约 10 秒。批量给几百个域名配图标时，先在后台预热一轮，别让用户等。
+- **隐私**：把图标接口塞进你的网页，等于让每个访客的浏览器去请求 Google / DuckDuckGo / icon.horse，对方能看到访客 IP 和你展示了哪些域名。icon.horse 官网称无 cookie、无追踪；Google 那条就不用我多说了。介意的话，把图标下载下来自己托管——量不大时这是最干净的做法，三家都适合当「抓取工具」用一次，而不是长期热链。
+
+![三家对照表](https://jianyunyi.gv.uy/img/2026-12-27-免费网站图标接口三家横评/step4.webp)
+
+## 结论：怎么选
+
+- **网页里塞 16–32 像素小图标**（导航、书签、友链）：Google s2，一行搞定，默认地球图兜底。
+- **要大图、要 SVG、要判断真伪、要跨域 fetch、做长期产品**：icon.horse。免费档 1,000 次/月先算够不够，冷门域名记得预热。
+- **DuckDuckGo**：只当备选链的一环，靠它 30 天长缓存；单独用必踩 0 字节破图坑。
+- **图标量小且固定**（比如就几十个合作方 logo）：三家任选一家抓下来自己托管，速度、隐私、稳定性全是自己的，接口哪天关了也不受影响。这是我自己的选择。
+
+不适合人群：需要保证 SLA、图标必须 100% 是官方真图、或者每月调用量远超 1,000 次又不想付费的——免费接口给不了这些保证，老老实实自己抓取加人工核对，或者上付费档。
+
+## 来源
+
+- icon.horse 官网（免费档额度、格式与尺寸、`X-Icon-Fallback` 说明、定价）：https://icon.horse/ （核实日期：2026-12-27）
+- Google s2 favicons 接口（未公开接口，本文参数与行为均为 2026-12-27 实测）：https://www.google.com/s2/favicons?domain=github.com&sz=128
+- DuckDuckGo icons 接口（未公开接口，本文行为均为 2026-12-27 实测）：https://icons.duckduckgo.com/ip3/github.com.ico
+- 本次全部实测数据（状态码、像素、字节、耗时、缓存头）为 2026-12-27 上午亲手 curl 验证，测试域名：github.com、wikipedia.org、jianyunyi.gv.uy、example.com 及一个不存在的域名。
+
+最后核实：2026-12-27
+
+## 零注册、不绑卡，免费地理编码接口三家横评 2026 年 12 月实测：精确地址选 Nominatim，搜索框选 Photon，Open-Meteo 只配选城市
+
+# 零注册、不绑卡，免费地理编码接口三家横评 2026 年 12 月实测：精确地址选 Nominatim，搜索框选 Photon，Open-Meteo 只配选城市
+
+**导读**：做跨境站、门店定位、运费估算、天气组件，第一步都是把地址变成经纬度，或者把用户手机的坐标变回地名。Google 地理编码要绑卡计费，其实有三家零注册、免 Key、0 美元就能调：OpenStreetMap 官方的 Nominatim、komoot 的 Photon、Open-Meteo 的 Geocoding。今天我用同一组查询亲手测了三家：埃菲尔铁塔、一个美国街道门牌、武汉大学、拼错的词、同名的 Springfield、上海一个坐标的反查。测完的判断很明确：查精确地址和坐标反查用 Nominatim，但它明文禁止做搜索联想、整个应用每秒最多 1 次；搜索框边打边提示用 Photon，它容忍拼写错误，前提是带上地理偏置；Open-Meteo 只查得到城市，查地标和街道直接返回空，它的位置是天气类应用的城市选择器。
+
+**最后核实：2026-12-26**
+
+## 前置条件（需要什么）
+
+- 一台能上网的电脑，复现只需要终端一条 `curl`，或把链接粘进浏览器地址栏。
+- 不用注册、不用绑卡、不用 API Key，这是本次横评的入选门槛，三家都满足。
+- 本次实测 2026-12-26 上午（北京时间）完成，花费 0 美元。统一测试对象：`Eiffel Tower, Paris`、结构化街道地址 `1600 Amphitheatre Parkway, Mountain View`、`武汉大学`、故意拼错的 `Eifel Tower Pars`、只打一半的 `Eiff`、同名城市 `Springfield`（取前 5 条）、上海坐标 31.2304, 121.4737 的反查、大西洋 0,0 和纬度 999 两种边界情况。
+- 调 Nominatim 时请求头带了自报家门的 User-Agent（写明应用名和站点），相邻请求间隔 1.2 秒以上。原因看步骤一，这不是礼貌问题，是它的使用政策。
+
+先分清两个方向，后面不绕。正向地理编码是地址或地名换坐标，反向是坐标换地址。还要分清「查一次」和「边打边提示」：后者用户每敲一个字符就发一次请求，量级完全不同，三家对这件事的态度也完全不同。
+
+## 步骤一：Nominatim，查得最准，规矩也最严
+
+入口是 `https://nominatim.openstreetmap.org/search` 和 `/reverse`，OpenStreetMap 基金会运营，openstreetmap.org 首页搜索框用的就是它。政策页把话说得很直白：整个应用合计每秒最多 1 次请求（所有用户加起来算，不是每个访客 1 次）；必须用 User-Agent 或 Referer 自报应用名，HTTP 库的默认 UA 不算；结果要自己缓存，重复查同一个词可能被判定为故障客户端封掉；自动联想搜索明文禁止，违者封禁；长期或定时跑的脚本降到每分钟 4 次。
+
+![Nominatim 官方使用政策页](https://jianyunyi.gv.uy/img/2026-12-26-免费地理编码接口三家横评/step1.webp)
+
+本次实测：
+
+```
+curl -H 'User-Agent: 你的应用名/1.0 (https://你的站)' \
+  'https://nominatim.openstreetmap.org/search?q=Eiffel+Tower,+Paris&format=jsonv2&limit=1&addressdetails=1'
+→ HTTP 200，909 字节，约 1.48 秒
+→ Tour Eiffel，48.8582599, 2.2945006，门牌 5 Avenue Anatole France，邮编 75007
+→ address 里逐级拆好：路、区、城市、州、国家、country_code
+
+结构化查询 ?street=1600+Amphitheatre+Parkway&city=Mountain+View
+→ 793 字节，约 0.90 秒，命中 Google Building 41，37.4224858, -122.0855846，邮编 94043
+
+q=武汉大学
+→ 730 字节，约 1.06 秒，30.5373773, 114.3615350
+→ 八一路 299 号，珞珈山街道，武昌区，邮编 430072，中文地址逐级齐全
+
+q=Eifel+Tower+Pars（故意拼错两个词）
+→ HTTP 200，2 字节，空数组 []
+q=Eiff（只打一半）
+→ 第一条是德国一家叫 Strohhandel Ley & Eiff 的公司，跟铁塔没关系
+q=Springfield&limit=5
+→ 顺序：Illinois、Massachusetts、Missouri、Ohio、Oregon
+
+反查 /reverse?lat=31.2304&lon=121.4737&zoom=18
+→ 延安东路，均乐社区，南京东路街道，黄浦区，上海，邮编 200021
+反查 0,0（大西洋）和 lat=999（非法纬度）
+→ 都是 HTTP 200 + {"error":"Unable to geocode"}，29 字节
+```
+
+几个细节值得记。中文地名查得很好，武汉大学连门牌和街道都给了，地址分级是三家里最完整的。拼写容错为零，错两个字母直接空数组，这正是它不适合做搜索框的原因：用户打字过程中间状态全是「错词」。只打一半的 `Eiff` 给的是德国公司，拿它做联想会把用户带沟里。报错也不走 HTTP 状态码，海里和非法纬度都是 200 加 error 字段，代码里必须查 body。还有一个前端要命的点：本次带 Origin 头请求，响应里没有 `Access-Control-Allow-Origin`，浏览器里直接 `fetch` 会被 CORS 拦下。实际接法是走自己的后端中转，顺便在后端做 1 次/秒的全局限流和缓存，这也正好符合它的政策要求。
+
+## 步骤二：Photon，为搜索框而生，但要带偏置、别指望 SLA
+
+Photon 是 komoot 开源的地理编码器，数据同样来自 OpenStreetMap，底层是 OpenSearch，天生为边打边提示设计。公开实例在 `https://photon.komoot.io/api/` 和 `/reverse`，返回 GeoJSON。它的条款只有一句话的意思：请求量保持在合理范围可以用，量大了会被限流或直接封，不保证可用性。没有公布的数字额度，也没有 SLA，它本质上是 komoot 的演示服务器。
+
+![Photon 官方演示站，定位就是边打边搜](https://jianyunyi.gv.uy/img/2026-12-26-免费地理编码接口三家横评/step2.webp)
+
+本次实测（同一组对象）：
+
+```
+GET https://photon.komoot.io/api/?q=Eiffel+Tower,+Paris&limit=1
+→ HTTP 200，495 字节，约 3.80 秒
+→ Tour Eiffel，坐标 [2.2945006, 48.8582599]，与 Nominatim 完全一致
+→ 注意 GeoJSON 坐标顺序是 [经度, 纬度]，和平时说的 lat,lon 反着
+
+q=1600+Amphitheatre+Parkway+Mountain+View&limit=1
+→ 406 字节，约 4.65 秒，门牌和街道都对
+→ 但坐标 37.4217636, -122.084614，与 Nominatim 的建筑点差约 117 米
+
+q=Eifel+Tower+Pars&limit=3（拼错那条）
+→ 第一条是拉斯维加斯一条叫 Eifel Tower Way 的街，第二条才是 Tour Eiffel
+q=Eiff&limit=3（只打一半）
+→ 第一条是厦门鼓浪屿一家叫 Eiffl 的酒店，第二条是加拿大 Eiffel Peak
+q=Springfield&limit=5
+→ 顺序：Massachusetts、Illinois、Missouri、Ohio、Oregon
+q=Springfield&lat=39.78&lon=-89.65（带上伊利诺伊附近的偏置坐标）
+→ Illinois 的 Springfield 立刻排到第一
+
+反查上海坐标 → 西藏南路（Nominatim 给的是延安东路，同一路口两条街）
+反查 0,0 → features 空数组，42 字节
+反查 lat=999 → HTTP 400，82 字节 JSON，明确指出 lat 参数非法
+```
+
+Photon 的长处和短处都在排序上。拼错的词它能救回来，Nominatim 直接交白卷；但不带上下文时，第一条经常是字面最像的冷门结果，拉斯维加斯的街道和厦门的酒店都排在铁塔前面。解法是官方参数 `lat`/`lon` 地理偏置：把用户当前城市或地图中心传进去，Springfield 的排序当场就正了。做搜索框必须带偏置，这是我这次最实用的结论。另一个实测感受是速度和稳定性：本次 Photon 单次耗时 1.5 到 8.1 秒，明显慢于另外两家，中文查询「武汉大学」两次连接被直接断开、没拿到结果（英文和数字查询都正常，原因未定，可能是演示服务器对本次测试网络的间歇问题）。响应带 `Access-Control-Allow-Origin: *`，前端可以直接调，这一点比 Nominatim 省事；缓存头 max-age=3600。
+
+## 步骤三：Open-Meteo Geocoding，只认城市，胜在干净
+
+入口是 `https://geocoding-api.open-meteo.com/v1/search?name=...`，Open-Meteo 天气接口的配套城市搜索，数据来自 GeoNames。文档页写明免费档只限非商用、每天少于 10,000 次调用。它没有反查接口，文档里只有按名字搜索和按 ID 取详情两个端点。
+
+![Open-Meteo Geocoding API 官方文档页](https://jianyunyi.gv.uy/img/2026-12-26-免费地理编码接口三家横评/step3.webp)
+
+本次实测：
+
+```
+GET .../v1/search?name=Paris&count=5
+→ HTTP 200，1,980 字节，约 1.78 秒
+→ 第一条法国 Paris（人口 2,138,551，时区 Europe/Paris，海拔 42 米，邮编列表 75001–75020）
+→ 第二条是美国德州的 Paris（人口 24,782）
+name=Springfield&count=5
+→ 顺序：Missouri（170,188 人）、Illinois（114,394）、Massachusetts（154,341）、Ohio、Tennessee
+name=Wuhan → 武汉，30.58333, 114.26667，人口 13,739,000，时区 Asia/Shanghai
+name=武汉&language=zh → 同一条，名字和行政区全中文，342 字节
+name=Par&count=3 → 第一条 Paris，前缀匹配可用
+name=Eiffel+Tower → 没有 results 字段，只剩 generationtime_ms，29 字节
+name=1600+Amphitheatre+Parkway → 同样没有 results
+name=10115&count=3 → 只回一条：美国纽约（10115 是曼哈顿邮编；柏林也有 10115，没出现）
+name=P（单字符）和不存在的地名 → 都没有 results 字段，HTTP 200
+```
+
+它的字段是三家里对产品最友好的：人口、时区、海拔、邮编列表、行政区层级一次给齐，做城市选择器、天气组件、按城市展示本地时间，拿来就能用。中文支持也好，`language=zh` 返回全中文。边界同样清楚：地标、街道、门牌一律查不到，而且查不到时连 `results` 字段都不给，代码里要先判字段存不存在，不能直接取 `results[0]`。邮编查询有个坑：10115 只回纽约不回柏林，跨国同邮编时它不给你选，文档里的 `countryCode` 参数就是为这种场合准备的，查邮编时务必带上。响应带 CORS `*`，缓存头 max-age=86400，三家里缓存给得最大方。
+
+## 三家对照与结论
+
+![三家实测对照表（本地整理）](https://jianyunyi.gv.uy/img/2026-12-26-免费地理编码接口三家横评/step4.webp)
+
+| | Nominatim | Photon | Open-Meteo Geocoding |
+|---|---|---|---|
+| 街道门牌 | 有，支持结构化字段 | 有 | 无 |
+| 坐标反查 | 有 | 有 | 无此接口 |
+| 拼错容忍 | 无，空数组 | 有，但排序要偏置纠正 | 前缀匹配（城市名） |
+| Springfield 第一名 | Illinois | Massachusetts | Missouri |
+| 同一门牌坐标差 | 建筑点 | 与 Nominatim 差约 117 米 | — |
+| 前端直调（CORS） | 无 ACAO 头，要后端中转 | `*` | `*` |
+| 查不到时 | `[]` 或 200+error | features 空数组 | 无 results 字段 |
+| 硬限制 | 1 次/秒全应用、禁联想、须缓存 | 无公布额度，可限流封禁 | 非商用、<10,000 次/天 |
+| 本次耗时 | 约 0.9–1.5 秒 | 约 1.5–8.1 秒 | 约 1.1–1.9 秒 |
+| 花费 | 0 美元 | 0 美元 | 0 美元 |
+
+同名城市三家第一名全不一样，这一条最值得记住：Springfield 在美国有几十个，任何一家默认排第一的都未必是你的用户要的那个。产品里永远把前几条连同州名、国家一起列给用户选，或者带上用户位置做偏置，别默默取第一条就落库。
+
+我的用法建议：
+
+- **后台查精确地址、坐标反查、批量前的小规模核对**：Nominatim，走自己后端中转，全局限流 1 次/秒，结果落库缓存，页面上标注 © OpenStreetMap contributors。
+- **搜索框边打边提示**：Photon，前端直调，带 `lat`/`lon` 偏置和 300 毫秒防抖；心里清楚它是演示服务器，量起来了就自建 Photon 或换带 Key 的托管服务，接口形状不用改。
+- **城市选择器、天气和时区类组件**：Open-Meteo，人口和时区字段现成；商用前先看它的非商用条款，查邮编带 `countryCode`。
+
+注意事项与坑：
+
+- Nominatim 的 1 次/秒是整个应用的总量。把调用放在前端、每个访客各调各的，访客一多必然超限，而且 UA 自报和缓存都做不到位，这是最常见的封禁原因。
+- GeoJSON 坐标是 [经度, 纬度]。Photon 返回的顺序和 Nominatim 的 lat/lon 字段相反，混用两家时最容易把点标到海里去。
+- 反查结果是「最近的那条街」，不是门牌真值。上海同一个坐标，Nominatim 给延安东路、Photon 给西藏南路，路口附近两家都可能和实际地址差一条街，拿反查结果当收货地址要让用户确认。
+- OSM 数据的完整度因地区而异。武汉大学这种大地标没问题，小城市的新小区、乡村门牌可能缺失或只有街道级，商用前拿自己业务覆盖的城市抽查一轮。
+- 三家都是免费公共服务，没有 SLA。Nominatim 政策可随时变，Photon 明说不保证可用，Open-Meteo 免费档限非商用。把它们放在可替换的位置上，业务真跑起来后预算里留一笔自建或托管的钱。
+
+不适用人群：每天要批量清洗几万条地址的（公共实例都扛不住，自建 Nominatim 或买托管服务）；需要地址标准化到邮政投递级校验的（那是专业地址验证服务的活）；商用产品直接拿 Open-Meteo 免费档上线的（条款不允许）。
+
+## 来源（核实日期：2026-12-26）
+
+- Nominatim 官方使用政策：https://operations.osmfoundation.org/policies/nominatim/
+- Photon 官方演示站与接口说明：https://photon.komoot.io/
+- Open-Meteo Geocoding API 官方文档：https://open-meteo.com/en/docs/geocoding-api
+- 近期横评参考（2026-12-12 核实版）：https://osm-monitor.com/compare/free-geocoding-apis
+- 本次全部查询的原始响应与耗时：作者 2026-12-26 实测记录（Eiffel Tower / 1600 Amphitheatre Parkway / 武汉大学 / Springfield / 上海坐标，0 美元）
+
+## 零注册、不绑卡，免费 DoH 解析接口三家横评 2026 年 12 月实测：写代码选 Cloudflare，查问题用 Google，Quad9 根本不给 JSON
+
+# 零注册、不绑卡，免费 DoH 解析接口三家横评 2026 年 12 月实测：写代码选 Cloudflare，查问题用 Google，Quad9 根本不给 JSON
+
+**导读**：域名解析对不对、MX 记录生效没、邮件的 SPF/DKIM 配好没，出海做站和发邮件天天要查。传统办法是开终端敲 `dig`，但在浏览器里、Serverless 函数里、或者客户的电脑上，你未必有这个条件。DNS over HTTPS（DoH）把查询变成一条普通 HTTPS 请求，零注册、免 Key、0 美元。今天我亲手测了三家：Cloudflare 1.1.1.1、Google 8.8.8.8、Quad9 9.9.9.9，统一查 example.com、自家博客和一个不存在的域名。结论先说：写进代码选 Cloudflare（响应最小、报错是干净 JSON），手动排查用 Google（不用带请求头、还多一个定位参数），Quad9 没有 JSON 接口、只认 RFC 8484 二进制加 HTTP/2，它的位置在设备 DNS 设置里，不在你的代码里。
+
+**最后核实：2026-12-25**
+
+## 前置条件（需要什么）
+
+- 一台能上网的电脑。复现只需要终端一条 `curl`，或浏览器地址栏。
+- 不用注册、不用绑卡、不用 API Key，这是本次横评的入选门槛，三家都满足。
+- 本次实测 2026-12-25 上午（北京时间）完成，花费 0 美元。统一测试对象：`example.com` 的 A/MX 记录、自家站 `jianyunyi.gv.uy` 的 A 记录、一个编造的不存在域名、Quad9 官方的拦截测试域名 `isitblocked.org`，外加错误域名和 DNSSEC 两种边界情况。
+
+先分清两个概念，后面不绕：DoH 有两种格式。一种是 RFC 8484 标准二进制格式，浏览器和操作系统设 DNS 时用的就是它，人眼看不懂；另一种是 JSON 格式，`?name=example.com&type=A` 直接返回可读 JSON，写代码查记录靠它。JSON 格式没有 RFC 标准，是 Google 先做的、Cloudflare 跟着兼容。Quad9 只做前者——这是三家最大的分水岭。
+
+## 步骤一：Cloudflare 1.1.1.1，写代码的首选，但少个请求头就吃 400
+
+入口是 `https://cloudflare-dns.com/dns-query`，官方文档写明无需认证。唯一容易踩的坑：JSON 模式必须带 `accept: application/dns-json` 请求头，不带直接 HTTP 400、响应体为空，第一次调的人十有八九卡在这里。
+
+![Cloudflare 官方 DoH 文档页](https://jianyunyi.gv.uy/img/2026-12-25-免费DoH解析接口三家横评/step1.webp)
+
+本次实测：
+
+```
+curl -H 'accept: application/dns-json' \
+  'https://cloudflare-dns.com/dns-query?name=example.com&type=A'
+→ HTTP 200，251 字节，约 0.93 秒（连测三次 0.54–0.75 秒）
+→ Status 0，AD true（DNSSEC 验证通过）
+→ Answer 两条：172.66.147.243、104.20.23.154，TTL 160
+
+GET ...?name=example.com&type=MX
+→ 177 字节，Answer "0 ."（空 MX，明确表示这个域名不收邮件）
+GET ...?name=jianyunyi.gv.uy&type=A
+→ 262 字节，172.66.47.183、172.66.44.73，TTL 300，AD false
+GET ...?name=nonexistent-xyz-20261225.example&type=A
+→ HTTP 200 但 Status 3（NXDOMAIN，域名不存在）
+GET ...?name=example..com&type=A（故意写错）
+→ HTTP 400，46 字节 JSON：{"error":"Invalid query name `example..com`."}
+GET ...?name=example.com&type=A&do=1（要 DNSSEC 签名）
+→ 444 字节，多出一条 type 46 的 RRSIG 签名记录
+不带 accept 头重发第一条
+→ HTTP 400，响应体 0 字节
+```
+
+几个细节值得记。TTL 给的是缓存剩余秒数（160 而不是原始 300），说明答案是从缓存里来的——查刚改完的记录时看到旧值，先看 TTL 还剩多少，别急着怀疑配置。二进制格式我也验了：同一查询的 RFC 8484 响应只有 61 字节。响应头带 `Access-Control-Allow-Origin: *`，意味着网页前端可以直接 `fetch` 它，不需要自己的后端中转——做「域名检测工具」类页面，这是决定性的便利。
+
+## 步骤二：Google 8.8.8.8，最适合手动排查，多一个独家参数
+
+入口是 `https://dns.google/resolve`，和 Cloudflare 最大的区别：不用带任何请求头，粘贴到浏览器地址栏就能看。注意别和 `dns.google/dns-query` 搞混，后者是二进制格式。
+
+![Google 官方 DoH JSON API 文档页](https://jianyunyi.gv.uy/img/2026-12-25-免费DoH解析接口三家横评/step2.webp)
+
+本次实测（同一组对象）：
+
+```
+GET https://dns.google/resolve?name=example.com&type=A
+→ HTTP 200，296 字节，约 0.85 秒（连测三次 0.67–0.76 秒）
+→ 同样两条 A 记录，TTL 300（满值，未走缓存或刚刷新）
+→ 多一个 Comment 字段："Response from 173.245.58.162."
+GET ...?name=example.com&type=MX → 179 字节，"0 ."，与 Cloudflare 一致
+GET ...?name=jianyunyi.gv.uy&type=A → 308 字节，两条 IP 与 Cloudflare 一致
+GET 不存在域名 → HTTP 200，Status 3，与 Cloudflare 一致
+GET ...?name=example..com → HTTP 400，但返回 1,594 字节 HTML 错误页
+GET ...?do=1 → 490 字节，同样带 RRSIG 签名
+```
+
+Google 比 Cloudflare 每条多约 45 字节，多在两处：域名带尾随点（`example.com.`）和 Comment 字段——后者告诉你答案来自哪台权威服务器，排查「记录到底改到哪台 NS 上了」时是真有用。缓存头也更规矩：`Cache-Control: private, max-age=300`，Cloudflare 那边没给。报错是短板：错误域名返回一整页 HTML，代码里解析不了，只能靠 HTTP 状态码判断；Cloudflare 的 46 字节 JSON 报错明显更适合程序处理。
+
+Google 还有一个 Cloudflare 没有的参数：`edns_client_subnet`，可以伪造「我是某个地区的访客」去问权威服务器。你的站用了按地区调度的 CDN，想验证不同国家访客拿到的是不是不同 IP，这是免 Key 工具里少有的正道（本次未实测该参数的调度效果，只核对了官方文档的参数定义）。
+
+## 步骤三：Quad9 9.9.9.9，没有 JSON，而且强制 HTTP/2
+
+Quad9 是瑞士非营利基金会运营的公共 DNS，主打拦截恶意域名：钓鱼、木马、僵尸网络的域名在它这里直接解析不出来。官方三档：9.9.9.9（拦截+DNSSEC）、9.9.9.11（拦截+ECS 定位）、9.9.9.10（不拦截）。听起来很适合做安全检测，但真动手就发现它和前两家不是一类东西。
+
+![Quad9 官方服务地址与功能页](https://jianyunyi.gv.uy/img/2026-12-25-免费DoH解析接口三家横评/step3.webp)
+
+本次实测：
+
+```
+GET https://dns.quad9.net/dns-query?name=example.com&type=A
+  （带 accept: application/dns-json，照 Cloudflare 的写法）
+→ HTTP 505，147 字节，原文：
+  "This server implements RFC 8484 - DNS Queries over HTTP,
+   and requires HTTP/2 in accordance with section 5.2 of the RFC."
+改用二进制格式 + curl --http2 重试
+→ 本次测试网络经代理走 HTTP/2 超时（20 秒无响应），未验证成功
+对照组：isitblocked.org（Quad9 拦截测试域名）
+→ Cloudflare、Google 均正常解析出 74.208.236.124（两家不拦截）
+→ Quad9 按其设计应返回 NXDOMAIN，本次因上述原因未能亲手复现
+```
+
+说人话：Quad9 只提供标准二进制 DoH，没有 JSON 模式，而且强制 HTTP/2。在浏览器设置、路由器、手机「私人 DNS」里填它完全没问题，那些客户端天生支持；但你想在自己的网页或脚本里 `fetch` 一下查记录，它是最难接的一家。它的价值在「给设备当 DNS、顺带拦恶意域名」，不在「给代码当接口」。这两件事别混。
+
+## 三家对照与结论
+
+![三家实测对照表（本地整理）](https://jianyunyi.gv.uy/img/2026-12-25-免费DoH解析接口三家横评/step4.webp)
+
+| | Cloudflare | Google | Quad9 |
+|---|---|---|---|
+| JSON 接口 | 有，须带 accept 头 | 有，零请求头 | 无，仅 RFC 8484 |
+| example.com A 响应 | 251 字节 | 296 字节 | 未测通（HTTP/2） |
+| CORS（前端直调） | `*` | `*` | 未观察到 |
+| 错误域名报错 | 400 + 46 字节 JSON | 400 + 1,594 字节 HTML | — |
+| 不存在域名 | HTTP 200，Status 3 | HTTP 200，Status 3 | — |
+| 恶意域名拦截 | 无 | 无 | 有（9.9.9.9 档） |
+| 独家本事 | 响应最小 | Comment 字段 + ECS 参数 | 拦截 + 不记 IP 的隐私立场 |
+| 花费 | 0 美元 | 0 美元 | 0 美元 |
+
+我的用法建议：
+
+- **写进产品代码**（注册时校验邮箱 MX、建站工具查解析是否生效）：Cloudflare 为主、Google 为备，两家字段基本兼容，切换成本低。记住判断成败看 JSON 里的 `Status`（0 成功、3 域名不存在），不要只看 HTTP 200——不存在的域名也是 200。
+- **手动排查**（客户说邮件发不出去、记录改了没生效）：Google 地址栏直开，顺带看 Comment 是哪台权威服务器答的。
+- **给自己设备设 DNS**（防钓鱼、公共 Wi-Fi）：Quad9 9.9.9.9 或 Cloudflare 1.1.1.1，前者多一层恶意拦截，后者通常更快；这和接口选型是两回事。
+
+注意事项与坑：
+
+- DoH 查到的是递归解析器的缓存视图，不是权威记录本身。刚改完 DNS，三家都可能在 TTL 内给旧值；要确认权威值，得去域名服务商后台或查 NS 直连。
+- 免费公共解析器没有 SLA、没有公开的额度承诺（两家文档均未公布 JSON 接口的速率上限）。自家工具低频调用没问题；做成对外服务前，先想好被限流时的降级。
+- 隐私上三家立场不同：Cloudflare 承诺不记录查询 IP 并有审计，Quad9 称 IP 只在内存里停留毫秒级，Google 的临时日志保留 24–48 小时。查客户域名时心里有数。
+- 中文域名要先转 Punycode（`xn--` 开头）再查，两家 JSON 接口都不接受原始中文。
+
+不适用人群：需要批量查几万个域名的（公共解析器会限流，该自建或买服务）；需要权威区文件管理的（那是域名服务商 API 的活，不是解析器）。
+
+## 来源（核实日期：2026-12-25）
+
+- Cloudflare 官方文档《Make API requests to 1.1.1.1》：https://developers.cloudflare.com/1.1.1.1/encryption/dns-over-https/make-api-requests/
+- Google 官方文档《JSON API for DNS over HTTPS》：https://developers.google.com/speed/public-dns/docs/doh/json
+- Quad9 官方服务地址与功能页：https://www.quad9.net/service/service-addresses-and-features
+- 本次全部查询的原始响应与耗时：作者 2026-12-25 实测记录（example.com / jianyunyi.gv.uy / isitblocked.org，0 美元）
+
+## 零注册、不绑卡，免费时区接口三家横评 2026 年 12 月实测：老牌 WorldTimeAPI 已关停，换个域名就能救回旧代码
+
+# 零注册、不绑卡，免费时区接口三家横评 2026 年 12 月实测：老牌 WorldTimeAPI 已关停，换个域名就能救回旧代码
+
+**导读**：排海外客服班次、定直播开播时间、给广告排投放时段，都绕不开时差。很多老教程还在教用 WorldTimeAPI，今天亲手测下来，它已经关停了，连接直接被断开。我测了三家零注册、免 Key 的替代接口：worldtime.timezone.io、TimeAPI.io 和 AI SENSE，统一查上海、纽约、伦敦、加德满都四个城市，花费 0 美元。三家都能跑通。第一家是旧接口的平替，改个域名旧代码就能继续用；第二家响应最干净，但不给 UTC 偏移量；第三家错误提示写得最好，时区清单却只有 419 个，比另外两家少了近 180 个。还有一个意外发现：同一 IP 地址 8.8.8.8，两家给出的所在地一个是洛杉矶、一个是芝加哥。
+
+**最后核实：2026-12-24**
+
+## 前置条件（需要什么）
+
+- 一台能上网的电脑。复现只需要终端里一条 `curl`，不用装东西。
+- 不用注册、不用绑卡、不用申请 API Key，这是本次横评的入选门槛。
+- 本次实测 2026-12-24 上午 7 点 58 分（北京时间）完成。选这个时间点有个好处：上海已经是周四早上，纽约和伦敦还是周三，日期差一眼能看出来。
+- 城市一律用 IANA 时区名，比如 `Asia/Shanghai`、`America/New_York`。不要用「CST」这类缩写，CST 在中国是 UTC+8，在美国中部是 UTC-6，同一个缩写差 14 小时。
+- 加德满都是特意加的。尼泊尔是 UTC+5:45，带 45 分钟的零头，专治只按整小时算时差的代码。
+
+## 先说老牌为什么不能用了
+
+WorldTimeAPI 曾经是免费时区接口的默认选择，无数 ESP32 教程、脚本和老项目都调它。按替代站 timezone.io 的说明，它在 2026 年 2 月贴出关停通知，理由是托管和运维成本撑不起免费服务；4 月中旬之后请求开始返回错误或干脆没响应。本次实测印证了这一点：
+
+```
+GET https://worldtimeapi.org/api/timezone/Asia/Shanghai
+→ 连接被对方直接断开（Remote end closed connection），约 0.9 秒
+GET http://worldtimeapi.org/api/timezone/Asia/Shanghai
+→ 同样断开，约 0.4 秒
+```
+
+你的代码里如果还写着 `worldtimeapi.org`，现在拿到的不是报错 JSON，而是连接失败。很多程序对这种失败没有兜底，表现就是功能悄悄没了。这也是今天这篇的由来。
+
+## 步骤一：worldtime.timezone.io，旧接口平替，改域名就行
+
+timezone.io 做了一个 WorldTimeAPI 的兼容站：同样的路径、同样的 15 个字段，JSON 和 `.txt` 纯文本两种格式都在。免 Key、免注册，HTTP 和 HTTPS 都能用，老设备不用 TLS 也能调。
+
+![timezone.io 的 WorldTimeAPI 替代说明页](https://jianyunyi.gv.uy/img/2026-12-24-免费时区接口三家横评/step1.webp)
+
+本次实测：
+
+```
+GET https://worldtime.timezone.io/api/timezone/Asia/Shanghai
+→ HTTP 200，358 字节，约 0.92 秒
+→ datetime 2026-12-24T07:58:22+08:00，周四，abbreviation CST
+→ utc_offset +08:00，raw_offset 28800，dst false
+
+GET .../api/timezone/America/New_York
+→ 2026-12-23T18:58:23-05:00，周三，EST，和上海差 13 小时
+GET .../api/timezone/Europe/London
+→ 2026-12-23T23:58:24+00:00，周三，GMT
+GET .../api/timezone/Asia/Kathmandu
+→ 2026-12-24T05:43:25+05:45，45 分钟零头正确
+GET https://worldtime.timezone.io/api/timezone
+→ 597 个时区名，10,289 字节
+GET .../api/timezone/Asia/Shanghai.txt
+→ 纯文本逐行 key: value，320 字节
+GET .../api/timezone/Foo/Bar
+→ HTTP 404，{"error":"unknown location Foo/Bar"}
+GET https://worldtime.timezone.io/api/ip
+→ 按出口 IP 返回 America/Los_Angeles（本次测试网络的出口在美国西岸）
+```
+
+- **迁移成本最低。**老代码把 `worldtimeapi.org` 换成 `worldtime.timezone.io` 就能继续跑，字段一个不用改。响应里还带 `client_ip`，和旧接口一致。
+- 免 Key 的限额是每 IP 每分钟 60 次，官网明示。前端每个访客一个 IP，够用；服务器端共用一个出口 IP 高频调用，先想想会不会撞线。想要更高限额可以免费注册拿 Key，限额变成每账号每秒 5 次。
+- CORS 实测为 `*`，浏览器里可以直接调。时区清单接口带 1 小时缓存头，拉一次存本地就行。
+- 注意它和 WorldTimeAPI 没有隶属关系，是第三方做的兼容站。能救急，但长期看，你等于把依赖从一家免费服务换到另一家免费服务。重要功能建议两家互备，或者干脆用系统自带的时区库在本地算——时区换算本来就不必每次都问服务器。
+
+## 步骤二：TimeAPI.io，响应最干净，但不给偏移量
+
+TimeAPI.io 是这两年新教程里出现最多的一家。官网 FAQ 写明目前对所有人免费、还在 beta 阶段，接口下线会提前 180 天通知，将来可能出付费档，但会保留免费档。
+
+![TimeAPI.io 官网](https://jianyunyi.gv.uy/img/2026-12-24-免费时区接口三家横评/step2.webp)
+
+本次实测：
+
+```
+GET https://timeapi.io/api/time/current/zone?timeZone=Asia/Shanghai
+→ HTTP 200，230 字节，约 1.22 秒
+→ {"year":2026,"month":12,"day":24,"hour":7,"minute":58,
+   "dateTime":"2026-12-24T07:58:30.4715789",
+   "dayOfWeek":"Thursday","dstActive":false}
+GET ...?timeZone=America/New_York → 12 月 23 日 18:58，周三
+GET ...?timeZone=Europe/London    → 12 月 23 日 23:58，周三
+GET ...?timeZone=Asia/Kathmandu   → 12 月 24 日 05:43，45 分钟零头正确
+GET https://timeapi.io/api/TimeZone/availableTimeZones
+→ 597 个时区名，10,289 字节
+GET ...?timeZone=Foo/Bar → HTTP 400，"Invalid Timezone"
+GET https://timeapi.io/api/time/current/ip?ipAddress=8.8.8.8
+→ America/Los_Angeles，12 月 23 日 15:58
+```
+
+- **最大的坑：响应里没有 UTC 偏移量。**`dateTime` 是不带时区后缀的本地时间，只有 `dstActive` 一个布尔值告诉你现在是不是夏令时。只显示「纽约现在几点」没问题；但要算「上海晚上 8 点等于纽约几点」，你手里没有偏移量，只能再想办法。对比之下，另外两家都直接给 `utc_offset` 和 `raw_offset`。
+- 年月日时分秒拆开给，拼显示字符串很方便，不用自己解析。星期给英文全称，另外两家给数字。
+- 限额官网没有公布。没公布不等于没有，beta 阶段的免费服务更要留兜底。它的时区清单和第一家一模一样，597 个、字节数都相同，应该用的是同一份 IANA 数据。
+- 它的时区转换接口（POST `/api/conversion/converttimezone`）本次在我的测试环境里 25 秒超时，没有验证成功。这里要说清：我的沙箱环境发 POST 本来就不稳定，所以不能断定是对方接口的问题。要用转换功能的人，先在自己网络里试一次再决定。
+- CORS 实测为 `*`。
+
+## 步骤三：AI SENSE，错误提示最好，清单最短
+
+AI SENSE 是挪威站 aisense.no 的接口服务，时区接口是其中一组。它也做了 WorldTimeAPI 的字段兼容，但路径是自己的：`/services/v1/datetime/asia/shanghai`，大小写不敏感。
+
+![AI SENSE 时区接口文档页](https://jianyunyi.gv.uy/img/2026-12-24-免费时区接口三家横评/step3.webp)
+
+本次实测：
+
+```
+GET https://aisenseapi.com/services/v1/datetime/asia/shanghai
+→ HTTP 200，305 字节，约 1.46 秒
+→ datetime 2026-12-24T07:59:05+08:00，utc_offset +08:00，dst false
+GET .../datetime/america/new_york → 12 月 23 日 18:59，-05:00，EST
+GET .../datetime/europe/london    → 12 月 23 日 23:59，+00:00，GMT
+GET .../datetime/asia/kathmandu   → 12 月 24 日 05:44，+05:45
+GET https://aisenseapi.com/services/v1/timezones
+→ 419 个时区，20,757 字节，每条带当前 offset
+GET .../datetime/foo/bar
+→ HTTP 400，{"error":"Unknown time zone.","fix":"Put an IANA zone name..."}
+GET https://aisenseapi.com/services/v1/ip_datetime/8.8.8.8
+→ America/Chicago，12 月 23 日 17:59，-06:00
+```
+
+- **时区清单只有 419 个**，比另外两家的 597 个少了 178 个。主流城市都在，但冷门地区可能缺。响应里没有 `client_ip` 字段，官方说明里也写了这是和旧接口的唯一字段差异。
+- 错误提示是三家写得最好的：不光说错在哪，还告诉你正确写法长什么样。调试时省时间。
+- 限额官网明示全站每 IP 每天 5,000 次。只支持 HTTPS，老设备和纯 HTTP 的嵌入式场景用不了。
+- **IP 定位和 TimeAPI.io 对不上。**同一个 8.8.8.8（Google 的公共 DNS），TimeAPI.io 说洛杉矶，AI SENSE 说芝加哥，差 2 小时。8.8.8.8 是任播地址，全球多地共用，本来就没有唯一所在地，这个结果不能说谁对谁错。但它说明一件事：拿 IP 反查时区只能当参考，排班、开播这种不能错的事，不要靠 IP 猜时区，让用户自己选城市。
+
+## 三家对照与我的结论
+
+![三家实测对照表](https://jianyunyi.gv.uy/img/2026-12-24-免费时区接口三家横评/step4.webp)
+
+| | worldtime.timezone.io | TimeAPI.io | AI SENSE |
+|---|---|---|---|
+| 注册 / Key | 都不用 | 都不用 | 都不用 |
+| 上海实测 | 周四 07:58，+08:00 | 周四 07:58，无偏移字段 | 周四 07:59，+08:00 |
+| 纽约实测 | 周三 18:58，EST | 周三 18:58 | 周三 18:59，EST |
+| 时区清单 | 597 个 | 597 个 | 419 个 |
+| UTC 偏移量 | 给 | 不给 | 给 |
+| 传错时区名 | 404 JSON | 400 纯文本 | 400 JSON 带修复提示 |
+| 免费限额 | 60 次/分钟/IP（官网明示） | 未公布 | 5,000 次/天/IP（官网明示） |
+| HTTP 明文 | 支持 | 未验证 | 不支持，仅 HTTPS |
+| CORS | `*` 实测 | `*` 实测 | `*` 实测 |
+
+我的选法：
+
+- **老项目还在调 WorldTimeAPI 的，先换域名救火。**`worldtimeapi.org` 换成 `worldtime.timezone.io`，十分钟的事，字段全兼容。换完记得把失败兜底补上，这次关停就是教训。
+- **新项目只显示各地当前时间，三家随便选**，TimeAPI.io 的拆分字段拼字符串最省事。
+- **要自己算时差、排未来班次的，选给偏移量的两家**，TimeAPI.io 不给偏移量，先排除。
+- **说句实话：时区换算优先本地算。**浏览器和主流语言都内置 IANA 时区库，`Intl.DateTimeFormat` 一行就能把上海时间换成纽约时间，不依赖任何免费服务的存活。接口适合两种情况：设备本身没有可靠时钟（嵌入式、老系统），或者需要「服务器认为的现在几点」。把排班逻辑押在一家随时可能关停的免费接口上，WorldTimeAPI 已经演示过后果了。
+- 不适用人群：要精确到秒的对时（用 NTP，不要用 HTTP 接口）；要查某个未来日期的夏令时规则（这三家给的都是「现在」的偏移，未来日期请用本地时区库按日期算）。
+
+## 注意事项、费用、坑点
+
+- 费用：三家本次实测全程 0 美元，没注册、没绑卡。
+- 夏令时是时差计算的头号事故源。上海和纽约现在差 13 小时，3 月美国进入夏令时后变成 12 小时。写死「差 13 小时」的排班表，春天必错一小时。永远按时区名算，不要按固定小时数算。
+- 免费接口的存活风险要当真。WorldTimeAPI 关停、REST Countries 免 Key 版退役，都是这两年发生的事。上线前把接口地址抽成配置，准备好第二家做替补。
+- 响应里的 `abbreviation` 缩写只适合显示，不要拿来算时间。加德满都的缩写直接就是 `+0545`，上海和芝加哥都叫 CST。
+- 本次未验证：TimeAPI.io 的 POST 转换接口（测试环境超时，原因未定）；三家的商用条款细节（TimeAPI.io 官网只说目前免费、beta 阶段；另外两家官网未见商用限制说明，上生产前自己再确认一遍）。
+
+## 来源
+
+核实日期：2026-12-24。以下链接均为本次实测实际访问或引用的页面。
+
+- timezone.io WorldTimeAPI 替代说明（含关停时间线与限额）：https://www.timezone.io/docs/worldtimeapi
+- worldtime.timezone.io 接口实测：https://worldtime.timezone.io/api/timezone/Asia/Shanghai
+- TimeAPI.io 官网与 FAQ（免费、beta、180 天下线通知）：https://www.timeapi.io/home/faqs
+- TimeAPI.io 接口实测：https://timeapi.io/api/time/current/zone?timeZone=Asia/Shanghai
+- AI SENSE 时区接口文档（含 5,000 次/天限额）：https://aisense.no/time-apis
+- AI SENSE WorldTimeAPI 替代说明：https://aisense.no/worldtimeapi-alternative
+- AI SENSE 接口实测：https://aisenseapi.com/services/v1/datetime/asia/shanghai
+
+## 零注册、不绑卡，免费节假日接口三家横评 2026 年 12 月实测：美国不带州只回 1 条，中国调休三家都给不全
+
+# 零注册、不绑卡，免费节假日接口三家横评 2026 年 12 月实测：美国不带州只回 1 条，中国调休三家都给不全
+
+**导读**：做跨境生意排发货和客服班次，都要知道客户那边哪天放假。今天亲手测了三家零注册、免 Key 的节假日接口，Nager.Date、OpenHolidays、Enrico，统一查 2027 年美国、德国、英国和中国的假期，花费 0 美元。三家都能跑通，坑各不一样。Nager 覆盖 204 个国家和地区，商用却要赞助；OpenHolidays 欧洲数据最细，美国和中国直接返回空数组；Enrico 美国不带州参数只回 1 条，复测时还被对方服务器以 466 拦了下来。中国的调休和连休安排，三家没有一家能直接拿来排班。
+
+**最后核实：2026-12-23**
+
+## 前置条件（需要什么）
+
+- 一台能上网的电脑。复现只需要终端里一条 `curl`，不用装东西。
+- 不用注册、不用绑卡、不用申请 API Key，这是本次横评的入选门槛。
+- 本次实测 2026-12-23 上午（北京时间）完成，统一查 2027 年。选 2027 年有个原因，2027 年圣诞节落在周六，美国和英国都有补休规则，正好能看出三家处理周末节日的方式。
+- 先分清两个日期。节日当天和补休日（observed date）经常不是同一天。排班要的是补休日，写节日提醒要的是当天。接口给哪一个，决定了你的日历对不对。
+
+## 步骤一：Nager.Date，覆盖最广，商用要赞助
+
+Nager.Date 现在的主站叫 Nager.Holidays，官网写明 200 多个国家、无速率限制、浏览器可直连。老教程里常见的 v3 地址 `date.nager.at` 还能用，本次实测通了；项目仓库标注 v3 支持到 2027-01-31，新项目直接用 v4。
+
+![Nager.Holidays 官网 API 页：200 多个国家、无速率限制](https://jianyunyi.gv.uy/img/2026-12-23-免费节假日接口三家横评/step1.webp)
+
+本次实测：
+
+```
+GET https://nagerholidays.com/api/v4/Holidays/US/2027
+→ HTTP 200，3,036 字节，约 1.13 秒，17 条
+→ 其中 nationalHoliday=true 共 11 条，其余带州代码或属纪念日类型
+
+GET https://nagerholidays.com/api/v4/Holidays/DE/2027
+→ 19 条，全国性 9 条，州级 10 条（字段 subdivisionCodes 标明州）
+
+GET https://nagerholidays.com/api/v4/Holidays/CN/2027
+→ 6 条：元旦、春节 2 月 6 日、劳动节、端午、中秋、国庆
+→ 缺清明节。春节只有当天一条，没有连休和调休信息
+
+GET https://date.nager.at/api/v3/AvailableCountries
+→ 204 个国家和地区
+
+GET https://date.nager.at/api/v3/LongWeekend/2027/DE
+→ 4 个长周末，带 needBridgeDay 和 bridgeDays（哪天请假能拼长假）
+```
+
+三个坑要记牢。
+
+- **v4 给节日当天，v3 给补休日。**同一个美国 2027 年，v4 的圣诞节是 12 月 25 日（周六），v3 给的是 12 月 24 日（周五补休）。六月节 v4 是 6 月 19 日、v3 是 6 月 18 日，独立日 v4 是 7 月 4 日、v3 是 7 月 5 日。英国同理，v3 把圣诞节和节礼日挪到了 12 月 27、28 日。从 v3 升 v4 只改地址不改逻辑，排班表会悄悄错三天。v4 的响应里没有补休字段，补休规则要自己按国家补。
+- **商用要赞助。**官网服务条款写得清楚，Web API 可用于私人或非营利项目，商用需要有效的赞助（active sponsorship），还禁止拿它的数据做自己的节假日门户。卖货的独立站、收费工具直接白嫖，在条款上站不住。赞助金额本次没有核实，上线前去官网确认。
+- **官网说 CORS 已启用，本次实测没拿到。**带 `Origin` 头请求，GET 和 OPTIONS 两个响应里都没有 `Access-Control-Allow-Origin` 头。可能是本次网络环境的问题，也可能官网文案跑在了配置前面。前端直连前先在自己域名下验一次，服务端调用不受影响。响应带 7 天缓存头（max-age=604800），一年拉一次存本地就够了。
+- 传错国家代码返回 404 加 JSON 报错，错误处理规范。查今天是不是假期有现成接口，v3 的 `IsTodayPublicHoliday/US` 本次返回 204，表示今天（12 月 23 日）美国不放假。
+
+## 步骤二：OpenHolidays，欧洲最细，不支持的国家静默返回空数组
+
+OpenHolidays 是开放数据项目，覆盖 36 个国家，以欧洲为主，外加巴西、墨西哥、南非。公共假期和学校假期都有，这是三家里独一份。数据按 ODbL 开放数据库许可发布，商用允许，记得按许可标注来源。
+
+![OpenHolidays API 文档：支持国家列表与接口说明](https://jianyunyi.gv.uy/img/2026-12-23-免费节假日接口三家横评/step2.webp)
+
+本次实测：
+
+```
+GET https://openholidaysapi.org/PublicHolidays?countryIsoCode=DE&languageIsoCode=EN&validFrom=2027-01-01&validTo=2027-12-31
+→ HTTP 200，5,955 字节，约 1.24 秒，20 条
+→ 比 Nager 的德国多 1 条：8 月 8 日 High Festival of Peace（奥格斯堡地方节日）
+
+GET 同上，加 subdivisionCode=DE-BY（巴伐利亚）
+→ 14 条，全国性加巴伐利亚州级，过滤干净
+
+GET https://openholidaysapi.org/SchoolHolidays?countryIsoCode=DE&subdivisionCode=DE-BY&...
+→ 8 段学校假期，如圣诞假期 2026-12-24 至 2027-01-08
+
+GET 同一接口，Accept: text/calendar
+→ 直接返回 iCal 文件，可导入 Outlook、Google 日历
+
+GET countryIsoCode=US / CN / GB
+→ 全部 HTTP 200，响应体只有 []，2 字节
+```
+
+- **不支持的国家返回 200 加空数组，不报错。**美国、中国、英国都不在支持名单里，接口一声不吭给个 `[]`。代码里不做校验的话，你的日历会显示「美国全年无假期」，还查不出错。上线前先调 `/Countries` 核对覆盖名单，空数组要当异常处理。
+- 日期范围上限 1095 天（3 年），超了返回 400，报错信息写明了上限。范围查询比按年查询灵活，查一个季度不用拉整年。
+- CORS 实测通过，响应带 `Access-Control-Allow-Origin: *`，前端可以直接调。做欧洲客户的发货日历、学校假期相关的母婴和教育品类投放，它是三家里最合适的。
+- 学校假期是真优势。德国各州学校假期时间不同，巴伐利亚圣诞假期到 1 月 8 日，家里有孩子的人这段时间回复邮件明显变慢，排客服班次用得上。
+
+## 步骤三：Enrico，备选和自托管，美国必须带州参数
+
+Enrico 是斯洛伐克公司 Kayapo 维护的老服务，2012 年上线，2.0 版开源（MIT），可以装到自己服务器上。支持 60 个国家，响应里同时给节日当天和补休日，还有多语言名称。
+
+![Enrico 官网：免费服务，2.0 版开源可自托管](https://jianyunyi.gv.uy/img/2026-12-23-免费节假日接口三家横评/step3.webp)
+
+本次实测：
+
+```
+GET https://kayaposoft.com/enrico/json/v2.0/?action=getHolidaysForYear&year=2027&country=usa&holidayType=public_holiday
+→ HTTP 200，217 字节，只有 1 条：6 月 19 日六月节，observedOn 6 月 18 日
+
+GET 同上，加 region=ca（加利福尼亚）
+→ 12 条，元旦、马丁路德金日、总统日都在
+
+GET country=deu（不带州）→ 9 条全国性；region=by（巴伐利亚）→ 14 条
+GET country=gbr（不带地区）→ 5 条，圣诞节 observedOn 12 月 27 日
+GET country=chn → 7 条，含清明节，中文名齐全
+→ 每条带英文说明，如春节「3 weekdays long, 7 days in total.
+   Other weekdays are compensated with working Saturday, Sunday or both.」
+GET country=xxx → HTTP 200，响应体 {"error": "Country 'xxx' is not supported"}
+```
+
+- **美国不带州参数只回 1 条。**这是最容易踩的坑，接口不报错，数据看起来也像真的，拿去排班就是全年只避开六月节。英国不带地区回 5 条，同样不全。用 Enrico 必须按州或地区逐个查，美国 50 个州就是 50 次请求。
+- **中国数据三家里最全，仍然排不了班。**7 条含清明，说明文字写了连休总天数和调休方式，但没有给出具体哪几天连休、哪天补班。春节假期到底从哪天到哪天，接口里查不到，还是要看国务院当年通知。
+- 补休日处理是它的长处，`date` 和 `observedOn` 两个字段分开给，排班直接用 observedOn。
+- **稳定性要打问号。**第一轮十来次请求全部正常，约 1.3 秒一条；第二轮复测时服务器返回 466 和一整页 Access Forbidden 的 HTML，JSON 解析直接失败。可能是机房 IP 触发了对方防护。免费托管版没有 SLA，生产环境要么缓存兜底，要么把开源版装到自己服务器。
+- 传错国家返回 200 加 error 字段，判断成功不能只看状态码。
+
+## 三家对照与我的结论
+
+![三家实测对照表](https://jianyunyi.gv.uy/img/2026-12-23-免费节假日接口三家横评/step4.webp)
+
+| | Nager.Date v4 | OpenHolidays | Enrico |
+|---|---|---|---|
+| 注册 / Key | 都不用 | 都不用 | 都不用 |
+| 覆盖 | 204 个国家和地区 | 36 国，以欧洲为主 | 60 国 |
+| 美国 2027 | 17 条 | 不支持，返回 [] | 不带州 1 条，加州 12 条 |
+| 德国 2027 | 19 条 | 20 条，巴伐利亚 14 条 | 全国 9 条，巴伐利亚 14 条 |
+| 中国 2027 | 6 条，缺清明 | 不支持，返回 [] | 7 条，含清明，带调休说明 |
+| 周末节日 | 给当天，补休自己算 | 给当天 | 当天和补休日都给 |
+| 学校假期 | 无 | 有，按州分 | 部分国家有 |
+| 前端直连 | 官网称支持，本次未测到 CORS 头 | CORS * 实测通过 | 首轮通过，复测被 466 拦 |
+| 商用 | 需赞助 | ODbL 许可，标注来源 | 开源可自托管 |
+
+按场景选：
+
+- **全球多国排班、发货日历**：Nager v4 打底，覆盖面没对手。自己补两件事，补休规则按国家写死或查 v3 对照，商用先把赞助办了。数据一年拉一次缓存本地，别每次打开页面都请求。
+- **欧洲市场为主**：OpenHolidays。州级过滤和学校假期都现成，还能导出 iCal，商用许可也干净。先核对你的目标国家在不在 36 国名单里，空数组当报错处理。
+- **备选和自托管**：Enrico。数据口径和前两家不同，适合做交叉校验；怕托管版抽风就自己部署开源版。美国和英国记得带地区参数。
+- **中国调休**：三家都解决不了。国内仓库和客服的排班，以国务院办公厅当年通知为准，接口数据只能当节日提醒。
+- **不适用人群**：拿假期数据算工资和合同期限的业务。免费接口没有准确性承诺，Nager 条款里明说不保证可用性和准确性。这类场景用官方日历或付费数据服务。
+
+最后一条通用经验。节假日数据一年变不了几次，正确接法是服务端定时拉取后存本地，并带上版本号，接口挂了用旧数据顶着。每次请求都直连免费接口，等于把你的排班表押在别人的免费服务器上。
+
+## 来源
+
+- Nager.Holidays API 页（200 多个国家、无速率限制、v4 地址）：https://nagerholidays.com/api （核实：2026-12-23）
+- Nager.Holidays 服务条款（私人或非营利可用，商用需赞助）：https://nagerholidays.com/legal/termsofservice （核实：2026-12-23）
+- OpenHolidays API 文档（支持国家、公共假期与学校假期、iCal）：https://www.openholidaysapi.org/en/ （核实：2026-12-23）
+- Enrico 官网（免费服务、2.0 版开源）：https://kayaposoft.com/enrico/ （核实：2026-12-23）
+- 第三方横评，2026-12-15 发布，五家免费节假日接口实测对比：https://turnshift.app/blog/public-holiday-api-comparison （核实：2026-12-23）
+- 本次实测请求（2026-12-23 上午）：三家对美国、德国、英国、中国 2027 年假期的查询，Nager v3 与 v4 日期对照，OpenHolidays 不支持国家与超范围请求，Enrico 带与不带地区参数对照及第二轮 466 拦截，条数和字节数以正文所列为准。
+
+## 零注册、不绑卡，免费 IP 定位接口三家横评 2026 年 12 月实测：同一个 IP，三家报了三个城市
+
+# 零注册、不绑卡，免费 IP 定位接口三家横评 2026 年 12 月实测：同一个 IP，三家报了三个城市
+
+**一句话导读：**想给网站加「访客来自哪个国家/城市」、按地区切语言或货币，第一反应是找个免费 IP 定位接口。今天亲手测了三家零注册、免 Key 的免费接口——ip-api.com、ipwho.is、GeoJS——同一个 8.8.8.8，三家一条请求全部跑通、花费 0 美元；但结论先说在前面：**国家都对，城市各说各话**。ip-api 说弗吉尼亚州 Ashburn，ipwho.is 说加州 San Jose，GeoJS 干脆不给城市、坐标落在美国中部、还自带一个 1000 公里的精度半径。IP 定位只能信到国家/地区级，城市级拿来做展示可以，拿来做风控和定价不行。
+
+**最后核实：2026-12-22**
+
+## 前置条件（需要什么）
+
+- 一台能上网的电脑，有浏览器就行；想自己复现的话，终端里有一条 `curl` 命令就够了，不用装任何东西。
+- 不用注册、不用绑卡、不用申请 API Key——这是本次横评的入选门槛，三家都满足。
+- 花费：**0 美元**。本次实测 2026-12-22 下午（北京时间）完成，测试 IP 统一用 Google 公共 DNS 的 8.8.8.8（一个全世界都知道的 anycast 地址，正好用来看三家数据库怎么「猜」），另用阿里云 DNS 的 223.5.5.5 测中文返回。
+- 先说清一个大前提：**IP 定位不是 GPS。**它查的是数据库里这个 IP 段登记/推测的位置，机房 IP、anycast IP、运营商 NAT 出口都会让城市级结果漂移。下面三家对同一个 IP 给出三个城市，就是最直观的证据。
+
+## 步骤一：ip-api.com——字段最全，但免费档只有 HTTP、且不许商用
+
+ip-api.com 是老牌 IP 定位接口，官网首页第一行就写明：免费供非商用、无需 API Key。字段可以自己挑（`fields` 参数），还能返回 ISP、组织、AS 号，`lang=zh-CN` 直接给中文地名。
+
+![ip-api.com 官网首页：免费供非商用、无需 Key](https://jianyunyi.gv.uy/img/2026-12-22-免费IP定位接口三家横评/step1.webp)
+
+本次实测（挑字段版）：
+
+```
+GET http://ip-api.com/json/8.8.8.8?fields=status,country,regionName,city,lat,lon,timezone,isp,org,as,query
+→ HTTP 200，230 字节，约 0.65 秒
+→ United States / Virginia / Ashburn，39.03, -77.5
+→ timezone: America/New_York，isp/org: Google LLC / Google Public DNS，AS15169
+
+GET http://ip-api.com/json/223.5.5.5?lang=zh-CN
+→ 中国 / 浙江 / 杭州，30.2943, 120.1663，Asia/Shanghai
+→ isp: Hangzhou Alibaba Advertising Co，AS37963
+```
+
+- 响应只有 **230 字节**，三家里最轻——和天气接口那篇的规律一样，只返回你点名的字段。中文地名也干净：「中国 / 浙江 / 杭州」，不用自己再做映射表。
+- **最大的坑是 HTTPS。**免费端点只有 HTTP，本次实测把地址换成 `https://ip-api.com/json/8.8.8.8` 直接返回 **403**。这意味着：你的页面如果是 HTTPS（现在基本都是），浏览器会把这个 HTTP 请求当混合内容拦掉，**前端直连这条路走不通**，只能放在服务端调用。想要 HTTPS、商用和不限量，要上 Pro（官网标价年付折合 €13.3/月起）。
+- **免费档不许商用**，官网和文档都写在明面上。限额是每 IP 每分钟 45 次，响应头里有 `X-Rl`（剩余次数）和 `X-Ttl`（窗口重置秒数），本次实测带 `Origin` 头返回了 `Access-Control-Allow-Origin: *`——CORS 是通的，卡住前端的纯粹是 HTTP 这一条。
+- 服务端脚本、内部工具、个人项目用它很顺手；带广告、卖货、给客户做的项目，免费档在条款上站不住。
+
+## 步骤二：ipwho.is——免费能商用、能 HTTPS，但每天只有 1000 次
+
+第二家 ipwho.is（IPWHOIS.io）是三家里条款最干净的：官网明写免费档 1,000 次/天、无需 Key、**商用允许**，HTTPS 和 CORS 都有，前端可以直接调。
+
+![ipwho.is 官网：免费 1,000 次/天、无需 Key](https://jianyunyi.gv.uy/img/2026-12-22-免费IP定位接口三家横评/step2.webp)
+
+本次实测：
+
+```
+GET https://ipwho.is/8.8.8.8
+→ HTTP 200，670 字节，约 0.81 秒
+→ United States / California / San Jose，37.3393939, -121.8949553
+→ timezone: America/Los_Angeles，connection: AS15169 Google LLC
+→ 还带 postal 95025、calling_code 1、capital、borders、国旗 emoji 等一串字段
+
+GET https://ipwho.is/223.5.5.5?lang=zh-CN
+→ 中国 / 浙江省 / 杭州，30.2936456, 120.161422，postal 310000
+```
+
+- 同一个 8.8.8.8，它报的是加州 San Jose，和 ip-api 的弗吉尼亚 Ashburn 差了大半个美国——**两家都没「错」，anycast 地址本来就没有唯一城市**，这正是城市级 IP 定位不可靠的实证。倒是国内 IP 两家口径一致：223.5.5.5 都报杭州，坐标只差几百米。
+- 中文返回本次实测是通的（`lang=zh-CN` 给了「中国 / 浙江省 / 杭州」），但要注意：官方文档把「本地语言数据」列为付费档功能，免费档不保证。**能用是这次的实测结果，别把中文地名写成对用户的承诺**，代码里留英文兜底。
+- **限额是它唯一的硬伤：每天 1,000 次。**而且文档写明，浏览器里用 CORS 调用时，额度按域名算、不是按访客 IP 算——也就是说你整个站一天共享这 1,000 次，访客一多就见底，超了返回 429、24 小时后恢复。正确接法是服务端调用 + 缓存：同一个 IP 的定位结果一天内不会变，缓存住能省掉绝大部分请求。
+- 传错 IP（999.999.999.999）返回 JSON 报错 `{"success":false,"message":"Invalid IP address"}`，三家里错误处理最规范，前端好兜底。
+- 付费档从 $19.99/月起（60 万次/月），免费档没有 SLA。独立站、小工具想长期免费商用，这是三家里唯一一家条款和 HTTPS 都站得住的，前提是你把缓存做好、别把 1,000 次/天当无限量用。
+
+## 步骤三：GeoJS——不限量、免 Key，但城市干脆不给
+
+第三家 GeoJS 是个个人维护的免费服务，卖点写在文档里：**暂无速率限制**、HTTPS、免 Key、CORS 开放，数据来自 MaxMind GeoLite。
+
+![GeoJS 实测返回：无城市字段，精度半径 1000 公里](https://jianyunyi.gv.uy/img/2026-12-22-免费IP定位接口三家横评/step3.webp)
+
+本次实测：
+
+```
+GET https://get.geojs.io/v1/ip/geo/8.8.8.8.json
+→ HTTP 200，292 字节，约 1.04 秒
+→ {"accuracy":1000,"asn":15169,"country":"United States",
+   "latitude":"37.751","longitude":"-97.822",
+   "organization_name":"Google LLC","timezone":"America/Chicago"}
+
+GET https://get.geojs.io/v1/ip.json
+→ {"ip":"2606:54c1:1:6f::264:e6"}（查自己的出口 IP，IPv6 也认）
+```
+
+- 它对 8.8.8.8 的回答最「诚实」：**没有 city 字段**，坐标 37.751, -97.822 是美国地理中心附近，`accuracy: 1000` 明说精度半径 1000 公里。拿它做国家级判断（切语言、切货币、合规拦截）够用，城市级展示就别想了。
+- 经纬度是**字符串**（`"37.751"`），做运算前记得转数字——和 wttr.in 那篇是同一个毛病。
+- 传错 IP 返回 HTTP 404 加一整页 HTML，不是 JSON。代码里要先判状态码再解析，别直接 `.json()`。
+- 风险点和 wttr.in 一样：个人项目、没有正式商用条款（文档没明说许不许商用）、没有 SLA、没有付费档兜底，「暂无速率限制」后面跟着一句「将来可能加、会提前通知」。原型、内部工具、查自己出口 IP，它无敌顺手；**把用户看得见的功能押在它身上，挂了没处提工单**。
+
+## 三家对照与我的结论
+
+![同一 IP 三家实测对照表](https://jianyunyi.gv.uy/img/2026-12-22-免费IP定位接口三家横评/step4.webp)
+
+| | ip-api.com | ipwho.is | GeoJS |
+|---|---|---|---|
+| 注册 / Key | 都不用 | 都不用 | 都不用 |
+| 8.8.8.8 定位 | Ashburn, Virginia | San Jose, California | 无城市，美国中部坐标 |
+| 本次响应 | 230 字节 | 670 字节 | 292 字节 |
+| HTTPS 免费 | **不行**（实测 403） | 可以 | 可以 |
+| 前端直连 | 不行（混合内容被拦） | 可以（CORS 实测通过） | 可以（CORS 实测通过） |
+| 免费商用 | **不行**，仅非商用 | **可以** | 条款未明说 |
+| 限额 | 45 次/分钟/IP | 1,000 次/天（按域名共享） | 暂无公开限额 |
+| 最大坑 | HTTP + 非商用 | 额度小、必须缓存 | 无城市、无 SLA、个人项目 |
+
+按场景选，别按名气选：
+
+- **独立站、收费工具、带广告的站，想长期免费**：ipwho.is。服务端调用 + 按 IP 缓存一天，1,000 次/天对中小流量够用；量上来了再考虑付费档。中文地名留英文兜底。
+- **服务端脚本、内部工具、个人非商用项目**：ip-api.com。字段可挑、响应最轻、中文地名干净，HTTP 在服务端不是问题；记住 45 次/分钟和非商用这两条线。
+- **原型、查出口 IP、国家级粗判断**：GeoJS。不限量最省心，但只信国家字段，别信坐标精度，错误处理自己兜底。
+- **不适用人群**：拿 IP 城市做风控、定价、税务判定或合规拦截的业务——三家对同一个 IP 能报出三个城市，这类场景该买商业定位库或用用户自报信息，免费接口只能当参考信号。
+
+最后提醒一句缓存和隐私：IP 定位结果对同一个 IP 短期内不会变，**服务端缓存一天**既快又省额度；同时别忘了，你把访客 IP 发给第三方接口这件事本身要在隐私政策里交代——免费接口省的是钱，不是合规。
+
+## 来源
+
+- ip-api.com 官网与 JSON 文档（免费非商用、免 Key、45 次/分钟、免费档无 HTTPS）：https://ip-api.com/docs/api:json （核实：2026-12-22）
+- ipwho.is 文档与价格页（免费 1,000 次/天、商用允许、CORS 按域名计额）：https://ipwhois.io/documentation （核实：2026-12-22）
+- GeoJS 文档（暂无速率限制、HTTPS、数据来自 MaxMind GeoLite）：https://www.geojs.io/docs/general/ （核实：2026-12-22）
+- 本次实测请求（2026-12-22 下午）：三家对 8.8.8.8 与 223.5.5.5 的查询、ip-api 的 HTTPS 请求（403）、三家的错误 IP 请求及 CORS 头检查，响应字节数与定位结果均以正文所列为准。
+
+## 零注册、不绑卡，免费天气接口三家横评 2026 年 12 月实测：最好用的那家，免费档不许商用
+
+# 零注册、不绑卡，免费天气接口三家横评 2026 年 12 月实测：最好用的那家，免费档不许商用
+
+**一句话导读：**想在自己的站、独立站页面或小工具里加一块天气，第一反应通常是去注册一个天气 API、申请 Key、再担心免费额度。今天亲手测了三家零注册、免 Key 的免费天气接口——Open-Meteo、挪威气象局 MET Norway、wttr.in——同一座上海、同一上午，三家一条请求全部跑通、花费 0 美元；但结论有点反直觉：最好接的 Open-Meteo，免费档明确只许非商用；真正能免费商用的，是要你「自报家门」的挪威气象局。
+
+**最后核实：2026-12-21**
+
+## 前置条件（需要什么）
+
+- 一台能上网的电脑，有浏览器就行；想自己复现的话，终端里有一条 `curl` 命令就够了，不用装任何东西。
+- 不用注册、不用绑卡、不用申请 API Key——这是本次横评的入选门槛，三家都满足。
+- 花费：**0 美元**。本次实测 2026-12-21 上午（北京时间）完成，测试城市统一用上海（坐标 31.2304, 121.4737），三家各发了数条请求。
+- 先说清一个大前提：**三家给的都是天气预报模型数据，不是你楼下温度计的实测值。**同一时刻三家温度差出 2 度多是正常现象（下面有实测数字），拿来做页面展示、出行提示、物流时效提醒没问题；拿来做需要精确观测的业务（比如农业保险定损）不行。
+
+## 步骤一：Open-Meteo——最好接，但免费档只许非商用
+
+Open-Meteo 是开源天气接口，官网写明：免费供非商用、无需 API Key、支持 CORS、无广告无追踪；数据来自各国气象机构的公开模型，数据本身是 CC BY 4.0（用的时候要署名）。
+
+![Open-Meteo 官网首页](https://jianyunyi.gv.uy/img/2026-12-21-免费天气接口三家横评/step1.webp)
+
+本次实测（当前天气 + 7 天预报，一条请求）：
+
+```
+GET https://api.open-meteo.com/v1/forecast?latitude=31.2304&longitude=121.4737
+    &current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m
+    &daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max
+    &timezone=Asia/Shanghai&forecast_days=7
+→ current: 2026-12-21T07:45，-1.7°C，湿度 90%，体感 -5.1°C，风速 5.3 km/h
+→ daily 最高温: [5.5, 11.5, 13.2, 13.1, 10.1, 3.3, 5.0]（12-21 至 12-27）
+→ daily 最低温: [-2.5, -1.1, 6.7, 6.8, 2.2, -3.8, -4.3]
+→ 降水概率峰值: [0, 0, 34, 69, 74, 0, 0]%
+```
+
+- 响应只有 **988 字节**，本次约 0.91 秒，三家里最轻——因为它只返回你点名的字段，不多给一个字节。前端直连也行：带 `Origin` 头实测返回 `Access-Control-Allow-Origin: *`。
+- **坐标会被吸附到模型网格**：我传的是 31.2304, 121.4737，返回的坐标是 31.2478, 121.5。也就是说它给的是网格点预报，不是你那个门牌号的天气，城市级展示完全够用，别指望街道级精度。
+- 预报最长能拉到 **16 天**（本次实测 `forecast_days=16` 成功返回 12-21 至 01-05）。但尾巴几天的数字跳得很厉害（01-02 最高 2.0°C、01-03 最高 -1.1°C、01-04 又跳回 11.4°C），**10 天以后的预报看看就好，别写进给用户的承诺里**。逐小时数据也跑通了：3 天 72 个整点，响应 2,178 字节。
+- 只有城市名、没有坐标？它有免费地名查询接口，本次实测 `geocoding-api.open-meteo.com/v1/search?name=Shanghai` 返回 973 字节、带一天缓存头。坑在于同名城市：结果第 2、3 条是美国阿拉巴马州和北卡罗来纳州的「Shanghai」，**取第一条之前先核对国家和时区字段**，别把上海的天气查成美国小镇的。
+- 传错参数（纬度 999）返回 HTTP 400 和明确报错 `Latitude must be in range of -90 to 90°. Given: 999.0.`，三家里错误处理最规范。
+- **最大的坑是授权，不是技术。**免费接口只许非商用：官方条款的口径是个人/非营利、且不带订阅和广告的站点应用；你的站挂了广告、卖货、或这是给客户做的项目，就不在免费档范围内，要走付费档（付费档给 Key、走专用域名，接口语法不变）。用量方面官方请大家合理使用，超过每天 10,000 次请求要先联系他们。数据署名也要做：在展示天气的地方标注数据来自 Open-Meteo 并链回去。
+
+## 步骤二：MET Norway——能免费商用，但必须「自报家门」
+
+第二家是挪威气象局（MET Norway，就是 Yr 背后的机构）的官方接口。官网首页把话说得很直白：数据按 Creative Commons 许可免费使用，**包括商用**；同时首页顶部就挂着一条警告——遇到 403 先检查你的 User-Agent 头。
+
+![MET Norway 天气 API 官网：免费含商用，403 先查 User-Agent](https://jianyunyi.gv.uy/img/2026-12-21-免费天气接口三家横评/step2.webp)
+
+本次实测（compact 版，同一坐标）：
+
+```
+GET https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=31.2304&lon=121.4737
+Header: User-Agent: jianyunyi-blog/1.0 https://jianyunyi.gv.uy
+→ HTTP 200，39,669 字节，约 1.33 秒
+→ 数据更新时间 2026-12-20T23:17:58Z，共 90 个时次，
+  从 2026-12-20T23:00Z（上海 12-21 07:00）到 2026-12-30T12:00Z
+→ 首个时次：-2.3°C，湿度 89.8%，气压 1033.4 hPa，风速 2.4 m/s，
+  未来 1 小时 clearsky_day，降水 0.0 mm
+```
+
+- 预报长度约 **9 天半、90 个时次**（先逐小时、后 6 小时一档），字段给得很全，但代价是响应 39,669 字节，是 Open-Meteo 同类请求的 40 倍——它不让你挑字段，整包给你。做页面时请在服务端缓存好再下发，别让每个访客都直连拉这 40 KB。
+- **User-Agent 是硬规矩**：条款要求每条请求带上能识别你应用的名字 + 联系方式（邮箱或网站），通用或伪造的标识会被 403 甚至封禁；坐标最多保留 4 位小数；要遵守响应里的 `Expires` 头（本次实测约 30 分钟后过期），过期前别重复请求；署名写「Data from MET Norway」。说个实测插曲：本次在沙箱网络里，我故意用通用标识和 5 位小数坐标各试了一次，两次都返回了 200——但这只能说明这一次没被拦（也可能和出口网络有关），**条款和官网警告都写在明面上，不要拿自己的站去赌执法力度**，该自报就自报。
+- 一个前端直连的现实问题：**浏览器里的 `fetch` 不允许你改 User-Agent**，也就是说纯前端页面没法按条款「自报家门」。MET Norway 的正确接法是走你自己的后端或一个小代理转发，顺便把缓存也做了。这也是它排第二的原因——授权最干净，但接法比 Open-Meteo 多一层。
+- 商用口径是三家里最清楚的：免费、含商用、署名即可。你的独立站、收费小工具、带广告的博客想长期免费用天气数据，这是三家里唯一一家条款上站得住的。
+
+## 步骤三：wttr.in——一条命令看天气，但别把它当生产接口
+
+第三家 wttr.in 是个老牌开源项目（终端里 `curl wttr.in` 就能看天气），不用 Key，城市名直接写在网址里，还能出 JSON。
+
+![wttr.in 上海天气页](https://jianyunyi.gv.uy/img/2026-12-21-免费天气接口三家横评/step3.webp)
+
+本次实测：
+
+```
+GET https://wttr.in/Shanghai?format=j1
+→ HTTP 200，39,224 字节，约 1.13 秒，Cache-Control: public, max-age=600
+→ 当前：-0°C，体感 -3°C，湿度 78%，Smoky haze（烟霾），风速 8 km/h
+→ 最近地点写的是 Pootung（浦东），坐标 31.239, 121.504
+→ 3 天预报：12-21 最高 6 / 最低 -0；12-22 最高 13 / 最低 2；12-23 最高 12 / 最低 8
+```
+
+- 只要当前天气和 3 天概要，用 `format=j2`：本次实测只有 2,956 字节，比 j1 小一个数量级；j1 多出来的是每天 8 个 3 小时时次的明细。所有数值都是**字符串**（`"temp_C": "-0"`），做运算前记得转数字——还有这个 `-0`，直接显示给用户会显得很业余，自己格式化一下。
+- 一行版也跑通了：用 curl 的标识请求 `format=3` 返回 `Shanghai: ✨  +-0°C`（22 字节）；但**换成浏览器标识请求同一个地址，返回的是一整页 HTML**（11,955 字节）——它按 User-Agent 决定给你文本还是网页。脚本里写死格式参数、别依赖默认行为。
+- 传不存在的城市名返回 HTTP 500 和一句纯文本 `location not found: upstream error: opencage: invalid response`。错误处理就是这么糙，代码里要自己兜底。
+- 新鲜度是三家里最弱的：本次返回的观测时间是前一晚 10:21（PM），当前温度 -0°C、湿度 78%，和另外两家同一清晨的 -1.7°C / 90%、-2.3°C / 89.8% 明显对不上。看 12-22 的预报也一样：wttr.in 说最高 13°C、最低 2°C，Open-Meteo 说最高 11.5°C、最低 -1.1°C——**同一座城市、同一天，最低温能差 3 度**，这就是模型口径不同的真实写照。
+- 风险点：它是个人维护的开源项目，没有正式的商用条款、没有 SLA、没有付费档兜底。自己终端里查天气、写个小脚本、做原型演示，它无敌顺手；**把用户看得见的页面押在它身上，挂了你连个工单都没处提**。
+
+## 三家对照与我的结论
+
+![同一座上海三家实测对照表](https://jianyunyi.gv.uy/img/2026-12-21-免费天气接口三家横评/step4.webp)
+
+| | Open-Meteo | MET Norway | wttr.in |
+|---|---|---|---|
+| 注册 / Key | 都不用 | 都不用 | 都不用 |
+| 本次响应 | 988 字节 | 39,669 字节 | 39,224 字节（j1）/ 2,956 字节（j2） |
+| 预报长度 | 7 天（实测可到 16 天） | 约 9 天半 / 90 时次 | 3 天 |
+| 前端直连 | 可以（CORS 实测通过） | 不建议（改不了 User-Agent） | 可以（CORS 为 *） |
+| 免费商用 | **不行**，仅非商用 | **可以**，署名即可 | 无正式条款 |
+| 最大坑 | 带广告/卖货就要付费档 | 必须自报 User-Agent + 缓存 | 单人项目、无 SLA、数据偏旧 |
+
+按场景选，别按名气选：
+
+- **个人项目、无广告的博客小部件、学习练手**：Open-Meteo。字段可挑、响应最轻、文档最好，署名做好、别超量就行。
+- **独立站、收费工具、带广告的站，想长期免费**：MET Norway。走自己的后端转发 + 缓存，User-Agent 写清应用名和联系方式，署名「Data from MET Norway」。多一层代理，换来授权上睡得着。
+- **终端查天气、脚本、原型、内部小工具**：wttr.in。用 j2 别用 j1，数值转类型，错误自己兜底，别对用户承诺可用性。
+- **不适用人群**：需要精确观测值、灾害预警、或把天气写进合同承诺的业务——这三家免费接口都不该是你的唯一数据源，该买商业气象服务就买。
+
+最后提醒一句缓存：天气数据半小时到几小时才变一次，三家都给了缓存信号（MET 的 `Expires`、wttr.in 的 `max-age=600`、Open-Meteo 地名查询的 `max-age=86400`）。**自己缓存一份、定时刷新**，既快又不会把免费服务打到限流——免费的东西被用坏，通常都是被不缓存的调用打坏的。
+
+## 来源
+
+- Open-Meteo 官网与关于页（免费非商用、免 Key、CC BY 4.0）：https://open-meteo.com/en/about （核实：2026-12-21）
+- Open-Meteo 开源仓库（条款：合理使用、超 10,000 次/天先联系、商用需联系）：https://github.com/open-meteo/open-meteo （核实：2026-12-21）
+- MET Norway 天气 API 官网（免费含商用、User-Agent 警告）：https://api.met.no/ （核实：2026-12-21）
+- wttr.in 上海 JSON 接口（本次实测端点）：https://wttr.in/Shanghai?format=j1 （核实：2026-12-21）
+- 本次实测请求（2026-12-21 上午，上海坐标 31.2304, 121.4737）：Open-Meteo forecast / geocoding、MET Norway locationforecast 2.0 compact、wttr.in j1 / j2 / format=3 及三家的错误参数请求，响应字节数、温度与预报数字均以正文所列为准。
+
+## PerPay 个人支付宝收款核实：不用手机挂机，但要开放平台查账权限，10 元变 10.03 是核心
+
+# PerPay 个人支付宝收款核实：不用手机挂机，但要开放平台查账权限，10 元变 10.03 是核心
+
+**一句话导读：**个人开发者卖模板、资料、会员时，最卡的往往不是建站，而是收款——没有商户资质，个人支付宝收款码又没法自动对账。开源项目 PerPay 的解法很巧：订单金额加几分钱做唯一标识，服务器定时查支付宝流水自动匹配，再回调你的网站发货。我在 2026 年 12 月 21 日核对了它的 GitHub 仓库与官方文档，结论是原理成立、功能完整，但「免商户签约」不等于零门槛：你仍需要一个已上线、开通「账务明细查询」权限的支付宝开放平台应用。**本文未实际部署、未接入真实支付宝账号、未产生真实收款**，部署步骤按官方文档整理，风控与合规风险在文末单列。
+
+**最后核实：2026-12-21**
+
+**实测状态说明：未实测部署。**本文只核对仓库 README、配置指南与免责声明等公开文档，没有在服务器上跑起 PerPay，也没有用真实收款码收过一分钱。凡涉及查账时效、匹配成功率、账号风控的描述，均来自项目文档或社区公开说法，不能当作实测结论。
+
+## 前置条件（需要什么）
+
+- 一台装了 Docker 与 Docker Compose v2 的服务器（amd64 / arm64 均可，Windows 可用 WSL2）。正式收款还需要公网域名、HTTPS 证书和反向代理（如 Nginx）；仅本机试用可用 `http://localhost:6190`。
+- 一张支付宝收款码或经营码。这是买家实际扫的码，静态码没有订单号，这正是后面所有对账逻辑的起点。
+- 一个**已上线**且开通「账务明细查询」权限（`alipay.data.bill.accountlog.query`）的支付宝开放平台应用。这是全流程最容易卡住的一步：没有这个权限，服务器就读不到流水，自动对账无从谈起。申请细节见仓库的支付宝配置指南，个人账号能否顺利开通，文档没有承诺。
+- 接受一个前提：PerPay 是独立开源软件，**不是支付宝官方产品**。仓库免责声明写明，因使用导致的账号风控、受限、收付款异常或资金损失由使用者自行承担。
+
+## 步骤一：先搞懂它怎么对账——金额就是订单号
+
+![PerPay GitHub 仓库首页，2026-12-21 截图](https://jianyunyi.gv.uy/img/2026-12-21-perpay/step1.webp)
+
+静态收款码的死穴是：所有人扫的是同一张码，付款不带订单号，服务器不知道哪笔钱对应哪单。PerPay 的解法是把订单号「藏」进金额里：
+
+1. 你的网站创建订单，PerPay 默认在原价上加几分钱区分订单。比如商品 10.00 元，收银台显示 10.03 元，买家必须付 **10.03 元**，一分不能差。
+2. 买家扫静态码付款。PerPay 在服务器上定时读取支付宝流水，按收款账号、实际到账金额和付款时间推断对应订单——手机不需要挂机监听，这是它和老式「手机监听通知」方案最大的区别。
+3. 匹配成功后，PerPay 向订单指定的地址发送签名通知，你的网站收到回调再发货；也可以主动查单。发货前务必核对收款状态、订单号和金额。
+
+这个原理不是 PerPay 发明的，同类思路此前已有项目在用；PerPay 的长处是把整条链做成了可自部署的完整系统：原生 HMAC 签名 API、易支付 V1/V2 兼容（老站迁移方便）、单实例多网站多支付宝账号（固定/随机/按权重分配）、异常订单集中处理与人工关联、统计导出、Docker 部署与自动备份。技术栈是 Node.js 24 + TypeScript + Hono + SQLite + React，MIT 协议。
+
+## 步骤二：部署——一条命令拉 Compose，但别跳过配置
+
+官方给的起步方式是下载 Compose 模板（默认最新稳定版镜像）：
+
+```sh
+mkdir -p perpay && cd perpay
+curl -fsSLo docker-compose.yml https://raw.githubusercontent.com/Mashiro0619/PerPay/main/docker-compose.yml
+```
+
+之后按仓库文档填配置、起服务，正式环境再用反向代理把 HTTPS 转发到本机 6190 端口。要部署指定版本，应下载对应 Release 附带的 Compose 文件并按该版本文档操作，不要拿 main 分支模板配旧镜像。升级前也要先读对应版本的升级提示，文档里明确写了个别版本有旧更新服务的停用要求。
+
+真正的配置大头在支付宝侧：开放平台应用上线、开通账务明细查询权限、把收款码与账号绑进 PerPay。这一步没走通，后面全是空转。建议顺序是先确认开放平台权限能拿到，再投入时间搭站和对接。
+
+## 步骤三：对接你的网站——回调验签和幂等是底线
+
+- **优先用原生 API**：HMAC 签名，订单创建、查单、回调通知都有签名校验；已有易支付接口的老站可走 V1/V2 兼容层，改动最小。
+- **回调必须验签且幂等**：通知会退避重试，同一订单可能收到多次回调。发货逻辑要以订单号去重，重复通知不能重复发货。
+- **金额异常要有人工通道**：买家输错金额、扫旧码、重复付款时，款项可能找不到订单、甚至匹配到另一单。文档给的处理方式是让买家提供订单号和付款凭证，管理员在后台核对流水人工关联。你的售后流程里要预留这一步，别指望全自动兜底。
+- **多站多账号别误解成权限隔离**：一个实例能管多个网站和多个收款账号，适合自己名下多个小站共用；它不等于多租户系统，不要拿来给陌生人开子账号收款。
+
+## 风险与边界（先看完再决定）
+
+- **合规与风控自担**：个人收款码用于经营性收款本身就有被风控、限额、冻结的可能，PerPay 文档明确把这类后果划给使用者。流水量大了以后，个人账号的稳定性远不如正规商户通道；把它当冷启动工具可以，当长期主力收款要慎重。
+- **只支持支付宝**：微信支付不在范围内。你的买家如果主要用微信，这个方案解决不了问题。
+- **金额匹配的天然脆弱性**：对账靠金额+时间推断，不是支付平台的订单级确认。并发订单多、金额撞车、买家手误时都会产生异常单，人工对账是常态成本，不是例外。
+- **查账权限是单点**：开放平台应用权限被收回或接口变更，整条自动链就停摆。重要业务要准备降级方案，比如切回人工核对到账再发货。
+- **退款不在自动链里**：静态码收款没有原路退款通道，退款要你手动转账并自己记账，售后政策里提前写清。
+
+## 结论：适合谁，不适合谁
+
+适合：个人开发者冷启动卖数字商品（模板、资料、会员、工具订阅），订单量不大、能接受偶尔人工对账、且能拿到支付宝开放平台查账权限的人。它的价值是把「下单—扫码—对账—发货」串成自动化，省掉手机挂机和人工盯到账。
+
+不适合：需要微信收款、订单量大到金额匹配开始撞车、或对账号风控零容忍的业务。这类情况老老实实走正规商户通道或持牌聚合支付，费率换稳定性。
+
+一句话：PerPay 把个人收款的工程问题解决得相当完整，但它解决不了资质和风控问题。先确认查账权限，再谈部署。
+
+## 来源
+
+- PerPay GitHub 仓库（核实 2026-12-21）：https://github.com/Mashiro0619/PerPay
+- 支付宝配置指南与免责声明：见仓库 docs/alipay-setup.md 与 DISCLAIMER.md
+
+## HubSpot × ChatGPT 捆绑活动核实：官方是年付买一送一，网传「10 美元用一年」先别当定论
+
+# HubSpot × ChatGPT 捆绑活动核实：官方是年付买一送一，网传「10 美元用一年」先别当定论
+
+**一句话导读：**最近社群里流传一种说法：买 HubSpot Starter 月付首月 10 美元，就能换到 ChatGPT Business 标准席位 12 个月 0 美元。我在 2026 年 12 月 21 日核对了 HubSpot 官方活动页和 OpenAI 官方定价页，结论要拆成两半看：活动本身是真的，HubSpot Starter 新客户月付确实是 10 美元/席位/月；但官方写明的 ChatGPT 优惠是「年付标准席位买一送一、为期 12 个月」，不是「单席位月付 0 美元」。网传的月付 0 美元属于社区个案说法，**本文未实际购买、未绑卡、未兑换**，不能保证你照做就能拿到同样的结账结果。
+
+**最后核实：2026-12-21**
+
+**实测状态说明：未实测。**本文只核对官方公开页面与社区公开说法，没有注册 HubSpot 付费账号、没有付款、没有收到兑换邮件、没有进入 ChatGPT Business 结账页。凡涉及兑换邮件时效、结账抵扣、绑卡成败的描述，都标注为社区说法，操作前请以你自己结账页显示的金额为准。
+
+## 前置条件（需要什么）
+
+- 一个**从未有过 HubSpot 付费订阅**的账号。官方活动页明确写着活动仅限 HubSpot 新客户；已经付费过的账号不在范围内，换个邮箱重新注册是否合规，官方页面没有承诺，不要默认可以。
+- 一张能支付美元的付款方式。无论 HubSpot 首月 10 美元，还是 ChatGPT 结账页可能出现的 0 美元应付，社区说法都提到需要绑定付款方式；没有可用的美元卡或 Apple Pay，就不要开始。
+- 接受两笔自动续费的尾巴：HubSpot Starter 会按月或按年续费，ChatGPT Business 优惠期结束后也会恢复原价自动扣费。只想薅一年的人，必须在下单当天就把两个取消提醒写进日历。
+- 花费预期要分口径：官方口径下，HubSpot 年付是 7 美元/席位/月、月付是 10 美元/席位/月，ChatGPT 是年付买一送一；社区口径下，总成本被说成只有首月 10 美元。两个口径差很多，下面逐项拆。
+
+## 步骤一：先看官方活动页到底写了什么
+
+活动入口是 HubSpot 官方页 [AI Growth Bundle: HubSpot and ChatGPT](https://offers.hubspot.com/ai-growth-bundle)。2026 年 12 月 21 日打开时，页面要点只有两条：
+
+![HubSpot AI Growth Bundle 官方活动页，2026-12-21 截图](https://jianyunyi.gv.uy/img/2026-12-21-hubspot-chatgpt-bundle/step1.webp)
+
+- **ChatGPT Business 标准席位：年付订阅买一送一，为期 12 个月。**注意三个限定词：标准席位、年付、买一送一。也就是说官方设计的是团队场景——你付一个年付席位，送一个同等席位，而不是一个人免费拿一个席位。
+- **HubSpot Starter 最高 65% 折扣。**年付 7 美元/席位/月（原价 20 美元），月付 10 美元/席位/月（原价 20 美元）；1000 个 HubSpot Credits 年付口径 3.50 美元、月付口径 5 美元。页面还写了折扣适用于全部 Starter 席位、续费仍按折扣价，并包含 HubSpot 连接 ChatGPT 的连接器。
+
+这一步能确认的只有：活动存在、新客户限定、Starter 两个价格真实挂在官方页上。页面没有写活动截止日期，也没有写「月付单席位 0 美元」。
+
+## 步骤二：把 ChatGPT Business 的原价算清楚
+
+OpenAI 官方定价口径下，ChatGPT Business 标准席位是：月付 25 美元/人/月，年付折合 20 美元/人/月（年付一次性按年计费）。把官方优惠套进去算：
+
+| 场景 | 官方口径下的账 |
+|---|---|
+| 2 人团队，年付买一送一 | 付 1 个年付席位约 240 美元/年，实际可用 2 个席位，折合 10 美元/人/月 |
+| 1 人，年付 | 买一送一对单人没有意义，仍要付约 240 美元/年，送的席位闲置 |
+| 1 人，月付 | 官方优惠不覆盖月付，标准价 25 美元/月 |
+
+所以按官方条款，这个活动对**本来就想给 2 人以上团队买 ChatGPT Business**的人是实打实的五折；对只想一个人低价用的人，官方条款本身并不便宜。网传攻略的吸引力恰恰来自它声称绕开了这一点——这正是需要警惕的地方。
+
+## 步骤三：社区流传的「10 美元一年」是怎么说的
+
+社区帖子的流程大致是：从活动页注册新账号，HubSpot Starter 选**月付** 10 美元，不要选年付；付款后等一封 HubSpot 入职团队发来的兑换邮件（帖子称约 30 分钟收到，也有第三方汇总说一小时内）；点邮件里的专属链接进入 ChatGPT Business 结账，选**月付、1 个标准席位**，声称结账页会出现 25 美元推广抵扣、今日应付 0 美元，并持续 12 个月；即使应付 0 美元也要绑付款方式，帖子称直接绑卡被拒、改用 Apple Pay 成功。
+
+这段流程里，哪些能核实、哪些不能：
+
+- **能核实：**Starter 月付 10 美元、新客户限定、ChatGPT 标准席位月付原价 25 美元，都与官方页一致。
+- **不能核实（未实测）：**兑换邮件是否必达、多久到达；月付单席位结账是否真的出现 25 美元抵扣；抵扣是否连续 12 个月；绑卡被拒与 Apple Pay 成功的个案是否普遍。
+- **与官方条款的冲突点：**官方写的是年付买一送一，社区流程走的是月付单席位全额抵扣。如果这是结账系统的口径差异，它随时可能被修正；已经兑换成功的人和后来操作的人，拿到的结果可能完全不同。
+- **风险信号：**社区回复里有人称账号被直接停用，也有人追问是否必须用公司邮箱和公司地址。这些都没有官方解释。把重要工作资料只放在这类优惠账号里，风险自担。
+
+换句话说，这不是一个官方承诺的「10 美元买一年」，而是一个**官方活动 + 社区结账个案**拼出来的路径。愿意试的人，要把它当成一次可能失败的尝试：失败的代价是 HubSpot 首月 10 美元和绑卡记录，成功的收益才是后面 12 个月。
+
+## 步骤四：如果决定试，按这个顺序控制风险
+
+以下顺序是风险控制清单，不是成功保证：
+
+1. **先确认资格再付款。**账号从未有过 HubSpot 付费订阅；如果曾经付费过，就不要指望这个活动。
+2. **HubSpot 只选月付 1 个席位。**社区流程的前提是月付 10 美元；年付虽然单价 7 美元，但社区说法称年付路径下 ChatGPT 结账不适用月付抵扣、会变成付年费。两个口径不要混搭。
+3. **付款后等兑换邮件，不要重复下单。**邮件没到先查垃圾箱和注册邮箱是否一致；重复购买 Starter 只会多扣钱，不会加速邮件。
+4. **ChatGPT 结账页逐项核对再确认。**计费周期必须是月付、席位必须是 1 个标准席位、推广抵扣必须真实出现在结账明细里、今日应付必须是你能接受的数字。任何一项对不上，就停在结账页不要付款——尤其是年付选项，社区说法称年付会直接收约 240 美元。
+5. **绑卡前想清楚自动续费。**0 美元应付也要绑付款方式，意味着 12 个月后可能按 25 美元/月自动扣。绑完立刻设两个日历提醒：HubSpot 月付是否继续、ChatGPT 优惠到期前取消或续费。
+6. **不要把唯一的工作区押在这里。**重要对话和文件保持可迁移；账号若被停用或优惠被回收，你要有退路。
+
+## 结论：谁适合、谁不适合
+
+- **适合按官方条款上车的人：**2 人以上小团队，本来就打算买 ChatGPT Business 年付，同时用得上 HubSpot Starter 的 CRM。买一送一加 Starter 折扣是官方明牌优惠，账算得清。
+- **可以小额试错的人：**能接受损失 10 美元和一次绑卡、且结账页核对仔细的个人用户。试之前先接受「月付 0 美元」可能已经失效。
+- **不适合的人：**没有美元付款方式、账号曾经付费过 HubSpot、或者需要长期稳定工作区不能承受停用风险的人。对这三类人，正常订阅 ChatGPT Plus 或 Business 反而更省心。
+
+## 避坑清单
+
+- 官方优惠是**年付买一送一**，不是单人免费；看到「10 美元用一年」先问清是官方条款还是社区个案。
+- HubSpot 选月付还是年付，决定了你走的是哪条路径，不要中途改主意混搭。
+- ChatGPT 结账页没出现抵扣就不要付款，年付 240 美元是真实可能发生的误付金额。
+- 活动截止时间官方页未写明；社区图片里出现过 2026 年 12 月 31 日的说法，未经官方页确认，不要当成确切期限，也不要因此仓促绑卡。
+- 两个订阅、两个续费日，取消提醒要在下单当天就设好。
+
+## 常见问题
+
+**问：本文作者亲自兑换成功了吗？**
+答：没有。本文未实际购买、未绑卡、未兑换，所有兑换环节均为社区说法标注。官方部分只核对了 HubSpot 活动页与 OpenAI 定价口径。
+
+**问：HubSpot Starter 月付 10 美元是真的吗？**
+答：2026 年 12 月 21 日官方活动页确实挂着月付 10 美元/席位/月（原价 20 美元）、年付 7 美元/席位/月，仅限新客户。
+
+**问：ChatGPT Business 标准席位原价多少？**
+答：OpenAI 官方口径为月付 25 美元/人/月、年付折合 20 美元/人/月。
+
+**问：如果结账页没有 0 美元怎么办？**
+答：停下来不要付款。没有抵扣时，月付是 25 美元/月、年付约 240 美元/年，这已经不是你预期的交易。
+
+## 来源
+
+- HubSpot 官方活动页（2026-12-21 核实）：https://offers.hubspot.com/ai-growth-bundle
+- OpenAI ChatGPT Business 定价与席位说明（官方帮助页口径）：https://help.openai.com/en/articles/8792536-managing-billing-and-seats-in-chatgpt-business
+- 社区流传流程出处（个案说法，未实测）：https://x.com/gaoyy9/status/2134922062066282745
 
 ## 预算 VPS「首年价」陷阱三家横评 2026 年 12 月实测：4.95 美元的机器，续费翻倍；12.75 美元的机器，美国机房要再加 10 美元
 
@@ -46,6 +1474,8 @@
 - **口碑样本很薄。**Trustpilot 今天显示 3.9 分、44 条评论，且页面标注近 12 个月 0 条新评论；5 星占 86%，但样本小、又旧，参考价值有限，别把 3.9 当成「口碑好」。
 
 适合谁：能接受德国机房、要大磁盘和不限量带宽、自己会运维的人——4GB/300GB SSD/不限量，24 个月总账 $12.75×24+$10 = **$316**，同配置三家里磁盘和带宽给得最慷慨。不适合：必须美国机房（24 个月 $556，优势全没了）、需要退款兜底、或想先试后买的人。
+
+> **推广链接（联盟披露见文末）：**能接受德国机房和无退款、想看 HostNoc 官方 Linux VPS 配置的，可从这里进入：[查看 HostNoc Linux VPS 官方页](https://www.awin1.com/cread.php?awinmid=79976&awinaffid=3172113&clickref=gvuy-budget-vps-20261221&ued=https%3A%2F%2Fwww.hostnoc.com%2Flinux-vps-hosting%2F)。下单前先核安装费、机房加价和续费价，美国机房另加 $10/月。
 
 ## 步骤二：Hostwinds——非托管价不玩首年游戏，但同配置就是贵
 
@@ -106,7 +1536,7 @@ AccuWeb 官网今天在云端浏览器里三次被 Cloudflare 人机验证循环
 - 本次**没有买机**：三家的实际性能、网络质量、超售程度、客服水平均未验证，文中所有结论只基于官网价格与条款。谁的机器跑得快，本文不下结论。
 - HostNoc 的 25% OFF 无截止日期、续费价未标注；AccuWeb 续费价随计费周期变化（文中为 24 个月期，月付续费更高，第三方记录 Edge 月付续费 $15.99）；Hostwinds 安装费/机房加价被登录墙挡住未核实，托管首周期折扣今天官网未显示。
 - 价格均为美元，未含税；税费以下单结账页为准。
-- 披露：本文作者与 HostNoc 有联盟推广关系（Awin），但中文版不挂推广链接，上文硬伤（不退款、美国机房加价、口碑样本薄）均按官网与公开页面如实写。
+- 披露：本文作者与 HostNoc 有联盟推广关系（Awin），中文版挂有推广链接（见上文推广链接框），通过链接购买作者可能获得佣金、你不额外付费；上文硬伤（不退款、美国机房加价、口碑样本薄）均按官网与公开页面如实写。
 
 ## 来源
 
