@@ -59,7 +59,7 @@ export default async function CategoryPage({
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: `${cat.name} · 出海实操教程`,
-    description: `${cat.name}实测教程 ${posts.length} 篇，每篇亲手实测，配真实封面、标题、日期和分步截图。`,
+    description: `${cat.name}实测教程 ${posts.length} 篇，可按发布日期浏览。`,
     url: canonical,
     isPartOf: {
       '@type': 'WebSite',
@@ -104,7 +104,7 @@ export default async function CategoryPage({
           {cat.name}
         </h1>
         <p className="lp-sub">
-          {cat.name}实测教程共 {posts.length} 篇，每篇都亲手实测，配真实封面、标题、日期和分步截图，照着做就能办成。
+          {cat.name}实测教程共 {posts.length} 篇，可按发布日期浏览。
         </p>
       </section>
       <section className="lp-intro" aria-label="分类导读">

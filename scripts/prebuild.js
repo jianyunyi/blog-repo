@@ -316,9 +316,10 @@ async function main() {
 
     // cover: first markdown image, else the generated cover in assets/img/covers/
     const firstImg = text.match(/!\[[^\]]*\]\(([^)]+)\)/);
-    let cover;
-    if (firstImg) cover = routeImg(firstImg[1]);
-    else cover = `/img/covers/${slug}.webp`;
+    const generatedCover = '/img/covers/' + slug + '.webp';
+    const cover = firstImg
+      ? routeImg(firstImg[1])
+      : fs.existsSync(path.join(PUB, generatedCover)) ? generatedCover : undefined;
 
     // every body image, for dimension collection
     const bodyImgs = [...text.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map((x) => routeImg(x[1]));
@@ -352,7 +353,7 @@ async function main() {
   // validate covers + body images exist among the reused WebP files
   const missing = [];
   for (const a of articles) {
-    if (!fs.existsSync(path.join(PUB, a.cover))) missing.push(a.cover);
+    if (a.cover && !fs.existsSync(path.join(PUB, a.cover))) missing.push(a.cover);
     for (const p of a.bodyImgs) {
       if (!fs.existsSync(path.join(PUB, p))) missing.push(p);
     }
@@ -368,6 +369,7 @@ async function main() {
   const thumbsDir = path.join(PUB, 'img', 'thumbs');
   fs.mkdirSync(thumbsDir, { recursive: true });
   for (const a of articles) {
+    if (!a.cover) continue;
     thumbJobs.push({
       src: path.join(PUB, a.cover),
       out: path.join(thumbsDir, a.slug + '.webp'),
@@ -388,7 +390,7 @@ async function main() {
   }
 
   /* 6. dimensions for cover + all body images (for width/height attrs → no CLS) */
-  const allImgs = [...new Set([...articles.flatMap((a) => [a.cover, ...a.bodyImgs])])];
+  const allImgs = [...new Set([...articles.flatMap((a) => [...(a.cover ? [a.cover] : []), ...a.bodyImgs])])];
   try {
     const sharp = require('sharp');
     for (const p of allImgs) {
@@ -402,6 +404,7 @@ async function main() {
 
   // thumb dims = resized cover dims (aspect preserved)
   for (const a of articles) {
+    if (!a.cover) continue;
     const [w, h] = imgDims[a.cover];
     if (w > THUMB_WIDTH) {
       a.thumbSize = [THUMB_WIDTH, Math.round((h * THUMB_WIDTH) / w)];

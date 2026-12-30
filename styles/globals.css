@@ -773,3 +773,29 @@ section.lp-cat h2.lp-cat-name::before {
   html, body { overflow-x: clip; }
   main { overflow-x: clip; }
 }
+
+/* Keep the homepage's night green and mint in the existing hero and cards. */
+.home-page .hero {
+  --hero-bg: #101820;
+  --hero-text: #f3faf8;
+  --accent: #6EF2CD;
+}
+.home-page .hero-sub { color: #6EF2CD; opacity: 1; }
+.home-page .card-title, .home-page .card-summary { margin: 0; }
+.home-page .card-summary { font-size: 0.92rem; }
+.home-page .lp-toc { justify-content: flex-start; }
+.home-author { margin-inline: 0; }
+.home-page #zh, .home-page #en { scroll-margin-top: 10rem; }
+.site-nav a { white-space: nowrap; }
+
+@media (max-width: 960px) {
+  .brand-en { display: none; }
+  .site-nav a { padding-inline: 10px; }
+}
+
+@media (max-width: 740px) {
+  .header-inner { flex-wrap: wrap; row-gap: 6px; }
+  .header-inner .v-div { display: none; }
+  .site-nav { flex: 1 0 100%; flex-wrap: wrap; }
+  .site-nav a { padding-inline: 8px; }
+}

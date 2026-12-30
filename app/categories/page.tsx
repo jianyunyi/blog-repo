@@ -4,10 +4,7 @@ import { SITE_URL } from '@/lib/articles';
 import { PostCard } from '@/components/post-card';
 import { JsonLd } from '@/components/json-ld';
 
-/** Six real categories with real counts, computed from data/articles.json
- *  (the same manifest the homepage Services cards use). After the P0
- *  frontmatter backfill the six categories partition the site, so the
- *  sum of the six counts equals the article total. */
+/** Category totals count only the articles assigned to the six themes. */
 const sections = CATEGORIES.map((cat) => ({
   cat,
   posts: postsInCategory(cat.key),
@@ -16,11 +13,11 @@ const total = sections.reduce((n, s) => n + s.posts.length, 0);
 
 export const metadata: Metadata = {
   title: '教程分类 · 出海实操教程',
-  description: `六大教程分类：${sections.map((s) => s.cat.name).join('、')}，共 ${total} 篇中文实测图文，每篇亲手实测，配真实封面、标题、日期和分步截图，按主题浏览照着做就能办成。`,
+  description: `六大教程分类：${sections.map((s) => s.cat.name).join('、')}，共 ${total} 篇中文文章，可按主题浏览。`,
   alternates: { canonical: `${SITE_URL}/categories` },
   openGraph: {
     title: '教程分类 · 出海实操教程',
-    description: `六大教程分类，共 ${total} 篇中文实测图文，按主题浏览。`,
+    description: `六大教程分类，共 ${total} 篇中文文章，按主题浏览。`,
     type: 'website',
     url: `${SITE_URL}/categories`,
   },
@@ -30,7 +27,7 @@ const collectionPageLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
   name: '教程分类 · 出海实操教程',
-  description: `六大教程分类，共 ${total} 篇中文实测图文，按主题浏览。`,
+  description: `六大教程分类，共 ${total} 篇中文文章，按主题浏览。`,
   url: `${SITE_URL}/categories`,
   isPartOf: {
     '@type': 'WebSite',
@@ -44,7 +41,7 @@ export default function CategoriesPage() {
     <div className="lp-page">
       <JsonLd data={collectionPageLd} />
       <section className="lp-hero">
-        <span className="lp-kicker">六大主题 · 全部实测</span>
+        <span className="lp-kicker">六大主题</span>
         <h1
           className="lp-title"
           style={{
@@ -54,7 +51,7 @@ export default function CategoriesPage() {
           教程分类
         </h1>
         <p className="lp-sub">
-          六大主题共 {total} 篇中文实测图文：{sections.map((s) => s.cat.name).join('、')}。每篇都亲手实测，配真实封面、标题、日期和分步截图，照着做就能办成。
+          六大主题共 {total} 篇中文文章：{sections.map((s) => s.cat.name).join('、')}。
         </p>
       </section>
       <nav className="lp-toc" aria-label="分类目录">
@@ -75,7 +72,7 @@ export default function CategoriesPage() {
           >
             {cat.name}
           </h2>
-            <span className="lp-cat-count">{posts.length} 篇实测</span>
+            <span className="lp-cat-count">{posts.length} 篇</span>
           </div>
           <div className="lp-grid">
             {posts.map((a) => (
@@ -85,7 +82,7 @@ export default function CategoriesPage() {
         </section>
       ))}
       <p className="lp-note">
-        上方六大主题已覆盖本站全部 {total} 篇中文实测图文；按日期浏览见{' '}
+        六大主题共收录 {total} 篇已分类文章。要按日期查看全部文章，请浏览{' '}
         <a href="/articles">最新文章</a>。
       </p>
     </div>

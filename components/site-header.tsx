@@ -2,12 +2,6 @@
 
 import { usePathname } from 'next/navigation';
 
-/**
- * Sticky segmented header — ported 1:1 from the old site.
- * Nav behaviour is identical to the old build_site.py output:
- *   - homepage (/)  → in-page anchors 中文 / English (#zh / #en)
- *   - article pages → single "← 首页 Home" link back to the index
- */
 export function SiteHeader() {
   const pathname = usePathname();
   const isHome = pathname === '/';
@@ -28,23 +22,16 @@ export function SiteHeader() {
           <span className="brand-en">Going Global Tutorials</span>
         </a>
         <span className="v-div" aria-hidden="true"></span>
-        <nav className="site-nav">
-          {isHome ? (
-            <>
-              <a href="#zh">中文</a>
-              <a href="#en">English</a>
-              <a href="https://cs-tool.us.ci/" target="_blank" rel="noopener">
-                工具直达
-              </a>
-            </>
-          ) : (
-            <>
-              <a href="/">← 首页 Home</a>
-              <a href="https://cs-tool.us.ci/" target="_blank" rel="noopener">
-                工具直达
-              </a>
-            </>
-          )}
+        <nav className="site-nav" aria-label="主导航">
+          {!isHome && <a href="/">← 首页 Home</a>}
+          <a href={isHome ? '#zh' : '/#zh'}>中文</a>
+          <a href={isHome ? '#en' : '/#en'} lang="en">English</a>
+          <a href="/about">关于</a>
+          <a href="/categories">分类</a>
+          <a href="/contact">联系</a>
+          <a href="https://cs-tool.us.ci/" target="_blank" rel="noopener">
+            工具直达
+          </a>
         </nav>
       </div>
     </header>

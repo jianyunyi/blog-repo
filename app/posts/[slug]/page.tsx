@@ -5,6 +5,8 @@ import {
   findArticle,
   coverAbsolute,
   SITE_URL,
+  site,
+  sortDesc,
   zhArticles,
   enArticles,
   type Article,
@@ -30,7 +32,7 @@ export async function generateMetadata({
 
   const canonical = `${SITE_URL}/posts/${article.slug}.html`;
   const cover = coverAbsolute(article);
-  const [imgW, imgH] = article.coverSize;
+  const coverSize = article.coverSize;
 
   return {
     title: article.title,
@@ -42,18 +44,21 @@ export async function generateMetadata({
       type: 'article',
       url: canonical,
       publishedTime: article.date,
-      images: [{ url: cover, width: imgW, height: imgH, alt: article.title }],
+      images: cover && coverSize
+        ? [{ url: cover, width: coverSize[0], height: coverSize[1], alt: article.title }]
+        : undefined,
     },
     twitter: {
-      card: 'summary_large_image',
+      card: cover ? 'summary_large_image' : 'summary',
       title: article.title,
       description: article.excerpt,
-      images: [cover],
+      images: cover ? [cover] : undefined,
     },
   };
 }
 
 function blogPostingLd(article: Article, canonical: string) {
+  const cover = coverAbsolute(article);
   return {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -69,7 +74,7 @@ function blogPostingLd(article: Article, canonical: string) {
       '@type': 'WebPage',
       '@id': canonical,
     },
-    image: [coverAbsolute(article)],
+    image: cover ? [cover] : undefined,
     author: {
       '@type': 'Person',
       name: 'jianyunyi',
@@ -135,20 +140,24 @@ function faqPageLd(article: Article) {
   };
 }
 
-/**
- * Related posts: same category, newest first, excluding this article.
- * Every category holds ≥10 posts after the P0 backfill, so this is
- * always 4. Falls back to the newest same-language posts when the
- * article has no category.
- */
+/** Prefer the article's category, then fill remaining spots with recent posts. */
 function relatedPosts(article: Article): Article[] {
   const cat = categoryOf(article);
-  const pool = cat
-    ? postsInCategory(cat.key)
-    : article.isEn
-      ? enArticles()
-      : zhArticles();
-  return pool.filter((a) => a.slug !== article.slug).slice(0, 4);
+  const sameLanguage = article.isEn ? enArticles() : zhArticles();
+  const pool = [
+    ...(cat ? postsInCategory(cat.key) : []),
+    ...sameLanguage,
+    ...sortDesc(site.articles),
+  ];
+  const seen = new Set([article.slug]);
+  const related: Article[] = [];
+  for (const candidate of pool) {
+    if (seen.has(candidate.slug)) continue;
+    seen.add(candidate.slug);
+    related.push(candidate);
+    if (related.length === 4) break;
+  }
+  return related;
 }
 
 /** Prev/next in publish order, same language: 上一篇 = published just
@@ -207,8 +216,6 @@ export default async function PostPage({
           </Link>
         </nav>
       ) : null}
-      {/* Related + prev/next: every article now links onward (≥3 internal
-          links — 4 related + up to 2 neighbours), template-generated. */}
       <nav className="post-related" aria-label="相关推荐">
         <h2>{cat ? `更多${cat.name}实测` : '相关推荐'}</h2>
         <ul>

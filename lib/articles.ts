@@ -10,9 +10,9 @@ export interface Article {
   isEn: boolean;
   excerpt: string;
   /** site-absolute path, e.g. /img/2026-10-21-xxx/step1.webp or /img/covers/<slug>.webp */
-  cover: string;
-  coverSize: [number, number];
-  thumbSize: [number, number];
+  cover?: string;
+  coverSize?: [number, number];
+  thumbSize?: [number, number];
   mdFile: string;
   /** One of the six category keys (lib/site-content.ts CATEGORIES).
    * From the explicit `category:` frontmatter field when present (P0),
@@ -55,8 +55,8 @@ export function findArticle(slug: string): Article | undefined {
 }
 
 /** Absolute cover URL (OG image, JSON-LD image). */
-export function coverAbsolute(a: Article): string {
-  return `${SITE_URL}${a.cover}`;
+export function coverAbsolute(a: Article): string | undefined {
+  return a.cover ? SITE_URL + a.cover : undefined;
 }
 
 /** Markdown sources live in the repo at articles/ (read at build time). */

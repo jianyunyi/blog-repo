@@ -5,11 +5,11 @@ import { JsonLd } from '@/components/json-ld';
 
 export const metadata: Metadata = {
   title: '最新文章 · 出海实操教程',
-  description: `本站全部 ${site.articles.length} 篇出海实操教程：域名邮箱、VPS 服务器、税号身份、手机保号、跨境收款与 AI 工具，每篇亲手实测，配真实封面、标题、日期和分步截图，按日期倒序照着做就能办成。`,
+  description: `本站全部 ${site.articles.length} 篇出海实操教程：域名邮箱、VPS 服务器、税号身份、手机保号、跨境收款与 AI 工具，可按发布日期倒序浏览。`,
   alternates: { canonical: `${SITE_URL}/articles` },
   openGraph: {
     title: '最新文章 · 出海实操教程',
-    description: `本站全部 ${site.articles.length} 篇出海实操教程，每篇亲手实测，照着做就能办成。`,
+    description: `本站全部 ${site.articles.length} 篇出海实操教程，按发布日期倒序浏览。`,
     type: 'website',
     url: `${SITE_URL}/articles`,
   },
@@ -48,7 +48,7 @@ export default function ArticlesPage() {
           最新文章
         </h1>
         <p className="lp-sub">
-          域名邮箱、VPS 服务器、税号身份、手机保号、跨境收款与 AI 工具——每篇都亲手实测，配真实封面、标题、日期和分步截图，照着做就能办成。
+          域名邮箱、VPS 服务器、税号身份、手机保号、跨境收款与 AI 工具。按发布日期倒序浏览实测教程和记录。
         </p>
         <p className="lp-stats">
           中文 {zhCount} 篇 · 英文 {enCount} 篇 · 按日期倒序

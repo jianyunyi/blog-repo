@@ -37,6 +37,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     ...categoryPages,
+    ...['/about', '/contact', '/privacy', '/terms'].map((path) => ({
+      url: SITE_URL + path,
+    })),
     {
       // /free-ai-coding — data-driven directory, refreshed weekly by the
       // free-ai-coding sync workflow; lastModified tracks the build.

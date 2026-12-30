@@ -24,14 +24,16 @@ export function PostCard({ article }: { article: Article }) {
         boxShadow: '3px 3px 0 rgba(16, 184, 129, 0.45)',
       }}
     >
-      <img
-        className="lp-cover"
-        src={`/img/thumbs/${article.slug}.webp`}
-        width={article.thumbSize[0]}
-        height={article.thumbSize[1]}
-        alt={article.title}
-        loading="lazy"
-      />
+      {article.thumbSize && (
+        <img
+          className="lp-cover"
+          src={`/img/thumbs/${article.slug}.webp`}
+          width={article.thumbSize[0]}
+          height={article.thumbSize[1]}
+          alt={article.title}
+          loading="lazy"
+        />
+      )}
       <div className="lp-body">
         <div className="lp-top">
           <time className="lp-date" dateTime={article.date} style={{ color: '#65758B' }}>

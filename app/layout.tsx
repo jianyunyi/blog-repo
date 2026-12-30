@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://jianyunyi.gv.uy'),
   title: '出海实操教程 · Going Global Tutorials',
   description:
-    '手把手实操笔记：域名、支付、税号、eSIM 与 AI 工具 —— 全部当天实测，照着做就能上线。',
+    '出海实操笔记，记录域名、服务器、跨境支付、税号、eSIM 与 AI 工具的使用过程和注意事项。',
   icons: {
     icon: [
       { url: '/favicon.svg', type: 'image/svg+xml' },
@@ -46,8 +46,6 @@ export default function RootLayout({
           data-cf-beacon='{"token": "08863491a9a84e9db813d1bb4d82cbdf"}'
           strategy="afterInteractive"
         />
-        {/* Blog chrome (SiteHeader/main/SiteFooter) lives in app/posts/layout.tsx;
-            the Growlio landing page at / renders its own header/footer. */}
         {children}
       </body>
     </html>

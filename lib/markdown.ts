@@ -61,25 +61,26 @@ function articleImagesPlugin(article: Article) {
       }
     });
 
-    // inject the cover right after the first <h1> (old site behaviour)
-    const coverNode: AnyNode = {
-      type: 'element',
-      tagName: 'img',
-      properties: {
-        className: ['post-cover'],
-        src: article.cover,
-        alt: article.title,
-        width: article.coverSize[0],
-        height: article.coverSize[1],
-        decoding: 'async',
-      },
-      children: [],
-    };
-    const idx = tree.children.findIndex(
+    // Place the optional cover and conclusion right after the article title.
+    const insertAt = tree.children.findIndex(
       (n: AnyNode) => n.type === 'element' && n.tagName === 'h1',
-    );
-    if (idx >= 0) tree.children.splice(idx + 1, 0, coverNode);
-    else tree.children.unshift(coverNode);
+    ) + 1;
+    const introNodes: AnyNode[] = [];
+    if (article.cover && article.coverSize) {
+      introNodes.push({
+        type: 'element',
+        tagName: 'img',
+        properties: {
+          className: ['post-cover'],
+          src: article.cover,
+          alt: article.title,
+          width: article.coverSize[0],
+          height: article.coverSize[1],
+          decoding: 'async',
+        },
+        children: [],
+      });
+    }
 
     // "结论先行" box (P2 GEO): the article's existing excerpt (its
     // 一句话导读) as the boxed conclusion, plus the test/publish date
@@ -116,13 +117,7 @@ function articleImagesPlugin(article: Article) {
         },
       ],
     };
-    // cover sits at idx+1 (or 0 when there is no <h1>); the box goes
-    // immediately after it.
-    const coverPos =
-      idx >= 0
-        ? tree.children.indexOf(coverNode)
-        : 0;
-    tree.children.splice(coverPos + 1, 0, conclusionNode);
+    tree.children.splice(insertAt, 0, ...introNodes, conclusionNode);
   };
 }
 
