@@ -1,4 +1,5 @@
 import { zhArticles, site, type Article } from './articles';
+import { sinkNoindex } from './noindex';
 
 /**
  * Real site content for the Growlio landing page.
@@ -72,8 +73,10 @@ export const zh = zhArticles();
 export function postsInCategory(key: string): Article[] {
   const cat = CATEGORIES.find((c) => c.key === key);
   if (!cat) return [];
-  return zh.filter((a) =>
-    a.category ? a.category === key : cat.match.test(a.title) || cat.match.test(a.slug),
+  return sinkNoindex(
+    zh.filter((a) =>
+      a.category ? a.category === key : cat.match.test(a.title) || cat.match.test(a.slug),
+    ),
   );
 }
 
@@ -168,7 +171,8 @@ export const WEEKDAY_COUNTS: number[] = (() => {
 })();
 
 /** The 4 most recent real posts (newest first). */
-export const RECENT_POSTS: Article[] = zh.slice(0, 4);
+/** 首页最近文章：noindex 模板系列沉底后取前 4（整改第0批）。 */
+export const RECENT_POSTS: Article[] = sinkNoindex(zh).slice(0, 4);
 
 /**
  * Site-wide dashboard figures for the homepage category card,

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { site, sortDesc, SITE_URL, type Article } from '@/lib/articles';
 import { PostCard } from '@/components/post-card';
+import { sinkNoindex } from '@/lib/noindex';
 import { JsonLd } from '@/components/json-ld';
 
 export const metadata: Metadata = {
@@ -29,7 +30,7 @@ const collectionPageLd = {
 };
 
 /** All posts (zh + en), newest first — the same data/articles.json the homepage uses. */
-const posts: Article[] = sortDesc(site.articles);
+const posts: Article[] = sinkNoindex(sortDesc(site.articles));
 const zhCount = posts.filter((a) => !a.isEn).length;
 const enCount = posts.length - zhCount;
 
