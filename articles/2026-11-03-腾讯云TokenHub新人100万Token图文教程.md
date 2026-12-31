@@ -13,6 +13,8 @@ category: ai-tools
 > 官方来源：腾讯云 TokenHub 计费文档 https://www.tencentcloud.com/zh/document/product/1300/80423
 > 领取前请以控制台实际页面为准，活动规则以页面公告为准。
 
+![流程示意图（本站整理）](img/2026-11-03-腾讯云TokenHub新人100万Token图文教程/diagram.png)
+
 ## 一句话结论
 
 腾讯云 TokenHub 的新人包，适合一句话概括：**一个账号，能给几十个模型各领 100 万 Token**。不是只给一个模型试用几天，而是把 DeepSeek、GLM、Kimi、混元等多个模型的 API 一次领齐，拿来跑通自己的调用链路、做对比、做小项目都够用。
