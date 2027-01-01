@@ -274,7 +274,7 @@ async function main() {
   /* 4. scan articles */
   const mdFiles = fs
     .readdirSync(SRC)
-    .filter((n) => /^2026-.*\.md$/.test(n))
+    .filter((n) => /^\d{4}-\d{2}-\d{2}-.*\.md$/.test(n))
     .sort();
   if (mdFiles.length === 0) {
     console.error('[prebuild] ERROR: no dated markdown sources found in articles/');
